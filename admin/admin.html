@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Executive Control Console · Aabha Group Pvt. Ltd.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ── 1. Dual Theme Design Tokens ───────────────────────────── */
+  :root {
+    --theme: 'light';
+    --bg-workspace: #F4F7FB;
+    --bg-surface:   #FFFFFF;
+    --bg-card:      #FFFFFF;
+    --bg-card-hover:#F8FAFD;
+    --bg-input:     #F8FAFC;
+    --bg-topbar:    rgba(255, 255, 255, 0.95);
+
+    --c-blue:       #005BA4;
+    --c-blue-hover: #004780;
+    --c-blue-glow:  rgba(0, 91, 164, 0.22);
+    --c-green:      #018031;
+    --c-green-glow: rgba(1, 128, 49, 0.18);
+    --c-gold:       #D97706;
+    --c-gold-glow:  rgba(217, 119, 6, 0.18);
+    --c-danger:     #DC2626;
+
+    --ink-primary:  #0F172A;
+    --ink-secondary:#475569;
+    --ink-muted:    #64748B;
+    --ink-light:    #94A3B8;
+
+    --border:       rgba(15, 23, 42, 0.10);
+    --border-strong:rgba(15, 23, 42, 0.18);
+    --border-focus: rgba(0, 91, 164, 0.5);
+
+    --shadow-card:  0 2px 10px rgba(15, 23, 42, 0.05);
+    --shadow-elevated: 0 10px 30px rgba(15, 23, 42, 0.08);
+
+    --radius-sm:    6px;
+    --radius-md:    12px;
+    --radius-lg:    18px;
+
+    --font: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    --font-heading: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  [data-theme="dark"] {
+    --theme: 'dark';
+    --bg-workspace: #0B1322;
+    --bg-surface:   #111C30;
+    --bg-card:      #16243D;
+    --bg-card-hover:#1C2E4E;
+    --bg-input:     #0D1728;
+    --bg-topbar:    rgba(13, 23, 40, 0.95);
+
+    --c-blue:       #0070BA;
+    --c-blue-hover: #0088E0;
+    --c-blue-glow:  rgba(0, 112, 186, 0.28);
+    --c-green:      #10B981;
+    --c-green-glow: rgba(16, 185, 129, 0.24);
+    --c-gold:       #F59E0B;
+    --c-gold-glow:  rgba(245, 158, 11, 0.22);
+    --c-danger:     #EF4444;
+
+    --ink-primary:  #F8FAFC;
+    --ink-secondary:#94A3B8;
+    --ink-muted:    #64748B;
+    --ink-light:    #475569;
+
+    --border:       rgba(255, 255, 255, 0.08);
+    --border-strong:rgba(255, 255, 255, 0.16);
+    --border-focus: rgba(0, 112, 186, 0.6);
+
+    --shadow-card:  0 4px 20px rgba(0, 0, 0, 0.25);
+    --shadow-elevated: 0 14px 40px rgba(0, 0, 0, 0.45);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg-workspace); color: var(--ink-primary);
+    font-family: var(--font); font-size: 14px; line-height: 1.55;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    transition: background-color .25s ease, color .25s ease;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-heading); color: var(--ink-primary); font-weight: 700; }
+  button { font-family: inherit; cursor: pointer; border: none; }
+  input, textarea, select { font-family: inherit; font-size: 13.5px; color: var(--ink-primary); }
+
+  /* ── 2. Login Gate ─────────────────────────────────────────── */
+  #gate {
+    position: fixed; inset: 0;
+    display: flex; align-items: center; justify-content: center; z-index: 9999;
+    padding: 24px; transition: background .25s ease;
+  }
+  [data-theme="light"] #gate {
+    background: radial-gradient(circle at 50% 30%, #EBF4FC 0%, #D8E6F5 100%);
+  }
+  [data-theme="dark"] #gate {
+    background: radial-gradient(circle at 50% 30%, #13243F 0%, #070D18 100%);
+  }
+
+  #gate .gate-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong); border-radius: var(--radius-lg);
+    padding: 44px 40px; width: min(420px, 94vw); text-align: center;
+    box-shadow: var(--shadow-elevated); position: relative; overflow: hidden;
+  }
+  #gate .gate-card::before {
+    content: ''; position: absolute; top: 0; left: 20%; right: 20%; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--c-blue), var(--c-green), transparent);
+  }
+  #gate .brand-shield {
+    width: 60px; height: 60px; border-radius: 14px;
+    background: var(--bg-workspace); border: 1px solid var(--border);
+    margin: 0 auto 18px; display: flex; align-items: center; justify-content: center; padding: 8px;
+  }
+  #gate .brand-shield img { width: 100%; height: 100%; object-fit: contain; }
+  #gate h2 { font-size: 23px; margin-bottom: 6px; letter-spacing: -0.01em; color: var(--ink-primary); }
+  #gate p.sub { color: var(--ink-secondary); font-size: 13px; margin-bottom: 26px; }
+  #gate .gate-input-wrap { position: relative; margin-bottom: 16px; }
+  #gate input {
+    width: 100%; padding: 13px 18px; border-radius: var(--radius-sm);
+    background: var(--bg-input); border: 1px solid var(--border-strong);
+    color: var(--ink-primary); font-size: 15px; outline: none; transition: all .2s ease;
+  }
+  #gate input:focus { border-color: var(--c-blue); box-shadow: 0 0 0 3px var(--c-blue-glow); }
+  #gate button.btn-gate {
+    width: 100%; padding: 13px; border-radius: var(--radius-sm);
+    background: linear-gradient(135deg, var(--c-blue), #004D80);
+    color: #FFFFFF; font-weight: 700; font-size: 14.5px;
+    box-shadow: 0 8px 20px var(--c-blue-glow); transition: all .2s ease;
+  }
+  #gate button.btn-gate:hover { transform: translateY(-1px); filter: brightness(1.1); }
+  #gate .gate-err {
+    min-height: 20px; font-size: 12.5px; color: var(--c-danger); margin-top: 10px; font-weight: 600;
+  }
+  #gate .gate-foot {
+    margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--border);
+    font-size: 11.5px; color: var(--ink-muted); display: flex; align-items: center; justify-content: space-between;
+  }
+
+  /* ── 3. Console Topbar ─────────────────────────────────────── */
+  header.console-topbar {
+    position: sticky; top: 0; z-index: 100;
+    height: 64px; background: var(--bg-topbar); backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border); padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background-color .25s ease, border-color .25s ease;
+  }
+  .console-brand { display: flex; align-items: center; gap: 12px; }
+  .console-logo {
+    width: 34px; height: 34px; border-radius: 8px; background: var(--bg-surface);
+    border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; padding: 4px;
+  }
+  .console-logo img { width: 100%; height: 100%; object-fit: contain; }
+  .console-title-wrap { line-height: 1.2; }
+  .console-title { font-size: 15px; font-weight: 800; color: var(--ink-primary); }
+  .console-sub { font-size: 10.5px; font-family: var(--font-mono); color: var(--c-blue); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  .console-actions { display: flex; align-items: center; gap: 10px; }
+
+  .status-pill {
+    font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 999px;
+    display: inline-flex; align-items: center; gap: 7px;
+    background: rgba(16, 185, 129, 0.12); color: var(--c-green); border: 1px solid rgba(16, 185, 129, 0.25);
+  }
+  .status-pill.dirty {
+    background: rgba(245, 158, 11, 0.12); color: var(--c-gold); border-color: rgba(245, 158, 11, 0.3);
+  }
+  .status-pill.saving {
+    background: rgba(0, 112, 186, 0.15); color: var(--c-blue); border-color: rgba(0, 112, 186, 0.35);
+  }
+  .status-pill .indicator-dot {
+    width: 6px; height: 6px; border-radius: 50%; background: currentColor;
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 7px; padding: 8px 15px;
+    border-radius: var(--radius-sm); font-size: 13px; font-weight: 600;
+    transition: all .2s ease;
+  }
+  .btn-save-master {
+    background: var(--c-blue); color: #FFFFFF; box-shadow: 0 4px 14px var(--c-blue-glow);
+  }
+  .btn-save-master:hover { background: var(--c-blue-hover); transform: translateY(-1px); }
+  .btn-ghost {
+    background: var(--bg-surface); border: 1px solid var(--border); color: var(--ink-secondary);
+  }
+  .btn-ghost:hover { background: var(--bg-card-hover); color: var(--ink-primary); border-color: var(--border-strong); }
+  .btn-danger-soft {
+    background: rgba(239, 68, 68, 0.1); color: var(--c-danger); border: 1px solid rgba(239, 68, 68, 0.22);
+  }
+  .btn-danger-soft:hover { background: rgba(239, 68, 68, 0.18); }
+
+  /* Theme Switcher Button */
+  .btn-theme-toggle {
+    background: var(--bg-surface); border: 1px solid var(--border);
+    color: var(--ink-secondary); padding: 7px 12px; font-size: 12.5px;
+  }
+  .btn-theme-toggle:hover { color: var(--ink-primary); border-color: var(--border-strong); }
+
+  .tab-icon {
+    width: 15px; height: 15px; flex-shrink: 0; stroke-width: 2;
+    display: inline-block; vertical-align: -2px; fill: none; stroke: currentColor;
+    margin-right: 6px;
+  }
+  .nav-tab-btn .tab-icon { opacity: 0.75; }
+  .nav-tab-btn:hover .tab-icon { opacity: 1; }
+  .nav-tab-btn.active .tab-icon { opacity: 1; color: var(--c-blue); }
+
+  /* ── 4. Shell Layout ───────────────────────────────────────── */
+  .console-shell {
+    display: grid; grid-template-columns: 250px 1fr;
+    min-height: calc(100vh - 64px); max-width: 1560px; margin: 0 auto;
+  }
+
+  /* Sidenav */
+  nav.console-sidebar {
+    background: var(--bg-surface); border-right: 1px solid var(--border);
+    padding: 24px 14px; position: sticky; top: 64px; height: calc(100vh - 64px);
+    overflow-y: auto; display: flex; flex-direction: column; gap: 24px;
+    transition: background-color .25s ease, border-color .25s ease;
+  }
+  .nav-group-title {
+    font-size: 10.5px; font-family: var(--font-mono); font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-muted);
+    padding: 0 10px; margin-bottom: 8px;
+  }
+  .nav-group-list { list-style: none; display: flex; flex-direction: column; gap: 3px; }
+  .nav-tab-btn {
+    display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+    padding: 9px 12px; border-radius: var(--radius-sm); background: transparent;
+    color: var(--ink-secondary); font-size: 13px; font-weight: 600; transition: all .18s ease;
+  }
+  .nav-tab-btn:hover { background: var(--bg-card-hover); color: var(--ink-primary); }
+  .nav-tab-btn.active {
+    background: rgba(0, 91, 164, 0.12); color: var(--c-blue);
+    border-left: 3px solid var(--c-blue); padding-left: 9px; font-weight: 700;
+  }
+  .nav-tab-btn .badge-num {
+    margin-left: auto; font-size: 10.5px; font-family: var(--font-mono);
+    background: var(--bg-workspace); padding: 2px 7px; border-radius: 999px;
+    color: var(--ink-muted);
+  }
+  .sidebar-footer {
+    margin-top: auto; padding: 14px 10px; border-top: 1px solid var(--border);
+    font-size: 11.5px; color: var(--ink-muted); line-height: 1.5;
+  }
+
+  /* Main Workspace */
+  main.console-main {
+    padding: 36px 40px; overflow-y: auto; background: var(--bg-workspace);
+    transition: background-color .25s ease;
+  }
+  .panel { display: none; }
+  .panel.active { display: block; animation: panelFade .22s ease-out; }
+  @keyframes panelFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .panel-header {
+    margin-bottom: 28px; padding-bottom: 18px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .panel-header h2 { font-size: 24px; color: var(--ink-primary); }
+  .panel-header p { color: var(--ink-secondary); font-size: 13.5px; margin-top: 3px; }
+
+  /* Cards & Forms */
+  .panel-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius-md); padding: 26px 30px; margin-bottom: 24px;
+    box-shadow: var(--shadow-card); transition: background-color .25s ease, border-color .25s ease;
+  }
+  .card-header-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+  }
+  .card-header-bar h3 { font-size: 16px; color: var(--ink-primary); }
+
+  .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 18px; }
+  .form-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 18px; }
+  .form-group { margin-bottom: 18px; }
+  .form-group label {
+    display: block; font-size: 11.5px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.06em; color: var(--ink-muted); margin-bottom: 7px;
+  }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%; padding: 11px 14px; border-radius: var(--radius-sm);
+    background: var(--bg-input); border: 1px solid var(--border);
+    color: var(--ink-primary); font-size: 13.5px; outline: none; transition: all .2s ease;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    border-color: var(--c-blue); box-shadow: 0 0 0 3px var(--c-blue-glow);
+  }
+  .form-group textarea { resize: vertical; min-height: 85px; }
+
+  /* Image Uploader Row */
+  .uploader-widget {
+    display: flex; gap: 14px; align-items: center;
+    background: var(--bg-input); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 8px 12px;
+  }
+  .uploader-thumb {
+    width: 48px; height: 48px; border-radius: 6px; object-fit: cover;
+    background: var(--bg-surface); border: 1px solid var(--border); flex-shrink: 0;
+  }
+  .uploader-widget input {
+    background: transparent; border: none; padding: 0; color: var(--ink-primary); flex: 1;
+  }
+  .uploader-widget input:focus { box-shadow: none; }
+
+  /* Mission Control Overview Widgets */
+  .metrics-grid-4 {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 28px;
+  }
+  .metric-card {
+    background: var(--bg-surface); border: 1px solid var(--border);
+    border-radius: var(--radius-md); padding: 20px; position: relative; overflow: hidden;
+    box-shadow: var(--shadow-card);
+  }
+  .metric-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--m-color, var(--c-blue));
+  }
+  .metric-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--ink-muted); letter-spacing: 0.05em; }
+  .metric-val { font-size: 28px; font-family: var(--font-heading); font-weight: 800; color: var(--ink-primary); margin: 4px 0; }
+  .metric-sub { font-size: 11px; color: var(--ink-secondary); }
+
+  /* Dynamic Item Row */
+  .entity-item-box {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius-md); padding: 22px; margin-bottom: 20px;
+    position: relative; box-shadow: var(--shadow-card); transition: all .2s ease;
+  }
+  .entity-item-box:hover { border-color: var(--border-strong); }
+  .entity-head {
+    display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;
+  }
+  .entity-title {
+    font-size: 15px; font-weight: 700; color: var(--ink-primary); display: flex; align-items: center; gap: 8px;
+  }
+  .entity-tag-pill {
+    font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+    padding: 3px 10px; border-radius: 999px; background: rgba(0, 91, 164, 0.12); color: var(--c-blue);
+  }
+
+  /* Toast Notification */
+  #toast {
+    position: fixed; bottom: 24px; right: 24px; z-index: 9999;
+    padding: 12px 20px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600;
+    display: flex; align-items: center; gap: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    transform: translateY(100px); opacity: 0; transition: all .25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  #toast.show { transform: translateY(0); opacity: 1; }
+  #toast.success { background: #064E3B; color: #6EE7B7; border: 1px solid #059669; }
+  #toast.error { background: #7F1D1D; color: #FCA5A5; border: 1px solid #DC2626; }
+</style>
+</head>
+<body>
+
+<!-- SVG Icons Sprite -->
+<svg width="0" height="0" style="position:absolute;visibility:hidden;width:0;height:0;" aria-hidden="true">
+  <symbol id="ic-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="ic-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></symbol>
+  <symbol id="ic-layout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></symbol>
+  <symbol id="ic-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/></symbol>
+  <symbol id="ic-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="ic-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
+  <symbol id="ic-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+  <symbol id="ic-workflow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></symbol>
+  <symbol id="ic-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></symbol>
+  <symbol id="ic-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <symbol id="ic-legal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></symbol>
+  <symbol id="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+  <symbol id="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></symbol>
+</svg>
+
+<!-- 1. Executive Login Gate -->
+<div id="gate">
+  <div class="gate-card">
+    <div class="brand-shield">
+      <img src="../img/logo-mark.png" alt="Aabha Group Logo">
+    </div>
+    <h2>Executive Console</h2>
+    <p class="sub">Aabha Group Pvt. Ltd. &bull; Core Content Manager</p>
+    <div class="gate-input-wrap">
+      <input type="password" id="gate-pass" placeholder="Authorization Password" autofocus autocomplete="current-password">
+    </div>
+    <button type="button" class="btn-gate" id="gate-btn">Authenticate Session</button>
+    <div class="gate-err" id="gate-err"></div>
+    <div class="gate-foot">
+      <span>Reg: 299638/079/080</span>
+      <button type="button" class="btn btn-theme-toggle" id="gate-theme-toggle" style="padding:4px 10px;">
+        <svg class="tab-icon theme-icon-svg" style="margin-right:4px;"><use class="theme-icon-use" href="#ic-moon"/></svg> <span class="theme-label">Dark</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- 2. Application Workspace -->
+<div id="app" style="display:none;">
+  <!-- Console Header -->
+  <header class="console-topbar">
+    <div class="console-brand">
+      <div class="console-logo">
+        <img src="../img/logo-mark.png" alt="Aabha Group">
+      </div>
+      <div class="console-title-wrap">
+        <div class="console-title">Aabha Group Pvt. Ltd.</div>
+        <div class="console-sub">Executive Content Console &bull; Q4 / 2079 BS</div>
+      </div>
+    </div>
+
+    <div class="console-actions">
+      <!-- Theme Switcher Pill -->
+      <button type="button" class="btn btn-theme-toggle" id="theme-toggle" title="Toggle Light / Dark Mode">
+        <svg class="tab-icon theme-icon-svg" style="margin-right:5px;"><use class="theme-icon-use" href="#ic-moon"/></svg>
+        <span class="theme-label">Dark Mode</span>
+      </button>
+
+      <span class="status-pill" id="save-status">
+        <span class="indicator-dot"></span>
+        <span class="status-text">All Systems Synchronized</span>
+      </span>
+
+      <button type="button" class="btn btn-save-master" id="btn-save" title="Shortcut: Ctrl + S">
+        Commit Changes
+      </button>
+
+      <button type="button" class="btn btn-ghost" id="btn-download" title="Export content.json backup">
+        Export JSON
+      </button>
+
+      <label class="btn btn-ghost" style="cursor:pointer;margin:0;" title="Restore past content.json file">
+        Import JSON <input type="file" id="btn-restore" accept=".json" style="display:none;">
+      </label>
+
+      <a href="../index.html" target="_blank" class="btn btn-ghost" title="Open live homepage">
+        Live Site &nearr;
+      </a>
+    </div>
+  </header>
+
+  <!-- Shell Layout -->
+  <div class="console-shell">
+    <!-- Sidenav Navigation -->
+    <nav class="console-sidebar">
+      <div>
+        <div class="nav-group-title">Command &amp; Control</div>
+        <ul class="nav-group-list">
+          <li><button type="button" class="nav-tab-btn active" data-tab="overview"><svg class="tab-icon"><use href="#ic-grid"/></svg> Mission Control</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="nav-group-title">Corporate Narrative</div>
+        <ul class="nav-group-list">
+          <li><button type="button" class="nav-tab-btn" data-tab="site"><svg class="tab-icon"><use href="#ic-building"/></svg> Brand Identity</button></li>
+          <li><button type="button" class="nav-tab-btn" data-tab="hero"><svg class="tab-icon"><use href="#ic-layout"/></svg> Split Hero Section</button></li>
+          <li><button type="button" class="nav-tab-btn" data-tab="about"><svg class="tab-icon"><use href="#ic-book"/></svg> Heritage &amp; Vision</button></li>
+          <li><button type="button" class="nav-tab-btn" data-tab="contact"><svg class="tab-icon"><use href="#ic-phone"/></svg> Headquarters &amp; Office</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="nav-group-title">Commercial Operations</div>
+        <ul class="nav-group-list">
+          <li><button type="button" class="nav-tab-btn" data-tab="services"><svg class="tab-icon"><use href="#ic-layers"/></svg> Divisions &amp; Scope <span class="badge-num" id="badge-svc-count">6</span></button></li>
+          <li><button type="button" class="nav-tab-btn" data-tab="gallery"><svg class="tab-icon"><use href="#ic-image"/></svg> Operational Showcase <span class="badge-num" id="badge-gal-count">6</span></button></li>
+          <li><button type="button" class="nav-tab-btn" data-tab="process"><svg class="tab-icon"><use href="#ic-workflow"/></svg> 4-Stage Workflow <span class="badge-num">4</span></button></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="nav-group-title">Governance &amp; Audits</div>
+        <ul class="nav-group-list">
+          <li><button type="button" class="nav-tab-btn" data-tab="stats"><svg class="tab-icon"><use href="#ic-chart"/></svg> Stat Counters <span class="badge-num">4</span></button></li>
+          <li><button type="button" class="nav-tab-btn" data-tab="whyUs"><svg class="tab-icon"><use href="#ic-shield"/></svg> Bento Pillars <span class="badge-num">4</span></button></li>
+          <li><button type="button" class="nav-tab-btn" data-tab="legal"><svg class="tab-icon"><use href="#ic-legal"/></svg> Statutory Credentials</button></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div><strong>Server Environment:</strong> Local Apache / PHP</div>
+        <div><strong>Storage File:</strong> data/content.json</div>
+        <div style="margin-top:6px;color:var(--c-blue);">Session Authenticated &#10003;</div>
+      </div>
+    </nav>
+
+    <!-- Main Content Workspace -->
+    <main class="console-main">
+      <!-- 0. Mission Control Overview -->
+      <section class="panel active" id="tab-overview">
+        <div class="panel-header">
+          <div>
+            <h2>Mission Control Overview</h2>
+            <p>Live health, operational divisions, and quick administrative shortcuts for Aabha Group.</p>
+          </div>
+          <span style="font-family:var(--font-mono);font-size:12px;color:var(--ink-secondary);">Shortcut: Ctrl + S</span>
+        </div>
+
+        <div class="metrics-grid-4">
+          <div class="metric-card" style="--m-color: var(--c-blue);">
+            <div class="metric-label">Active Divisions</div>
+            <div class="metric-val" id="ov-svc-count">6</div>
+            <div class="metric-sub">Media &bull; Advertising &bull; IT Supply</div>
+          </div>
+          <div class="metric-card" style="--m-color: var(--c-green);">
+            <div class="metric-label">Portfolio Assets</div>
+            <div class="metric-val" id="ov-gal-count">6</div>
+            <div class="metric-sub">Curated operational photography</div>
+          </div>
+          <div class="metric-card" style="--m-color: var(--c-gold);">
+            <div class="metric-label">Compliance Ratio</div>
+            <div class="metric-val">100%</div>
+            <div class="metric-sub">VAT 610372917 &bull; Reg: 299638</div>
+          </div>
+          <div class="metric-card" style="--m-color: #0284C7;">
+            <div class="metric-label">Storage Health</div>
+            <div class="metric-val">Optimal</div>
+            <div class="metric-sub">Rolling backups enabled</div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="card-header-bar">
+            <h3>Quick Executive Shortcuts</h3>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:16px;">
+            <button type="button" class="btn btn-ghost" style="padding:14px;justify-content:flex-start;text-align:left;height:auto;" onclick="switchTab('services')">
+              <div>
+                <strong style="color:var(--ink-primary);display:block;margin-bottom:2px;">Edit Divisions &amp; Services &rarr;</strong>
+                <span style="font-size:11.5px;color:var(--ink-muted);">Update capabilities, photos, or bullet points</span>
+              </div>
+            </button>
+            <button type="button" class="btn btn-ghost" style="padding:14px;justify-content:flex-start;text-align:left;height:auto;" onclick="switchTab('gallery')">
+              <div>
+                <strong style="color:var(--ink-primary);display:block;margin-bottom:2px;">Upload Showcase Images &rarr;</strong>
+                <span style="font-size:11.5px;color:var(--ink-muted);">Add new operational photos to gallery</span>
+              </div>
+            </button>
+            <button type="button" class="btn btn-ghost" style="padding:14px;justify-content:flex-start;text-align:left;height:auto;" onclick="switchTab('contact')">
+              <div>
+                <strong style="color:var(--ink-primary);display:block;margin-bottom:2px;">Update Office Details &rarr;</strong>
+                <span style="font-size:11.5px;color:var(--ink-muted);">Modify phone, email, or operating hours</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1. Brand Identity -->
+      <section class="panel" id="tab-site">
+        <div class="panel-header">
+          <div>
+            <h2>Site &amp; Brand Identity</h2>
+            <p>Official corporate nomenclature, slogan, and general meta description.</p>
+          </div>
+        </div>
+        <div class="panel-card">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label>Corporate Legal Name</label>
+              <input type="text" data-path="site.brandName">
+            </div>
+            <div class="form-group">
+              <label>Official Tagline / Slogan</label>
+              <input type="text" data-path="site.brandTagline">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Corporate Meta Description (Search Engines &amp; Social)</label>
+            <textarea data-path="site.description" rows="3"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Hero Section -->
+      <section class="panel" id="tab-hero">
+        <div class="panel-header">
+          <div>
+            <h2>Split Hero Showcase</h2>
+            <p>Configure homepage headline hierarchy, verification badge, and lead text.</p>
+          </div>
+        </div>
+        <div class="panel-card">
+          <div class="form-group">
+            <label>Verification Eyebrow Badge</label>
+            <input type="text" data-path="hero.eyebrow">
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label>Headline Prefix</label>
+              <input type="text" data-path="hero.titleStart">
+            </div>
+            <div class="form-group">
+              <label>Headline Emphasis (Gold Highlight)</label>
+              <input type="text" data-path="hero.titleEmphasis">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Executive Lead Paragraph</label>
+            <textarea data-path="hero.lead" rows="3"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. About & Vision -->
+      <section class="panel" id="tab-about">
+        <div class="panel-header">
+          <div>
+            <h2>Heritage &amp; Corporate Vision</h2>
+            <p>Government registration history, corporate narrative, and dual vision/mission framework.</p>
+          </div>
+        </div>
+        <div class="panel-card">
+          <div class="form-group">
+            <label>Company Registrar Incorporation Notice</label>
+            <textarea data-path="about.intro" rows="2"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Corporate Heritage Narrative</label>
+            <textarea data-path="about.body" rows="4"></textarea>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label>Corporate Vision Statement</label>
+              <textarea data-path="about.vision" rows="3"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Corporate Mission Statement</label>
+              <textarea data-path="about.mission" rows="3"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Contact & Office -->
+      <section class="panel" id="tab-contact">
+        <div class="panel-header">
+          <div>
+            <h2>Corporate Headquarters &amp; Office</h2>
+            <p>Central communication channels for institutional clients and regulatory authorities.</p>
+          </div>
+        </div>
+        <div class="panel-card">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label>Official Direct Telephone</label>
+              <input type="text" data-path="contact.phone">
+            </div>
+            <div class="form-group">
+              <label>Corporate Communications Email</label>
+              <input type="email" data-path="contact.email">
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label>Office Physical Location</label>
+              <input type="text" data-path="contact.address">
+            </div>
+            <div class="form-group">
+              <label>Institutional Operating Hours</label>
+              <input type="text" data-path="contact.hours">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Divisions & Services -->
+      <section class="panel" id="tab-services">
+        <div class="panel-header">
+          <div>
+            <h2>Corporate Divisions &amp; Scope</h2>
+            <p>Manage the 6 flagship commercial disciplines, deliverables, and photographic headers.</p>
+          </div>
+          <button type="button" class="btn btn-save-master" id="btn-add-service">+ Add New Division</button>
+        </div>
+        <div id="services-container"></div>
+      </section>
+
+      <!-- 6. Photo Gallery -->
+      <section class="panel" id="tab-gallery">
+        <div class="panel-header">
+          <div>
+            <h2>Operational Showcase (Photo Gallery)</h2>
+            <p>Manage high-resolution photography, categorized tags, and media uploads.</p>
+          </div>
+          <button type="button" class="btn btn-save-master" id="btn-add-gallery">+ Add Photo Asset</button>
+        </div>
+        <div id="gallery-container"></div>
+      </section>
+
+      <!-- 7. Process -->
+      <section class="panel" id="tab-process">
+        <div class="panel-header">
+          <div>
+            <h2>4-Stage Execution Framework</h2>
+            <p>The structured institutional delivery pipeline displayed across the site.</p>
+          </div>
+        </div>
+        <div id="process-container"></div>
+      </section>
+
+      <!-- 8. Statistics -->
+      <section class="panel" id="tab-stats">
+        <div class="panel-header">
+          <div>
+            <h2>Verified Performance Counters</h2>
+            <p>Manage the 4 prominent count-up metrics.</p>
+          </div>
+        </div>
+        <div id="stats-container"></div>
+      </section>
+
+      <!-- 9. Why Us / Governance -->
+      <section class="panel" id="tab-whyUs">
+        <div class="panel-header">
+          <div>
+            <h2>Bento Governance Quadrants</h2>
+            <p>Manage the 4 statutory and strategic assurance pillars.</p>
+          </div>
+        </div>
+        <div id="whyUs-container"></div>
+      </section>
+
+      <!-- 10. Legal Details -->
+      <section class="panel" id="tab-legal">
+        <div class="panel-header">
+          <div>
+            <h2>Statutory Corporate Credentials</h2>
+            <p>Government of Nepal official registration and tax credentials.</p>
+          </div>
+        </div>
+        <div class="panel-card">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label>Company Registration Number</label>
+              <input type="text" data-path="legal.regNo">
+            </div>
+            <div class="form-group">
+              <label>PAN / VAT Number</label>
+              <input type="text" data-path="legal.vatNo">
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label>Incorporation Date</label>
+              <input type="text" data-path="legal.registered">
+            </div>
+            <div class="form-group">
+              <label>Entity Classification</label>
+              <input type="text" data-path="legal.type">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Supervising Ministry / Office</label>
+            <input type="text" data-path="legal.ministry">
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- Upload Hidden Form Element -->
+<input type="file" id="shared-file-input" style="display:none;" accept="image/*,video/mp4,video/webm">
+
+<!-- Floating Toast -->
+<div id="toast"></div>
+
+<script>
+(function() {
+  'use strict';
+
+  var PASSWORD = "aabha2026";
+  var currentData = null;
+  var isDirty = false;
+  var currentUploadTargetInput = null;
+  var currentUploadPreviewImg = null;
+
+  /* Theme Switcher Management */
+  var rootEl = document.documentElement;
+  var themeToggleBtn = document.getElementById('theme-toggle');
+  var gateThemeToggleBtn = document.getElementById('gate-theme-toggle');
+
+  function getSavedTheme() {
+    return localStorage.getItem('aabha_admin_theme') || 'light';
+  }
+
+  function applyTheme(theme) {
+    rootEl.setAttribute('data-theme', theme);
+    localStorage.setItem('aabha_admin_theme', theme);
+    var isDark = theme === 'dark';
+    var iconHref = isDark ? '#ic-sun' : '#ic-moon';
+    var label = isDark ? 'Light Mode' : 'Dark Mode';
+
+    document.querySelectorAll('.theme-icon-use').forEach(function(el) {
+      el.setAttribute('href', iconHref);
+    });
+    document.querySelectorAll('.theme-label').forEach(function(el) {
+      el.textContent = label;
+    });
+  }
+
+  function toggleTheme() {
+    var current = rootEl.getAttribute('data-theme') || 'light';
+    applyTheme(current === 'dark' ? 'light' : 'dark');
+  }
+
+  if (themeToggleBtn) themeToggleBtn.addEventListener('click', toggleTheme);
+  if (gateThemeToggleBtn) gateThemeToggleBtn.addEventListener('click', toggleTheme);
+
+  // Initialize theme
+  applyTheme(getSavedTheme());
+
+  /* Gate Authentication */
+  var gate = document.getElementById('gate');
+  var gatePass = document.getElementById('gate-pass');
+  var gateBtn = document.getElementById('gate-btn');
+  var gateErr = document.getElementById('gate-err');
+  var app = document.getElementById('app');
+
+  function tryLogin() {
+    if (gatePass.value === PASSWORD) {
+      sessionStorage.setItem('aabha_auth', '1');
+      gate.style.display = 'none';
+      app.style.display = 'block';
+      loadContent();
+    } else {
+      gateErr.textContent = 'Invalid credentials. Access restricted to authorized personnel.';
+      gatePass.value = '';
+      gatePass.focus();
+    }
+  }
+
+  gateBtn.addEventListener('click', tryLogin);
+  gatePass.addEventListener('keydown', function(e) { if (e.key === 'Enter') tryLogin(); });
+
+  if (sessionStorage.getItem('aabha_auth') === '1') {
+    gate.style.display = 'none';
+    app.style.display = 'block';
+    loadContent();
+  }
+
+  /* Status Toast */
+  var toastEl = document.getElementById('toast');
+  function showToast(msg, isSuccess) {
+    toastEl.textContent = msg;
+    toastEl.className = 'show ' + (isSuccess ? 'success' : 'error');
+    setTimeout(function() { toastEl.className = ''; }, 3200);
+  }
+
+  /* Dirty State Management */
+  var statusBadge = document.getElementById('save-status');
+  function markDirty() {
+    isDirty = true;
+    statusBadge.className = 'status-pill dirty';
+    statusBadge.querySelector('.status-text').textContent = 'Unsaved Modifications';
+  }
+  function markClean() {
+    isDirty = false;
+    statusBadge.className = 'status-pill';
+    statusBadge.querySelector('.status-text').textContent = 'All Systems Synchronized';
+  }
+
+  /* Navigation tab switching */
+  window.switchTab = function(tabName) {
+    document.querySelectorAll('.nav-tab-btn').forEach(function(b) {
+      b.classList.toggle('active', b.getAttribute('data-tab') === tabName);
+    });
+    document.querySelectorAll('.panel').forEach(function(p) {
+      p.classList.toggle('active', p.id === 'tab-' + tabName);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  document.querySelectorAll('.nav-tab-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      switchTab(btn.getAttribute('data-tab'));
+    });
+  });
+
+  /* Fetch content */
+  function loadContent() {
+    fetch('../data/content.json?v=' + Date.now())
+      .then(function(res) { return res.json(); })
+      .then(function(data) {
+        currentData = data;
+        populateAll(data);
+        markClean();
+      })
+      .catch(function(err) {
+        showToast('Failed to load content.json: ' + err.message, false);
+      });
+  }
+
+  function getProp(obj, path) {
+    var parts = path.split('.');
+    for (var i = 0; i < parts.length; i++) {
+      if (!obj) return '';
+      obj = obj[parts[i]];
+    }
+    return obj == null ? '' : obj;
+  }
+
+  function setProp(obj, path, val) {
+    var parts = path.split('.');
+    for (var i = 0; i < parts.length - 1; i++) {
+      if (!obj[parts[i]]) obj[parts[i]] = {};
+      obj = obj[parts[i]];
+    }
+    obj[parts[parts.length - 1]] = val;
+  }
+
+  function populateAll(data) {
+    document.querySelectorAll('[data-path]').forEach(function(el) {
+      var path = el.getAttribute('data-path');
+      el.value = getProp(data, path);
+      el.oninput = function() {
+        setProp(currentData, path, el.value);
+        markDirty();
+      };
+    });
+
+    renderServices(data.services || []);
+    renderGallery(data.gallery || defaultGallery());
+    renderStats(data.stats || []);
+    renderWhyUs(data.whyUs || []);
+    renderProcess(data.process || []);
+
+    // Overview counters
+    var svCount = (data.services || []).length;
+    var galCount = (data.gallery || defaultGallery()).length;
+    document.getElementById('ov-svc-count').textContent = svCount;
+    document.getElementById('ov-gal-count').textContent = galCount;
+    document.getElementById('badge-svc-count').textContent = svCount;
+    document.getElementById('badge-gal-count').textContent = galCount;
+  }
+
+  function defaultGallery() {
+    return [
+      { id: "g1", category: "media", title: "Studio Control & Video Production", tag: "Media · Broadcast", image: "img/gallery-studio.jpg" },
+      { id: "g2", category: "advertising", title: "National Dailies & Outdoor Displays", tag: "Advertising · Outreach", image: "img/division-advertising.jpg" },
+      { id: "g3", category: "it", title: "Enterprise Hardware & Networking", tag: "IT Supply · Infrastructure", image: "img/gallery-network.jpg" },
+      { id: "g4", category: "media", title: "Documentaries & Institutional Films", tag: "Production · Storytelling", image: "img/division-documentary.jpg" },
+      { id: "g5", category: "media", title: "Television Channel Network Distribution", tag: "Broadcasting · Licensing", image: "img/division-tv-dist.jpg" },
+      { id: "g6", category: "advisory", title: "Executive Boardroom & Project Advisory", tag: "Advisory · Governance", image: "img/division-advisory.jpg" }
+    ];
+  }
+
+  /* Render Services */
+  function renderServices(services) {
+    var container = document.getElementById('services-container');
+    container.innerHTML = '';
+
+    services.forEach(function(s, idx) {
+      var box = document.createElement('div');
+      box.className = 'entity-item-box';
+      box.innerHTML =
+        '<div class="entity-head">' +
+          '<div class="entity-title">' +
+            '<span>Division 0' + (idx + 1) + '</span>' +
+            '<span class="entity-tag-pill">' + (s.tag || 'Sector') + '</span>' +
+          '</div>' +
+          '<button type="button" class="btn btn-danger-soft btn-del-svc">Delete Division</button>' +
+        '</div>' +
+        '<div class="form-grid-2">' +
+          '<div class="form-group">' +
+            '<label>Division Title</label>' +
+            '<input type="text" class="svc-title" value="' + (s.title || '') + '">' +
+          '</div>' +
+          '<div class="form-group">' +
+            '<label>Sector Badge Tag</label>' +
+            '<input type="text" class="svc-tag" value="' + (s.tag || '') + '">' +
+          '</div>' +
+        '</div>' +
+        '<div class="form-group">' +
+          '<label>Operational Summary</label>' +
+          '<textarea class="svc-text" rows="2">' + (s.text || '') + '</textarea>' +
+        '</div>' +
+        '<div class="form-group">' +
+          '<label>Key Capabilities (One bullet per line)</label>' +
+          '<textarea class="svc-points" rows="3">' + (s.points || []).join('\n') + '</textarea>' +
+        '</div>' +
+        '<div class="form-group">' +
+          '<label>Division Photo Banner</label>' +
+          '<div class="uploader-widget">' +
+            '<img src="../' + (s.image || 'img/division-media.jpg') + '" class="uploader-thumb" onerror="this.src=\'../img/favicon.png\'">' +
+            '<input type="text" class="svc-img" value="' + (s.image || '') + '">' +
+            '<button type="button" class="btn btn-ghost btn-upload-trigger">Upload New Photo</button>' +
+          '</div>' +
+        '</div>';
+
+      var titleInput = box.querySelector('.svc-title');
+      titleInput.oninput = function() { s.title = titleInput.value; markDirty(); };
+
+      var tagInput = box.querySelector('.svc-tag');
+      tagInput.oninput = function() { s.tag = tagInput.value; markDirty(); };
+
+      var textInput = box.querySelector('.svc-text');
+      textInput.oninput = function() { s.text = textInput.value; markDirty(); };
+
+      var pointsInput = box.querySelector('.svc-points');
+      pointsInput.oninput = function() {
+        s.points = pointsInput.value.split('\n').map(function(p){ return p.trim(); }).filter(Boolean);
+        markDirty();
+      };
+
+      var imgInput = box.querySelector('.svc-img');
+      var imgThumb = box.querySelector('.uploader-thumb');
+      imgInput.oninput = function() {
+        s.image = imgInput.value;
+        imgThumb.src = '../' + imgInput.value;
+        markDirty();
+      };
+
+      var uploadBtn = box.querySelector('.btn-upload-trigger');
+      uploadBtn.onclick = function() {
+        triggerUpload(imgInput, imgThumb, function(newUrl) {
+          s.image = newUrl;
+          markDirty();
+        });
+      };
+
+      var delBtn = box.querySelector('.btn-del-svc');
+      delBtn.onclick = function() {
+        if (confirm('Permanently remove division "' + (s.title || 'Untitled') + '"?')) {
+          currentData.services.splice(idx, 1);
+          renderServices(currentData.services);
+          markDirty();
+        }
+      };
+
+      container.appendChild(box);
+    });
+  }
+
+  document.getElementById('btn-add-service').addEventListener('click', function() {
+    if (!currentData.services) currentData.services = [];
+    currentData.services.push({
+      id: 'division-' + (currentData.services.length + 1),
+      tag: 'New Sector',
+      title: 'New Commercial Division',
+      text: 'Description of new corporate division services.',
+      points: ['Strategic assessment', 'Direct execution', 'Long-term support'],
+      image: 'img/division-media.jpg'
+    });
+    renderServices(currentData.services);
+    markDirty();
+    showToast('New division added. Customize details below.', true);
+  });
+
+  /* Render Gallery */
+  function renderGallery(gallery) {
+    currentData.gallery = gallery;
+    var container = document.getElementById('gallery-container');
+    container.innerHTML = '';
+
+    gallery.forEach(function(g, idx) {
+      var box = document.createElement('div');
+      box.className = 'entity-item-box';
+      box.innerHTML =
+        '<div class="entity-head">' +
+          '<div class="entity-title">' +
+            '<span>Photo Asset 0' + (idx + 1) + '</span>' +
+            '<span class="entity-tag-pill" style="background:rgba(16,185,129,0.12);color:var(--c-green);">' + (g.category || 'all') + '</span>' +
+          '</div>' +
+          '<button type="button" class="btn btn-danger-soft btn-del-gal">Delete Asset</button>' +
+        '</div>' +
+        '<div class="form-grid-2">' +
+          '<div class="form-group">' +
+            '<label>Asset Caption</label>' +
+            '<input type="text" class="gal-title" value="' + (g.title || '') + '">' +
+          '</div>' +
+          '<div class="form-group">' +
+            '<label>Operational Category</label>' +
+            '<select class="gal-cat">' +
+              '<option value="media"' + (g.category === 'media' ? ' selected' : '') + '>Media &amp; Broadcast</option>' +
+              '<option value="advertising"' + (g.category === 'advertising' ? ' selected' : '') + '>Advertising</option>' +
+              '<option value="it"' + (g.category === 'it' ? ' selected' : '') + '>IT Hardware</option>' +
+              '<option value="advisory"' + (g.category === 'advisory' ? ' selected' : '') + '>Advisory</option>' +
+            '</select>' +
+          '</div>' +
+        '</div>' +
+        '<div class="form-group">' +
+          '<label>Overlay Tagline</label>' +
+          '<input type="text" class="gal-tag" value="' + (g.tag || '') + '">' +
+        '</div>' +
+        '<div class="form-group">' +
+          '<label>High-Resolution File Path</label>' +
+          '<div class="uploader-widget">' +
+            '<img src="../' + (g.image || 'img/hero-broadcast.jpg') + '" class="uploader-thumb" onerror="this.src=\'../img/favicon.png\'">' +
+            '<input type="text" class="gal-img" value="' + (g.image || '') + '">' +
+            '<button type="button" class="btn btn-ghost btn-upload-trigger">Upload New Image</button>' +
+          '</div>' +
+        '</div>';
+
+      var titleInput = box.querySelector('.gal-title');
+      titleInput.oninput = function() { g.title = titleInput.value; markDirty(); };
+
+      var catInput = box.querySelector('.gal-cat');
+      catInput.onchange = function() { g.category = catInput.value; markDirty(); };
+
+      var tagInput = box.querySelector('.gal-tag');
+      tagInput.oninput = function() { g.tag = tagInput.value; markDirty(); };
+
+      var imgInput = box.querySelector('.gal-img');
+      var imgThumb = box.querySelector('.uploader-thumb');
+      imgInput.oninput = function() {
+        g.image = imgInput.value;
+        imgThumb.src = '../' + imgInput.value;
+        markDirty();
+      };
+
+      var uploadBtn = box.querySelector('.btn-upload-trigger');
+      uploadBtn.onclick = function() {
+        triggerUpload(imgInput, imgThumb, function(newUrl) {
+          g.image = newUrl;
+          markDirty();
+        });
+      };
+
+      var delBtn = box.querySelector('.btn-del-gal');
+      delBtn.onclick = function() {
+        if (confirm('Delete photo asset "' + (g.title || 'Untitled') + '"?')) {
+          currentData.gallery.splice(idx, 1);
+          renderGallery(currentData.gallery);
+          markDirty();
+        }
+      };
+
+      container.appendChild(box);
+    });
+  }
+
+  document.getElementById('btn-add-gallery').addEventListener('click', function() {
+    if (!currentData.gallery) currentData.gallery = [];
+    currentData.gallery.push({
+      id: 'g' + (currentData.gallery.length + 1),
+      category: 'media',
+      title: 'New Operational Activity',
+      tag: 'Media · Broadcast',
+      image: 'img/gallery-studio.jpg'
+    });
+    renderGallery(currentData.gallery);
+    markDirty();
+    showToast('New photo asset added. Ready for image upload.', true);
+  });
+
+  /* Render Stats */
+  function renderStats(stats) {
+    var container = document.getElementById('stats-container');
+    container.innerHTML = '';
+    stats.forEach(function(st, idx) {
+      var box = document.createElement('div');
+      box.className = 'panel-card';
+      box.innerHTML =
+        '<div class="card-header-bar"><h3>Performance Counter #' + (idx + 1) + '</h3></div>' +
+        '<div class="form-grid-3">' +
+          '<div class="form-group">' +
+            '<label>Target Number</label>' +
+            '<input type="number" class="st-num" value="' + (st.target || 0) + '">' +
+          '</div>' +
+          '<div class="form-group">' +
+            '<label>Suffix (+, %, etc.)</label>' +
+            '<input type="text" class="st-suf" value="' + (st.suffix || '') + '">' +
+          '</div>' +
+          '<div class="form-group">' +
+            '<label>Public Label</label>' +
+            '<input type="text" class="st-lbl" value="' + (st.label || '') + '">' +
+          '</div>' +
+        '</div>';
+
+      var numInput = box.querySelector('.st-num');
+      numInput.oninput = function() { st.target = parseInt(numInput.value, 10) || 0; markDirty(); };
+
+      var sufInput = box.querySelector('.st-suf');
+      sufInput.oninput = function() { st.suffix = sufInput.value; markDirty(); };
+
+      var lblInput = box.querySelector('.st-lbl');
+      lblInput.oninput = function() { st.label = lblInput.value; markDirty(); };
+
+      container.appendChild(box);
+    });
+  }
+
+  /* Render Why Us */
+  function renderWhyUs(whyUs) {
+    var container = document.getElementById('whyUs-container');
+    container.innerHTML = '';
+    whyUs.forEach(function(w, idx) {
+      var box = document.createElement('div');
+      box.className = 'panel-card';
+      box.innerHTML =
+        '<div class="card-header-bar"><h3>Bento Quadrant #' + (idx + 1) + ' (' + (w.tag || '') + ')</h3></div>' +
+        '<div class="form-grid-2">' +
+          '<div class="form-group">' +
+            '<label>Quadrant Headline</label>' +
+            '<input type="text" class="w-title" value="' + (w.title || '') + '">' +
+          '</div>' +
+          '<div class="form-group">' +
+            '<label>Pillar Tag</label>' +
+            '<input type="text" class="w-tag" value="' + (w.tag || '') + '">' +
+          '</div>' +
+        '</div>' +
+        '<div class="form-group">' +
+          '<label>Detailed Assurance Paragraph</label>' +
+          '<textarea class="w-text" rows="3">' + (w.text || '') + '</textarea>' +
+        '</div>';
+
+      var titleInput = box.querySelector('.w-title');
+      titleInput.oninput = function() { w.title = titleInput.value; markDirty(); };
+
+      var tagInput = box.querySelector('.w-tag');
+      tagInput.oninput = function() { w.tag = tagInput.value; markDirty(); };
+
+      var textInput = box.querySelector('.w-text');
+      textInput.oninput = function() { w.text = textInput.value; markDirty(); };
+
+      container.appendChild(box);
+    });
+  }
+
+  /* Render Process */
+  function renderProcess(proc) {
+    var container = document.getElementById('process-container');
+    container.innerHTML = '';
+    proc.forEach(function(pr, idx) {
+      var box = document.createElement('div');
+      box.className = 'panel-card';
+      box.innerHTML =
+        '<div class="card-header-bar"><h3>Workflow Stage 0' + (idx + 1) + '</h3></div>' +
+        '<div class="form-grid-2">' +
+          '<div class="form-group">' +
+            '<label>Stage Code</label>' +
+            '<input type="text" class="pr-step" value="' + (pr.step || '0' + (idx + 1)) + '">' +
+          '</div>' +
+          '<div class="form-group">' +
+            '<label>Stage Designation</label>' +
+            '<input type="text" class="pr-title" value="' + (pr.title || '') + '">' +
+          '</div>' +
+        '</div>' +
+        '<div class="form-group">' +
+          '<label>Operational Protocol Description</label>' +
+          '<textarea class="pr-text" rows="2">' + (pr.text || '') + '</textarea>' +
+        '</div>';
+
+      var stepInput = box.querySelector('.pr-step');
+      stepInput.oninput = function() { pr.step = stepInput.value; markDirty(); };
+
+      var titleInput = box.querySelector('.pr-title');
+      titleInput.oninput = function() { pr.title = titleInput.value; markDirty(); };
+
+      var textInput = box.querySelector('.pr-text');
+      textInput.oninput = function() { pr.text = textInput.value; markDirty(); };
+
+      container.appendChild(box);
+    });
+  }
+
+  /* Commit to Server */
+  function commitChanges() {
+    if (!currentData) return;
+    statusBadge.className = 'status-pill saving';
+    statusBadge.querySelector('.status-text').textContent = 'Synchronizing...';
+
+    fetch('save.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password: PASSWORD, data: currentData })
+    })
+    .then(function(res) { return res.json(); })
+    .then(function(result) {
+      if (result.success) {
+        markClean();
+        showToast('All modifications committed to server (' + result.bytesWritten + ' bytes).', true);
+      } else {
+        markDirty();
+        showToast('Commit rejected: ' + (result.error || 'Server error'), false);
+      }
+    })
+    .catch(function(err) {
+      markDirty();
+      showToast('Network error: ' + err.message, false);
+    });
+  }
+
+  document.getElementById('btn-save').addEventListener('click', commitChanges);
+
+  // Global Ctrl+S shortcut
+  document.addEventListener('keydown', function(e) {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+      e.preventDefault();
+      commitChanges();
+    }
+  });
+
+  /* Download Backup */
+  document.getElementById('btn-download').addEventListener('click', function() {
+    if (!currentData) return;
+    var jsonStr = JSON.stringify(currentData, null, 2);
+    var blob = new Blob([jsonStr], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'aabha-group-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('Backup archive exported successfully.', true);
+  });
+
+  /* Restore from file */
+  document.getElementById('btn-restore').addEventListener('change', function(e) {
+    var file = e.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(evt) {
+      try {
+        var parsed = JSON.parse(evt.target.result);
+        currentData = parsed;
+        populateAll(parsed);
+        markDirty();
+        showToast('Backup archive loaded. Click "Commit Changes" to deploy.', true);
+      } catch (err) {
+        showToast('Invalid JSON file format: ' + err.message, false);
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  /* Upload handler */
+  var fileInput = document.getElementById('shared-file-input');
+  var onUploadSuccessCallback = null;
+
+  function triggerUpload(targetInput, previewImg, onSuccess) {
+    currentUploadTargetInput = targetInput;
+    currentUploadPreviewImg = previewImg;
+    onUploadSuccessCallback = onSuccess;
+    fileInput.value = '';
+    fileInput.click();
+  }
+
+  fileInput.addEventListener('change', function() {
+    var file = fileInput.files[0];
+    if (!file) return;
+
+    var fd = new FormData();
+    fd.append('password', PASSWORD);
+    fd.append('file', file);
+
+    statusBadge.className = 'status-pill saving';
+    statusBadge.querySelector('.status-text').textContent = 'Uploading ' + file.name + '...';
+
+    fetch('upload.php', {
+      method: 'POST',
+      body: fd
+    })
+    .then(function(res) { return res.json(); })
+    .then(function(result) {
+      if (result.success) {
+        if (currentUploadTargetInput) currentUploadTargetInput.value = result.url;
+        if (currentUploadPreviewImg) currentUploadPreviewImg.src = '../' + result.url;
+        if (onUploadSuccessCallback) onUploadSuccessCallback(result.url);
+        markDirty();
+        showToast('Asset uploaded: ' + result.filename, true);
+      } else {
+        markClean();
+        showToast('Upload rejected: ' + (result.error || 'Server error'), false);
+      }
+    })
+    .catch(function(err) {
+      markClean();
+      showToast('Upload failed: ' + err.message, false);
+    });
+  });
+
+})();
+</script>
+</body>
+</html>

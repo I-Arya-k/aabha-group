@@ -1,0 +1,211 @@
+﻿{
+    "site":  {
+                 "brandName":  "Aabha Group",
+                 "brandTagline":  "Partnership for prosperity",
+                 "description":  "Aabha Group Pvt. Ltd. is a Kathmandu-based multi-sector corporate enterprise operating in media development, strategic advertising, IT supply, and business consultancy."
+             },
+    "contact":  {
+                    "email":  "aabhagroup22@gmail.com",
+                    "phone":  "01-5424314",
+                    "address":  "Maharajgunj-03, Kathmandu, Nepal",
+                    "hours":  "Sun - Fri: 9:00 AM - 5:00 PM"
+                },
+    "hero":  {
+                 "eyebrow":  "Certified Private Limited · Kathmandu, Nepal",
+                 "titleStart":  "Partnership for",
+                 "titleEmphasis":  "prosperity.",
+                 "lead":  "Aabha Group Pvt. Ltd. drives growth for enterprises, media houses, and public institutions across Nepal through high-impact media development, strategic advertising, and enterprise IT hardware supply."
+             },
+    "about":  {
+                  "intro":  "Aabha Group Pvt. Ltd. was duly registered with the Office of the Company Registrar, Government of Nepal in Kathmandu on 21 September 2022 (2079 BS).",
+                  "body":  "Founded on the core principle of \u0027Partnership for prosperity\u0027, we collaborate closely with media networks, commercial enterprises, and institutions. Operating from our central office in Maharajgunj, Kathmandu, we deliver dependable solutions in media broadcasting, strategic advertising, and enterprise IT equipment supply.",
+                  "vision":  "To be Nepal\u0027s trusted multi-sector partner, fostering technological empowerment, media sustainability, and shared commercial prosperity.",
+                  "mission":  "To provide high-quality media management, transparent advertising channels, and authentic IT equipment backed by integrity, professionalism, and institutional trust."
+              },
+    "whyUs":  [
+                  {
+                      "icon":  "shield",
+                      "tag":  "Governance",
+                      "title":  "Fully Compliant \u0026 Certified",
+                      "text":  "Registered under Nepal Company Act with verified Company Registration (299638/079/080) and VAT credentials for 100% transparent operations."
+                  },
+                  {
+                      "icon":  "layers",
+                      "tag":  "Capability",
+                      "title":  "Integrated Multi-Sector Scope",
+                      "text":  "Unifying media development, advertising reach, and IT supply under one trusted management framework for streamlined institutional efficiency."
+                  },
+                  {
+                      "icon":  "network",
+                      "tag":  "Reach",
+                      "title":  "Nationwide Network \u0026 Access",
+                      "text":  "Strategic Maharajgunj headquarters with established channels across newspapers, television, radio, online portals, and tech distributors."
+                  },
+                  {
+                      "icon":  "handshake",
+                      "tag":  "Philosophy",
+                      "title":  "True Partnership Ethos",
+                      "text":  "We invest in long-term mutual prosperity with our clients and partners, focusing on sustainable value creation rather than transactional services."
+                  }
+              ],
+    "services":  [
+                     {
+                         "id":  "media",
+                         "tag":  "Broadcasting \u0026 Press",
+                         "title":  "Media Development \u0026 Management",
+                         "text":  "Financial and operational management support for media houses, print newspapers, radio stations, television channels, and digital YouTube networks.",
+                         "points":  [
+                                        "Media management advisory",
+                                        "Support for radio \u0026 TV stations",
+                                        "Online journalism \u0026 digital channel scaling",
+                                        "Content distribution strategies"
+                                    ]
+                     },
+                     {
+                         "id":  "advertising",
+                         "tag":  "Promotion \u0026 Outreach",
+                         "title":  "Strategic Advertising Solutions",
+                         "text":  "High-impact advertising campaigns across leading national dailies, regional newspapers, television networks, FM radio stations, and prime outdoor hoarding boards.",
+                         "points":  [
+                                        "National \u0026 regional press ads",
+                                        "Radio \u0026 TV commercial placements",
+                                        "Prime hoarding board arrangements",
+                                        "Cross-media campaign planning"
+                                    ]
+                     },
+                     {
+                         "id":  "content",
+                         "tag":  "Production \u0026 Storytelling",
+                         "title":  "Documentaries \u0026 Communication",
+                         "text":  "Professional production of IT-related documentaries, corporate videos, institutional communication materials, and multimedia broadcasts.",
+                         "points":  [
+                                        "Corporate \u0026 IT documentaries",
+                                        "Visual communication content",
+                                        "Broadcast-ready audio/video packages",
+                                        "Partner network distribution"
+                                    ]
+                     },
+                     {
+                         "id":  "distribution",
+                         "tag":  "Network Distribution",
+                         "title":  "TV Channel Sales \u0026 Distribution",
+                         "text":  "Authorized agency representation, distribution, and commercial sales of domestic and international television channels across Nepal.",
+                         "points":  [
+                                        "Channel licensing \u0026 representation",
+                                        "Broadcast distribution partnerships",
+                                        "Agency coordination \u0026 management",
+                                        "Subscriber network expansion"
+                                    ]
+                     },
+                     {
+                         "id":  "it-supply",
+                         "tag":  "Hardware \u0026 Infrastructure",
+                         "title":  "IT \u0026 Electronics Supply",
+                         "text":  "Wholesale and retail supply of enterprise computers, commercial laptops, mobile devices, networking cables, and essential electronics equipment.",
+                         "points":  [
+                                        "Bulk computer \u0026 workstation supply",
+                                        "Mobile devices \u0026 institutional hardware",
+                                        "Networking cables \u0026 peripherals",
+                                        "Genuine warranty-backed equipment"
+                                    ]
+                     },
+                     {
+                         "id":  "consulting",
+                         "tag":  "Advisory \u0026 Research",
+                         "title":  "Consulting, Research \u0026 Training",
+                         "text":  "Specialized advisory for education, engineering, and banking projects, alongside media research, professional capacity-building seminars, and workshops.",
+                         "points":  [
+                                        "Project advisory (Education/Banking)",
+                                        "Media audience \u0026 market research",
+                                        "Professional development seminars",
+                                        "Institutional workshops"
+                                    ]
+                     }
+                 ],
+    "values":  [
+                   {
+                       "title":  "Integrity \u0026 Compliance",
+                       "text":  "Operating with utmost transparency, ethical governance, and statutory adherence in all commercial dealings."
+                   },
+                   {
+                       "title":  "Collaborative Prosperity",
+                       "text":  "Believing that true success is mutual, building lasting value for partners, clients, and communities."
+                   },
+                   {
+                       "title":  "Quality \u0026 Authenticity",
+                       "text":  "Delivering genuine IT equipment, certified media channels, and professional services without compromise."
+                   },
+                   {
+                       "title":  "Reliable Execution",
+                       "text":  "Timely project delivery, dependable distribution channels, and responsive institutional support."
+                   }
+               ],
+    "process":  [
+                    {
+                        "step":  "01",
+                        "title":  "Consultation \u0026 Needs Assessment",
+                        "text":  "We review your institutional goals, media objectives, or IT requirements in detail."
+                    },
+                    {
+                        "step":  "02",
+                        "title":  "Tailored Strategy \u0026 Proposal",
+                        "text":  "We formulate a customized action plan with transparent pricing, timelines, and deliverables."
+                    },
+                    {
+                        "step":  "03",
+                        "title":  "Execution \u0026 Delivery",
+                        "text":  "Our team coordinates production, campaign rollout, or hardware procurement with strict quality control."
+                    },
+                    {
+                        "step":  "04",
+                        "title":  "Ongoing Support \u0026 Partnership",
+                        "text":  "We maintain regular communication, providing ongoing advisory, maintenance, and strategic support."
+                    }
+                ],
+    "legal":  {
+                  "regNo":  "299638/079/080",
+                  "vatNo":  "610372917",
+                  "registered":  "21 September 2022",
+                  "type":  "Private Limited Company",
+                  "ministry":  "Office of the Company Registrar, Nepal"
+              },
+    "stats":  [
+                  {
+                      "label":  "Years Active",
+                      "target":  3,
+                      "suffix":  "+"
+                  },
+                  {
+                      "label":  "Service Areas",
+                      "target":  6,
+                      "suffix":  ""
+                  },
+                  {
+                      "label":  "Partner Clients",
+                      "target":  50,
+                      "suffix":  "+"
+                  },
+                  {
+                      "label":  "Statutory Compliance",
+                      "target":  100,
+                      "suffix":  "%"
+                  }
+              ],
+    "highlights":  [
+                       {
+                           "icon":  "shield",
+                           "title":  "Govt. Registered",
+                           "text":  "Pvt. Ltd. under Nepal Company Act"
+                       },
+                       {
+                           "icon":  "layers",
+                           "title":  "Multi-Sector Scope",
+                           "text":  "Media · Advertising · IT Supply"
+                       },
+                       {
+                           "icon":  "handshake",
+                           "title":  "Partnership Ethos",
+                           "text":  "Long-term institutional trust"
+                       }
+                   ]
+}
