@@ -1,0 +1,26 @@
+/* ============================================================
+   ABOUT US PAGE STYLES
+   about-us.php only.
+   ============================================================ */
+
+
+  /* ---------- ABOUT ---------- */
+  .about{background:var(--bg-soft);}
+  .about-grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:56px; align-items:center;}
+  .about-photo{border-radius:22px; overflow:hidden; box-shadow:var(--shadow); aspect-ratio:4/5; position:relative;}
+  .about-photo img{filter:saturate(1.05);}
+  .about-photo .tag{
+    position:absolute; left:16px; bottom:16px; background:rgba(255,255,255,0.92); padding:8px 14px; border-radius:999px;
+    font-family:var(--mono); font-size:11px; letter-spacing:0.05em; color:var(--teal-deep); font-weight:600;
+  }
+  .about-copy p{color:var(--muted); margin-bottom:16px; font-size:15.5px;}
+  .feature-list{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:26px;}
+  .feature{
+    background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px;
+    transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .feature:hover{transform:translateY(-4px); border-color:var(--teal); box-shadow:var(--shadow);}
+  .feature .ic{width:30px; height:30px; color:var(--marigold-deep); margin-bottom:12px;}
+  .feature h4{font-size:15px; margin-bottom:5px; font-family:var(--body); font-weight:700; color:var(--ink-strong);}
+  .feature p{color:var(--muted); font-size:13px; margin:0;}
+  @media(max-width:860px){.about-grid{grid-template-columns:1fr;} .about-photo{aspect-ratio:16/9;}}

@@ -7,6 +7,7 @@
 
   var root = document.body.getAttribute('data-root') || '';
   var currentNav = document.body.getAttribute('data-nav') || '';
+  var currentSubNav = document.body.getAttribute('data-subnav') || '';
 
   /* ── 1. Bundled Default Data (Offline & Local Support) ── */
   var DEFAULT_DATA = {
@@ -70,7 +71,89 @@
       registered: '21 September 2022',
       type: 'Private Limited Company',
       ministry: 'Office of the Company Registrar, Nepal'
-    }
+    },
+    leadershipMessages: [
+      {
+        id: 'chairman',
+        role: 'Chairman',
+        kicker: 'Message from the Chairman',
+        name: 'Kamal K.C.',
+        designation: 'Chairman, Aabha Group Pvt. Ltd.',
+        photo: '',
+        quote: 'Sustainable corporate growth begins when institutional integrity, national outreach, and technological readiness move forward together.',
+        paragraphs: [
+          'Welcome to Aabha Group Pvt. Ltd. Since our incorporation in Kathmandu in September 2022, our guiding philosophy — Partnership for Prosperity — has shaped every relationship we build with media institutions, commercial enterprises, and public-sector partners across Nepal.',
+          'In an era where reliable communication and modern digital infrastructure define organizational resilience, Aabha Group bridges three essential pillars: responsible media development, strategic national advertising, and certified enterprise IT hardware supply.',
+          'Our commitment remains unwavering: to uphold statutory transparency, deliver measurable value, and stand as a dependable long-term partner in Nepal’s evolving media and technology landscape.'
+        ]
+      },
+      {
+        id: 'director',
+        role: 'Director',
+        kicker: 'Message from the Director',
+        name: 'Pramod Khanal',
+        designation: 'Director, Aabha Group Pvt. Ltd.',
+        photo: '',
+        quote: 'Operational excellence is built on disciplined execution, transparent governance, and genuine accountability to every client we serve.',
+        paragraphs: [
+          'At Aabha Group Pvt. Ltd., our operational mandate focuses on translating strategic vision into dependable, on-time delivery across broadcasting, multi-channel advertising, and enterprise hardware procurement.',
+          'From coordinating high-visibility campaigns across national dailies, television, and FM networks to supplying warranty-backed computing and networking systems, our teams maintain rigorous quality assurance at every stage of engagement.',
+          'We thank our partner organizations, media houses, and institutional clients for placing their trust in us as we continue expanding our service footprint nationwide.'
+        ]
+      },
+      {
+        id: 'managing-director',
+        role: 'Managing Director',
+        kicker: 'Message from the Managing Director',
+        name: 'Yet to be selected',
+        designation: 'Managing Director, Aabha Group Pvt. Ltd.',
+        photo: '',
+        quote: 'True partnership means aligning our capabilities directly with the ambitions, timelines, and long-term prosperity of our clients.',
+        paragraphs: [
+          'The position of Managing Director at Aabha Group Pvt. Ltd. is currently yet to be selected as the Board finalizes executive leadership to guide our expanding multi-sector operations in Kathmandu and nationwide.',
+          'During this transition, our executive board and operational divisions continue delivering integrated media management, creative documentary production, advertising outreach, and enterprise IT supply under one cohesive framework.',
+          'We look forward to welcoming leadership that further strengthens our commitment to clarity, statutory compliance, and measurable impact for all partner organizations.'
+        ]
+      }
+    ],
+    ongoingProjects: [
+      {
+        id: 'project-1',
+        number: 1,
+        category: 'media',
+        sector: 'Media & Broadcast',
+        title: 'National Broadcast & Digital Media Network Expansion',
+        description: 'Operational and financial management support for television broadcasters, FM radio stations, and digital YouTube media networks across Nepal to strengthen programming quality and audience reach.',
+        image: 'img/division-media.jpg'
+      },
+      {
+        id: 'project-2',
+        number: 2,
+        category: 'advertising',
+        sector: 'Advertising & Outreach',
+        title: 'Integrated Multi-Channel Advertising Campaign',
+        description: 'Coordinated nationwide advertising rollout combining leading Nepali daily newspapers, prime-time television and FM radio placements, and high-visibility outdoor hoarding boards in Kathmandu.',
+        image: 'img/division-advertising.jpg'
+      },
+      {
+        id: 'project-3',
+        number: 3,
+        category: 'it',
+        sector: 'IT Infrastructure',
+        title: 'Enterprise IT Hardware & Networking Deployment',
+        description: 'Institutional procurement and deployment of certified desktop workstations, commercial laptops, structured networking cables, and enterprise hardware backed by full manufacturer warranties.',
+        image: 'img/division-it-supply.jpg'
+      },
+      {
+        id: 'project-4',
+        number: 4,
+        category: 'media',
+        sector: 'Production & Media',
+        title: 'Corporate Documentary & Institutional Communication',
+        description: 'End-to-end production of IT-focused documentaries, corporate profile films, and broadcast-ready multimedia communication packages for partner institutions and media networks.',
+        image: 'img/division-documentary.jpg'
+      }
+    ]
   };
 
   /* Helper: escape HTML */
@@ -90,19 +173,49 @@
 
     var navItems = [
       { id: 'home',     href: root + 'index.html',          label: 'Home' },
-      { id: 'about',    href: root + 'pages/about-us.html', label: 'About Us' },
+      {
+        id: 'about',
+        href: root + 'pages/about-us.html',
+        label: 'About Us',
+        children: [
+          { sub: 'profile',  href: root + 'pages/about-us.html',            label: 'About Aabha Group',   desc: 'Corporate profile, vision & values' },
+          { sub: 'messages', href: root + 'pages/leadership-messages.html', label: 'Leadership Messages', desc: 'Chairman, Director & Managing Director' },
+          { sub: 'projects', href: root + 'pages/ongoing-projects.html',    label: 'Ongoing Projects',    desc: 'Active national initiatives & rollouts' }
+        ]
+      },
       { id: 'services', href: root + 'pages/services.html', label: 'Services' },
       { id: 'contact',  href: root + 'pages/contact.html',  label: 'Contact' }
     ];
 
+    var chevronSvg = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+
     var desktopLinks = navItems.map(function (item) {
       var cls = item.id === currentNav ? ' class="active"' : '';
-      return '<li><a href="' + item.href + '"' + cls + '>' + esc(item.label) + '</a></li>';
+      if (!item.children) {
+        return '<li><a href="' + item.href + '"' + cls + '>' + esc(item.label) + '</a></li>';
+      }
+      var triggerCls = 'nav-dropdown-trigger' + (item.id === currentNav ? ' active' : '');
+      var subHtml = item.children.map(function (ch) {
+        var subActive = (item.id === currentNav && ch.sub === currentSubNav) ? ' class="active"' : '';
+        return '<a href="' + ch.href + '"' + subActive + '>' + esc(ch.label) + '<small>' + esc(ch.desc) + '</small></a>';
+      }).join('');
+      return '<li class="nav-dropdown">' +
+        '<a href="' + item.href + '" class="' + triggerCls + '">' + esc(item.label) + chevronSvg + '</a>' +
+        '<div class="nav-dropdown-menu">' + subHtml + '</div>' +
+      '</li>';
     }).join('');
 
     var drawerLinks = navItems.map(function (item) {
       var cls = item.id === currentNav ? ' class="active"' : '';
-      return '<a href="' + item.href + '"' + cls + '>' + esc(item.label) + '</a>';
+      var html = '<a href="' + item.href + '"' + cls + '>' + esc(item.label) + '</a>';
+      if (item.children) {
+        var subDrawer = item.children.map(function (ch) {
+          var subCls = 'drawer-sublink' + ((item.id === currentNav && ch.sub === currentSubNav) ? ' active' : '');
+          return '<a href="' + ch.href + '" class="' + subCls + '">' + esc(ch.label) + '</a>';
+        }).join('');
+        html += '<div class="drawer-subnav">' + subDrawer + '</div>';
+      }
+      return html;
     }).join('');
 
     return '' +
@@ -195,6 +308,8 @@
               '<ul class="footer-links">' +
                 '<li><a href="' + root + 'index.html">Home Overview</a></li>' +
                 '<li><a href="' + root + 'pages/about-us.html">About Aabha Group</a></li>' +
+                '<li><a href="' + root + 'pages/leadership-messages.html">Leadership Messages</a></li>' +
+                '<li><a href="' + root + 'pages/ongoing-projects.html">Ongoing Projects</a></li>' +
                 '<li><a href="' + root + 'pages/services.html">Comprehensive Services</a></li>' +
                 '<li><a href="' + root + 'index.html#governance">Corporate Governance</a></li>' +
                 '<li><a href="' + root + 'pages/contact.html">Contact &amp; Location</a></li>' +
@@ -364,10 +479,12 @@
     window.AABHA.data = data;
 
     /* Invoke page-specific renderers */
-    if (typeof window.renderHomePage     === 'function') window.renderHomePage(data);
-    if (typeof window.renderAboutPage    === 'function') window.renderAboutPage(data);
-    if (typeof window.renderServicesPage === 'function') window.renderServicesPage(data);
-    if (typeof window.renderContactPage  === 'function') window.renderContactPage(data);
+    if (typeof window.renderHomePage       === 'function') window.renderHomePage(data);
+    if (typeof window.renderAboutPage      === 'function') window.renderAboutPage(data);
+    if (typeof window.renderLeadershipPage === 'function') window.renderLeadershipPage(data);
+    if (typeof window.renderProjectsPage   === 'function') window.renderProjectsPage(data);
+    if (typeof window.renderServicesPage   === 'function') window.renderServicesPage(data);
+    if (typeof window.renderContactPage    === 'function') window.renderContactPage(data);
   }
 
   /* ── 8. Public Namespace ── */

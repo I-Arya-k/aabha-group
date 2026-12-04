@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Content Manager · Shangri-La Globe Travels</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,300;8..144,400;8..144,500;8..144,600;8..144,700;8..144,800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FBF7EF; --bg-soft:#F4EEE0; --card:#FFFFFF; --ink:#22301F; --ink-strong:#16321F;
+    --navy:#5E7460; --muted:#5B6B58; --muted-soft:#8A9686; --teal:#2F7A6B; --teal-deep:#1F5A4E;
+    --marigold:#D9962F; --marigold-deep:#B87A22; --marigold-tint:#F6E3BE;
+    --line:rgba(29,58,52,0.14); --line-strong:rgba(29,58,52,0.26);
+    --danger:#B23A3A; --danger-tint:#F7E3E0;
+    --display:'Roboto Flex', sans-serif; --body:'Roboto Flex', sans-serif; --mono:'Roboto Flex', sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:var(--bg-soft); color:var(--ink); font-family:var(--body); line-height:1.55;}
+  h1,h2,h3{font-family:var(--display); color:var(--ink-strong); font-weight:600;}
+  button{font-family:inherit; cursor:pointer; border:none;}
+  input, textarea, select{font-family:inherit; font-size:14px; color:var(--ink);}
+  .ic-inline{width:14px; height:14px; flex-shrink:0;}
+  .accent-bar{height:4px; background:linear-gradient(90deg, var(--teal), var(--marigold)); position:sticky; top:0; z-index:60;}
+
+  /* ---- Gate ---- */
+  #gate{position:fixed; inset:0; background:var(--navy); display:flex; align-items:center; justify-content:center; z-index:999; flex-direction:column; gap:18px;}
+  #gate .box{background:var(--bg); border-radius:18px; padding:36px 40px; width:min(360px,90vw); box-shadow:0 30px 70px -20px rgba(0,0,0,0.5); text-align:center;}
+  #gate h2{font-size:22px; margin-bottom:8px;}
+  #gate p{color:var(--muted); font-size:13.5px; margin-bottom:20px;}
+  #gate input{width:100%; padding:12px 14px; border-radius:10px; border:1px solid var(--line-strong); margin-bottom:12px; background:#fff;}
+  #gate button{width:100%; padding:12px; border-radius:10px; background:linear-gradient(135deg,var(--marigold),var(--marigold-deep)); color:#fff; font-weight:600;}
+  #gate .err{color:var(--danger); font-size:12.5px; margin-top:8px; min-height:16px;}
+  #gate .note{color:#9FB3A7; font-size:11.5px; margin-top:16px; max-width:320px;}
+
+  /* ---- Shell ---- */
+  #app{display:none;}
+  header{
+    position:sticky; top:0; z-index:50; background:rgba(251,247,239,0.92); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line); padding:14px 26px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  }
+  header .brand{display:flex; align-items:center; gap:10px; font-family:var(--display); font-weight:600; font-size:17px;}
+  header .brand svg{width:24px; height:24px; color:var(--teal-deep);}
+  header .brand .brand-logo{width:28px; height:28px; border-radius:8px; object-fit:cover; flex-shrink:0;}
+  header .brand .sub{display:block; font-family:var(--mono); font-size:10px; letter-spacing:0.1em; color:var(--muted); text-transform:uppercase; font-weight:400;}
+  .hdr-actions{display:flex; gap:10px; align-items:center; flex-wrap:wrap;}
+  .btn{display:inline-flex; align-items:center; gap:8px; padding:10px 18px; border-radius:999px; font-weight:600; font-size:13.5px;}
+  .btn-primary{background:linear-gradient(135deg,var(--marigold),var(--marigold-deep)); color:#fff;}
+  .btn-ghost{background:#fff; border:1px solid var(--line-strong); color:var(--ink-strong);}
+  .btn-danger{background:var(--danger-tint); color:var(--danger); border:1px solid rgba(178,58,58,0.25);}
+  #save-status{font-family:var(--mono); font-size:11.5px; color:var(--teal-deep); min-width:150px;}
+
+  .layout{display:grid; grid-template-columns:230px 1fr; max-width:1240px; margin:0 auto;}
+  nav.sidenav{padding:26px 14px; position:sticky; top:65px; align-self:start; height:calc(100vh - 65px); overflow-y:auto;}
+  nav.sidenav button{
+    display:flex; align-items:center; gap:10px; width:100%; text-align:left; padding:11px 14px; border-radius:10px;
+    background:transparent; color:var(--muted); font-size:13.5px; font-weight:600; margin-bottom:2px;
+    border-left:3px solid transparent; transition:background .18s ease, color .18s ease, border-color .18s ease;
+  }
+  nav.sidenav button svg{width:16px; height:16px; flex-shrink:0; color:var(--muted-soft);}
+  nav.sidenav button.active{background:var(--card); color:var(--teal-deep); border-left-color:var(--marigold); box-shadow:0 1px 0 var(--line);}
+  nav.sidenav button.active svg{color:var(--teal-deep);}
+  nav.sidenav button:hover{color:var(--teal-deep);}
+  nav.sidenav button:hover svg{color:var(--teal-deep);}
+  nav.sidenav .count{margin-left:auto; font-family:var(--mono); font-size:10.5px; color:var(--muted-soft); background:var(--bg-soft); padding:2px 7px; border-radius:999px;}
+
+  nav.sidenav .sidenav-group{margin-bottom:2px;}
+  nav.sidenav .sidenav-row{display:flex; align-items:stretch; gap:0;}
+  nav.sidenav .sidenav-row button[data-panel]{flex:1; margin-bottom:0;}
+  nav.sidenav .gallery-chev-btn{
+    width:30px; flex-shrink:0; display:flex; align-items:center; justify-content:center; padding:0; margin:0;
+    background:transparent; border-radius:8px; color:var(--muted-soft); border-left:3px solid transparent;
+  }
+  nav.sidenav .gallery-chev-btn:hover{color:var(--teal-deep); background:var(--card);}
+  nav.sidenav .gallery-chev-btn svg{width:14px; height:14px; color:inherit; transition:transform .2s ease;}
+  nav.sidenav .gallery-chev-btn svg.open{transform:rotate(180deg);}
+  nav.sidenav .sidenav-sub{
+    max-height:0; overflow:hidden; transition:max-height .22s ease;
+    display:flex; flex-direction:column;
+  }
+  nav.sidenav .sidenav-sub.open{max-height:600px;}
+  nav.sidenav .sidenav-sub button{
+    width:100%; text-align:left; padding:8px 14px 8px 38px; margin-bottom:0; border-radius:8px;
+    background:transparent; color:var(--muted-soft); font-size:12.5px; font-weight:600;
+    border-left:3px solid transparent; display:flex; align-items:center; gap:8px;
+  }
+  nav.sidenav .sidenav-sub button .gp-dot{width:5px; height:5px; border-radius:50%; background:var(--line-strong); flex-shrink:0;}
+  nav.sidenav .sidenav-sub button .gp-name{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  nav.sidenav .sidenav-sub button:hover{color:var(--teal-deep);}
+  nav.sidenav .sidenav-sub button:hover .gp-dot{background:var(--teal);}
+  nav.sidenav .sidenav-sub button.active{color:var(--teal-deep); border-left-color:var(--marigold);}
+  nav.sidenav .sidenav-sub button.active .gp-dot{background:var(--marigold);}
+  nav.sidenav .sidenav-sub-empty{padding:6px 14px 8px 38px; font-size:11.5px; color:var(--muted-soft); font-style:italic;}
+
+  .card.flash{animation:gal-flash 1.4s ease;}
+  @keyframes gal-flash{
+    0%{box-shadow:0 0 0 3px rgba(212,140,60,0.55);}
+    100%{box-shadow:none;}
+  }
+
+  main{padding:30px 30px 100px;}
+  .panel{display:none;}
+  .panel.active{display:block;}
+  .panel-head{margin-bottom:22px; display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap;}
+  .panel-head h2{font-size:24px;}
+  .panel-head p{color:var(--muted); font-size:13.5px; margin-top:4px;}
+
+  .filter-bar{
+    display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 16px; margin-bottom:16px;
+  }
+  .filter-bar span{font-size:13px; color:var(--muted);}
+  .filter-bar strong{color:var(--teal-deep);}
+
+  .card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px; margin-bottom:16px;}
+  .card-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;}
+  .card-head .idx{font-family:var(--mono); font-size:11px; color:var(--muted-soft); text-transform:uppercase; letter-spacing:0.06em;}
+  .row{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;}
+  .row.three{grid-template-columns:1fr 1fr 1fr;}
+  .field{margin-bottom:14px;}
+  .field label{display:block; font-size:12px; color:var(--muted); margin-bottom:6px; font-weight:600;}
+  .field input, .field textarea, .field select{
+    width:100%; padding:10px 12px; border-radius:9px; border:1px solid var(--line-strong); background:var(--bg);
+  }
+  .field input:focus, .field textarea:focus, .field select:focus{outline:2px solid var(--teal); outline-offset:1px;}
+  .field textarea{resize:vertical; min-height:64px;}
+  .field .hint, p.hint{font-size:11px; color:var(--muted-soft); margin-top:4px;}
+  .thumb{width:100%; height:90px; border-radius:8px; object-fit:cover; background:var(--bg-soft); margin-top:6px; border:1px solid var(--line);}
+  .upload-row{display:flex; align-items:center; gap:10px; margin-top:8px;}
+  .upload-btn{
+    display:inline-flex; align-items:center; gap:7px; padding:8px 14px; border-radius:999px;
+    background:#fff; border:1px solid var(--line-strong); color:var(--ink-strong); font-size:12.5px; font-weight:600; cursor:pointer;
+  }
+  .upload-btn:hover{border-color:var(--teal-deep); color:var(--teal-deep);}
+  .upload-status{font-family:var(--mono); font-size:11px; color:var(--teal-deep);}
+  .checkbox-field label{display:flex; align-items:center; gap:9px; font-weight:600; font-size:13.5px; cursor:pointer;}
+  .checkbox-field input[type="checkbox"]{width:16px; height:16px; cursor:pointer;}
+  .hidden{display:none !important;}
+  .icon-btn{padding:8px 12px; border-radius:8px; font-size:12.5px; font-weight:600;}
+  .add-btn{width:100%; padding:14px; border-radius:12px; border:1.5px dashed var(--line-strong); background:transparent; color:var(--teal-deep); font-weight:700; font-size:13.5px;}
+  .add-btn:hover{border-color:var(--teal); background:rgba(47,122,107,0.05);}
+  .meta-tags{display:flex; gap:8px; flex-wrap:wrap;}
+  .meta-tags input{width:auto; flex:1; min-width:90px;}
+  .toast{
+    position:fixed; bottom:24px; right:24px; background:var(--navy); color:#fff; padding:14px 20px; border-radius:12px;
+    font-size:13.5px; box-shadow:0 20px 50px -10px rgba(0,0,0,0.4); z-index:200; opacity:0; transform:translateY(10px); transition:all .3s ease; pointer-events:none;
+    max-width:340px; line-height:1.5;
+  }
+  .toast.show{opacity:1; transform:translateY(0);}
+
+  .stars-input{display:flex; gap:4px;}
+  .stars-input button{background:none; font-size:22px; color:var(--line-strong); padding:0;}
+  .stars-input button.on{color:var(--marigold-deep);}
+
+  @media(max-width:820px){
+    .layout{grid-template-columns:1fr;}
+    nav.sidenav{position:static; height:auto; display:flex; flex-wrap:wrap; gap:6px; padding:16px 20px;}
+    nav.sidenav button{width:auto;}
+    .row, .row.three{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+<symbol id="a-ic-mountain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 20L9 7l4 6 2-3 7 10H2z"/><circle cx="18" cy="6" r="2"/></symbol>
+<symbol id="a-ic-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.4 4 5.6 4 9s-1.5 6.6-4 9c-2.5-2.4-4-5.6-4-9s1.5-6.6 4-9z"/></symbol>
+<symbol id="a-ic-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.7"/><path d="M4 17l5-5 3.5 3.5L16 12l4 5"/></symbol>
+<symbol id="a-ic-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7.5" height="7.5" rx="1.2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.2"/></symbol>
+<symbol id="a-ic-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v16H6.5A2.5 2.5 0 004 21z"/><path d="M4 5.5v15.5"/><path d="M8 8h9M8 12h9"/></symbol>
+<symbol id="a-ic-quill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 4c-4 0-9 2-12 6-2 2.7-3 5-3.5 8 3-.5 5.3-1.5 8-3.5 4-3 6-8 6-9.5C18.5 4.7 18 4.3 20 4z"/><path d="M9.5 14.5L4.5 19.5"/></symbol>
+<symbol id="a-ic-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 4l6 2 6-2v16l-6 2-6-2-6 2V6l6-2z"/><path d="M9 4v16M15 6v16"/></symbol>
+<symbol id="a-ic-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M15 9l-2 6-6 2 2-6 6-2z"/></symbol>
+<symbol id="a-ic-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="7.5" width="17" height="13" rx="2"/><path d="M8.5 7.5V6a2.5 2.5 0 012.5-2.5h2A2.5 2.5 0 0115.5 6v1.5"/><path d="M3.5 12.5h17"/></symbol>
+<symbol id="a-ic-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4a5 5 0 015 5v2.5c0 1.4.5 2.7 1.4 3.8H5.6C6.5 14.2 7 12.9 7 11.5V9a5 5 0 015-5z"/><path d="M9.5 18a2.5 2.5 0 005 0"/></symbol>
+<symbol id="a-ic-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="8.5" r="2.6"/><path d="M15.5 14.3c2.6.4 4.5 2.4 4.5 5.2"/></symbol>
+<symbol id="a-ic-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v11H9l-4 4v-4H4z"/></symbol>
+<symbol id="a-ic-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.3"/></symbol>
+<symbol id="a-ic-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6.5A1.5 1.5 0 014.5 5h4.6l1.8 2H19.5A1.5 1.5 0 0121 8.5v9A1.5 1.5 0 0119.5 19h-15A1.5 1.5 0 013 17.5z"/></symbol>
+<symbol id="a-ic-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v12M7.5 11l4.5 4.5L16.5 11"/><path d="M4 19.5h16"/></symbol>
+<symbol id="a-ic-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21V9M7.5 13l4.5-4.5L16.5 13"/><path d="M4 4.5h16"/></symbol>
+<symbol id="a-ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+<symbol id="a-ic-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 11A8 8 0 105.5 6.5M20 11V5M20 11h-6"/></symbol>
+<symbol id="a-ic-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 7h11l-3-3M17 17H6l3 3"/></symbol>
+</svg>
+
+<!-- Simple front-door gate. Client-side only — a deterrent for casual visitors,
+     not real security. See the note at the bottom of this box. -->
+<div id="gate">
+  <div class="box">
+    <h2>Content Manager</h2>
+    <p>Shangri-La Globe Travels — enter the site password to edit content.</p>
+    <input type="password" id="gate-pass" placeholder="Password" autocomplete="off">
+    <button id="gate-btn">Unlock</button>
+    <div class="err" id="gate-err"></div>
+    <div class="note">This is a simple browser lock, not server-side security. Don't rely on it to protect sensitive data — keep this file's URL private, or ask your host to password-protect the folder for real protection.</div>
+  </div>
+</div>
+
+<div id="app">
+  <div class="accent-bar"></div>
+  <header>
+    <div class="brand">
+      <img id="admin-brand-logo" class="brand-logo" alt="" style="display:none;">
+      <svg id="admin-brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 20L9 7l4 6 2-3 7 10H2z"/><circle cx="18" cy="6" r="2"/></svg>
+      <span>Content Manager<span class="sub">Shangri-La Globe Travels</span></span>
+    </div>
+    <div class="hdr-actions">
+      <span id="save-status"></span>
+      <label class="btn btn-ghost" for="file-load" style="cursor:pointer;"><svg class="ic-inline"><use href="#a-ic-folder"/></svg>Load a content.json</label>
+      <input type="file" id="file-load" accept="application/json" style="display:none;">
+      <button class="btn btn-danger" id="reset-btn"><svg class="ic-inline"><use href="#a-ic-refresh"/></svg>Reload from site</button>
+      <button class="btn btn-ghost" id="download-btn"><svg class="ic-inline"><use href="#a-ic-download"/></svg>Download content.json</button>
+      <button class="btn btn-primary" id="save-btn"><svg class="ic-inline"><use href="#a-ic-check"/></svg>Save to site</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="sidenav" id="sidenav">
+      <button data-panel="site"><svg><use href="#a-ic-globe"/></svg>Site &amp; Navbar</button>
+      <button data-panel="hero"><svg><use href="#a-ic-mountain"/></svg>Hero &amp; Stats</button>
+      <button data-panel="homepage"><svg><use href="#a-ic-grid"/></svg>Homepage Extras</button>
+      <button data-panel="about"><svg><use href="#a-ic-book"/></svg>About</button>
+      <button data-panel="chairman"><svg><use href="#a-ic-quill"/></svg>Chairman's Message</button>
+      <button data-panel="tourspages"><svg><use href="#a-ic-compass"/></svg>Tours Page Text</button>
+      <div class="sidenav-group">
+        <div class="sidenav-row">
+          <button data-panel="packages" id="packages-main-btn"><svg><use href="#a-ic-bag"/></svg>Packages <span class="count" id="count-packages">0</span></button>
+          <button type="button" class="gallery-chev-btn" id="packages-chev-btn" aria-label="Toggle packages list">
+            <svg id="packages-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </div>
+        <div class="sidenav-sub" id="packages-sub"></div>
+      </div>
+      <button data-panel="services"><svg><use href="#a-ic-bell"/></svg>Services <span class="count" id="count-services">0</span></button>
+      <div class="sidenav-group">
+        <div class="sidenav-row">
+          <button data-panel="gallery" id="gallery-main-btn"><svg><use href="#a-ic-image"/></svg>Gallery <span class="count" id="count-gallery">0</span></button>
+          <button type="button" class="gallery-chev-btn" id="gallery-chev-btn" aria-label="Toggle places list">
+            <svg id="gallery-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </div>
+        <div class="sidenav-sub" id="gallery-sub"></div>
+      </div>
+      <button data-panel="team"><svg><use href="#a-ic-users"/></svg>Team <span class="count" id="count-team">0</span></button>
+      <button data-panel="testimonials"><svg><use href="#a-ic-chat"/></svg>Testimonials <span class="count" id="count-testimonials">0</span></button>
+      <button data-panel="contact"><svg><use href="#a-ic-pin"/></svg>Contact &amp; Footer</button>
+    </nav>
+
+    <main>
+      <div class="panel" data-panel="site">
+        <div class="panel-head"><div><h2>Site &amp; Navbar</h2><p>Logo, brand name, and the social links shown in the top bar and footer.</p></div></div>
+        <div class="card">
+          <div class="row">
+            <div class="field">
+              <label>Logo image URL</label><input id="s-logo">
+              <div class="upload-row">
+                <label class="upload-btn" for="s-logo-file"><svg class="ic-inline"><use href="#a-ic-upload"/></svg>Upload from computer</label>
+                <input type="file" id="s-logo-file" accept="image/png,image/jpeg,image/webp,image/gif" style="display:none">
+                <span class="upload-status" id="s-logo-status"></span>
+              </div>
+              <img class="thumb" id="s-logo-thumb" style="width:90px;height:90px;border-radius:12px;">
+            </div>
+            <div class="field">
+              <label>Brand name (shown next to logo)</label><input id="s-name">
+              <div class="field" style="margin-top:14px;"><label>Tagline (small line under brand name)</label><input id="s-tagline"></div>
+            </div>
+          </div>
+          <div class="hint" style="margin:-6px 0 14px;">Tip: any image URL works — try a square logo around 200×200px for the sharpest result.</div>
+        </div>
+        <div class="card">
+          <h3 style="font-size:16px;margin-bottom:14px;">Social links</h3>
+          <div class="row three">
+            <div class="field"><label>Facebook URL</label><input id="s-fb"></div>
+            <div class="field"><label>Instagram URL</label><input id="s-ig"></div>
+            <div class="field"><label>YouTube URL</label><input id="s-yt"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" data-panel="hero">
+        <div class="panel-head"><div><h2>Hero &amp; Stats</h2><p>The banner and the four numbers just below it.</p></div></div>
+        <div class="card">
+          <div class="field"><label>Eyebrow text (small line above the headline)</label><input id="h-eyebrow"></div>
+          <div class="row three">
+            <div class="field"><label>Headline — line 1</label><input id="h-line1"></div>
+            <div class="field"><label>Headline — emphasized word</label><input id="h-emph"></div>
+            <div class="field"><label>Headline — line 2</label><input id="h-line2"></div>
+          </div>
+          <div class="field"><label>Subheading paragraph</label><textarea id="h-lead"></textarea></div>
+        </div>
+        <h3 style="font-size:16px;margin:22px 0 12px;">Hero background video</h3>
+        <div id="hero-video-wrap" class="card">
+          <div class="field"><label>Video URL (.mp4 or .webm — keep it short, ~10–20s, and under ~15MB so it loads fast)</label><input id="h-video-url" placeholder="Paste a video URL, or upload one below">
+            <div class="upload-row">
+              <label class="upload-btn" for="h-video-file"><svg class="ic-inline"><use href="#a-ic-upload"/></svg>Upload from computer</label>
+              <input type="file" id="h-video-file" accept="video/mp4,video/webm" style="display:none">
+              <span class="upload-status" id="h-video-status"></span>
+            </div>
+            <video id="h-video-thumb" class="thumb" muted playsinline style="display:none;object-fit:cover;"></video>
+            <p style="font-size:12px;color:var(--muted,#6b7280);margin-top:8px;">The video plays muted and on a loop. If it's off, or fails to load, the hero just shows a plain brand-colored background behind the headline.</p>
+          </div>
+        </div>
+        <h3 style="font-size:16px;margin:22px 0 12px;">Stat counters</h3>
+        <div id="stats-list"></div>
+        <h3 style="font-size:16px;margin:22px 0 12px;">Highlight badges (the 3 badges over the hero video)</h3>
+        <div id="highlight-list"></div>
+      </div>
+
+      <div class="panel" data-panel="homepage">
+        <div class="panel-head"><div><h2>Homepage Extras</h2><p>The "Why travel with us" cards, the 3-step process, and the closing call-to-action.</p></div></div>
+        <h3 style="font-size:16px;margin-bottom:12px;">Why Travel With Us (cards)</h3>
+        <div id="why-list"></div>
+        <button class="add-btn" id="add-why">+ Add a "why" card</button>
+
+        <h3 style="font-size:16px;margin:26px 0 12px;">3-Step Process section</h3>
+        <div class="card">
+          <div class="field"><label>Eyebrow</label><input id="pr-eyebrow"></div>
+          <div class="field"><label>Heading</label><input id="pr-heading"></div>
+          <div class="field"><label>Description</label><textarea id="pr-text"></textarea></div>
+        </div>
+        <div id="process-list"></div>
+
+        <h3 style="font-size:16px;margin:26px 0 12px;">Closing "Take a Tour With" section</h3>
+        <div class="card">
+          <div class="row">
+            <div class="field"><label>Eyebrow</label><input id="ct-eyebrow"></div>
+            <div class="field"><label>Heading</label><input id="ct-heading"></div>
+          </div>
+          <div class="field"><label>Description</label><textarea id="ct-text"></textarea></div>
+          <div class="field"><label>Checklist bullets (one per line)</label><textarea id="ct-bullets" rows="3"></textarea></div>
+          <div class="row">
+            <div class="field"><label>Photo 1 URL</label><input id="ct-photo1">
+              <div class="upload-row">
+                <label class="upload-btn" for="ct-photo1-file"><svg class="ic-inline"><use href="#a-ic-upload"/></svg>Upload from computer</label>
+                <input type="file" id="ct-photo1-file" accept="image/png,image/jpeg,image/webp,image/gif" style="display:none">
+                <span class="upload-status" id="ct-photo1-status"></span>
+              </div>
+              <img class="thumb" id="ct-photo1-thumb"></div>
+            <div class="field"><label>Photo 2 URL</label><input id="ct-photo2">
+              <div class="upload-row">
+                <label class="upload-btn" for="ct-photo2-file"><svg class="ic-inline"><use href="#a-ic-upload"/></svg>Upload from computer</label>
+                <input type="file" id="ct-photo2-file" accept="image/png,image/jpeg,image/webp,image/gif" style="display:none">
+                <span class="upload-status" id="ct-photo2-status"></span>
+              </div>
+              <img class="thumb" id="ct-photo2-thumb"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" data-panel="about">
+        <div class="panel-head"><div><h2>About Section</h2><p>The story block with the Kathmandu photo, shown on Home and About Us.</p></div></div>
+        <div class="card">
+          <div class="field"><label>Eyebrow</label><input id="a-eyebrow"></div>
+          <div class="field"><label>Heading</label><input id="a-heading"></div>
+          <div class="row">
+            <div class="field"><label>Photo URL</label><input id="a-photo">
+              <div class="upload-row">
+                <label class="upload-btn" for="a-photo-file"><svg class="ic-inline"><use href="#a-ic-upload"/></svg>Upload from computer</label>
+                <input type="file" id="a-photo-file" accept="image/png,image/jpeg,image/webp,image/gif" style="display:none">
+                <span class="upload-status" id="a-photo-status"></span>
+              </div>
+              <img class="thumb" id="a-photo-thumb"></div>
+            <div class="field"><label>Photo caption tag</label><input id="a-tag"></div>
+          </div>
+          <div class="field"><label>Paragraph 1</label><textarea id="a-p1"></textarea></div>
+          <div class="field"><label>Paragraph 2</label><textarea id="a-p2"></textarea></div>
+        </div>
+        <h3 style="font-size:16px;margin:22px 0 12px;">Feature list (the 4 small icons under the story)</h3>
+        <div id="aboutfeat-list"></div>
+      </div>
+
+      <div class="panel" data-panel="chairman">
+        <div class="panel-head"><div><h2>Message From Chairman</h2><p>The dedicated "Message From Chairman" page.</p></div></div>
+        <div class="card">
+          <div class="field"><label>Photo URL</label><input id="ch-photo">
+            <div class="upload-row">
+              <label class="upload-btn" for="ch-photo-file"><svg class="ic-inline"><use href="#a-ic-upload"/></svg>Upload from computer</label>
+              <input type="file" id="ch-photo-file" accept="image/png,image/jpeg,image/webp,image/gif" style="display:none">
+              <span class="upload-status" id="ch-photo-status"></span>
+            </div>
+            <img class="thumb" id="ch-photo-thumb"></div>
+          <div class="field"><label>Pull quote</label><textarea id="ch-quote"></textarea></div>
+          <div class="field"><label>Message paragraphs (one per line)</label><textarea id="ch-paragraphs" rows="6"></textarea></div>
+          <div class="row">
+            <div class="field"><label>Name</label><input id="ch-name"></div>
+            <div class="field"><label>Title</label><input id="ch-title"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" data-panel="tourspages">
+        <div class="panel-head"><div><h2>Tours Page Text</h2><p>The heading text at the top of the Tours overview and each category page.</p></div></div>
+        <div class="card">
+          <h3 style="font-size:15px;margin-bottom:12px;">Tours overview page</h3>
+          <div class="row three">
+            <div class="field"><label>Eyebrow</label><input id="tp-overview-eyebrow"></div>
+            <div class="field"><label>Heading</label><input id="tp-overview-heading"></div>
+            <div class="field"><label>Description</label><input id="tp-overview-text"></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="font-size:15px;margin-bottom:12px;">Domestic Tours page</h3>
+          <div class="row three">
+            <div class="field"><label>Eyebrow</label><input id="tp-domestic-eyebrow"></div>
+            <div class="field"><label>Heading</label><input id="tp-domestic-heading"></div>
+            <div class="field"><label>Description</label><input id="tp-domestic-text"></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="font-size:15px;margin-bottom:12px;">International Tours page</h3>
+          <div class="row three">
+            <div class="field"><label>Eyebrow</label><input id="tp-international-eyebrow"></div>
+            <div class="field"><label>Heading</label><input id="tp-international-heading"></div>
+            <div class="field"><label>Description</label><input id="tp-international-text"></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="font-size:15px;margin-bottom:12px;">Special Packages page</h3>
+          <div class="row three">
+            <div class="field"><label>Eyebrow</label><input id="tp-special-eyebrow"></div>
+            <div class="field"><label>Heading</label><input id="tp-special-heading"></div>
+            <div class="field"><label>Description</label><input id="tp-special-text"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" data-panel="packages">
+        <div class="panel-head"><div><h2>Tour Packages</h2><p>Prices, durations and details — the part that changes most often.</p></div></div>
+        <div class="filter-bar hidden" id="pkg-filter-bar">
+          <span>Showing <strong id="pkg-filter-name"></strong> only</span>
+          <button type="button" class="icon-btn btn-ghost" id="pkg-filter-clear">Show all packages</button>
+        </div>
+        <div id="pkg-list"></div>
+        <button class="add-btn" id="add-pkg">+ Add a package</button>
+      </div>
+
+      <div class="panel" data-panel="services">
+        <div class="panel-head"><div><h2>Services</h2><p>The 4 cards on the Services page.</p></div></div>
+        <div id="svc-list"></div>
+        <button class="add-btn" id="add-svc">+ Add a service</button>
+      </div>
+
+      <div class="panel" data-panel="gallery">
+        <div class="panel-head"><div><h2>Gallery</h2><p>Each place shows one cover card on the Gallery page. Clicking it opens a page with every photo added below. Add as many places, and as many photos per place, as you like.</p></div></div>
+        <div class="filter-bar hidden" id="gal-filter-bar">
+          <span>Showing <strong id="gal-filter-name"></strong> only</span>
+          <button type="button" class="icon-btn btn-ghost" id="gal-filter-clear">Show all places</button>
+        </div>
+        <div id="gal-list"></div>
+        <button class="add-btn" id="add-gal">+ Add a place</button>
+      </div>
+
+      <div class="panel" data-panel="team">
+        <div class="panel-head"><div><h2>Team</h2><p>Leadership cards — photo, name and role show on the front; the card flips on hover to reveal the quote on the back. If no photo is set, the initials avatar is used instead.</p></div></div>
+        <div id="team-list"></div>
+        <button class="add-btn" id="add-team">+ Add a team member</button>
+      </div>
+
+      <div class="panel" data-panel="testimonials">
+        <div class="panel-head"><div><h2>Testimonials</h2><p>Traveler stories shown near the bottom of the page.</p></div></div>
+        <div id="testi-list"></div>
+        <button class="add-btn" id="add-testi">+ Add a testimonial</button>
+      </div>
+
+      <div class="panel" data-panel="contact">
+        <div class="panel-head"><div><h2>Contact &amp; Footer</h2><p>Office addresses, phone, email, hours, and footer text.</p></div></div>
+        <div class="card">
+          <div class="row">
+            <div class="field"><label>Head Office</label><input id="c-head"></div>
+            <div class="field"><label>Branch Office</label><input id="c-branch"></div>
+          </div>
+          <div class="row">
+            <div class="field"><label>Phone / WhatsApp 1</label><input id="c-phone1"></div>
+            <div class="field"><label>Phone / WhatsApp 2</label><input id="c-phone2"></div>
+          </div>
+          <div class="row">
+            <div class="field"><label>Email</label><input id="c-email"></div>
+            <div class="field"><label>Opening Hours</label><input id="c-hours"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="field"><label>Footer tagline</label><textarea id="f-tagline"></textarea></div>
+          <div class="field" style="max-width:160px;"><label>Copyright year</label><input id="f-year"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   CONTENT MANAGER
+   Loads content.json, lets you edit it in plain forms, and
+   downloads the updated file. Upload the downloaded file to
+   your host to replace the old content.json — that's the
+   only file that ever needs to change month to month.
+   ========================================================= */
+
+const PASSWORD = "shangrila2026"; // change this to whatever you like
+
+let DATA = null;
+
+// ---------- Gate ----------
+document.getElementById('gate-btn').addEventListener('click', unlock);
+document.getElementById('gate-pass').addEventListener('keydown', e => { if(e.key === 'Enter') unlock(); });
+function unlock(){
+  const val = document.getElementById('gate-pass').value;
+  if(val === PASSWORD){
+    document.getElementById('gate').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+    loadFromSite();
+  } else {
+    document.getElementById('gate-err').textContent = 'Incorrect password.';
+  }
+}
+
+// ---------- Load / Save ----------
+function loadFromSite(){
+  fetch('../data/content.json?t=' + Date.now())
+    .then(r => { if(!r.ok) throw new Error(); return r.json(); })
+    .then(json => { DATA = json; renderForms(); toast('Loaded content.json from this folder.'); })
+    .catch(() => {
+      toast('Could not fetch content.json automatically — use "Load a content.json" to pick the file.');
+    });
+}
+document.getElementById('reset-btn').addEventListener('click', loadFromSite);
+
+document.getElementById('file-load').addEventListener('change', e => {
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = evt => {
+    try{
+      DATA = JSON.parse(evt.target.result);
+      renderForms();
+      toast('Loaded ' + file.name);
+    }catch(err){ toast('That file is not valid JSON.'); }
+  };
+  reader.readAsText(file);
+});
+
+document.getElementById('download-btn').addEventListener('click', () => {
+  commitFormsToData();
+  const blob = new Blob([JSON.stringify(DATA, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'content.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  toast('Downloaded content.json — upload it to your host to go live.');
+});
+
+document.getElementById('save-btn').addEventListener('click', () => {
+  commitFormsToData();
+  const btn = document.getElementById('save-btn');
+  const original = btn.textContent;
+  btn.textContent = 'Saving…';
+  btn.disabled = true;
+  fetch('save.php', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({password: PASSWORD, data: DATA})
+  })
+    .then(r => r.json())
+    .then(res => {
+      if(res.success){
+        toast('Saved — the live site now shows these changes.');
+      } else {
+        toast('Could not save: ' + (res.error || 'unknown error') + ' Try "Download content.json" instead.');
+      }
+    })
+    .catch(() => {
+      toast('save.php isn\'t reachable here (needs PHP — e.g. XAMPP or a PHP-enabled host). Use "Download content.json" and upload it manually instead.');
+    })
+    .finally(() => { btn.textContent = original; btn.disabled = false; });
+});
+
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 5200);
+}
+
+// ---------- Sidenav ----------
+// Delegated (rather than bound per-button) because the Gallery item's
+// place list is rebuilt dynamically as places are added/removed/renamed.
+document.getElementById('sidenav').addEventListener('click', (e) => {
+  if(e.target.closest('#gallery-chev-btn')){
+    setGalleryOpen(!GALLERY_SUB_OPEN);
+    return;
+  }
+  if(e.target.closest('#packages-chev-btn')){
+    setPackagesOpen(!PACKAGES_SUB_OPEN);
+    return;
+  }
+  const btn = e.target.closest('[data-panel]');
+  if(!btn) return;
+  document.querySelectorAll('#sidenav [data-panel]').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelector(`.panel[data-panel="${btn.dataset.panel}"]`).classList.add('active');
+  if(btn.dataset.panel === 'gallery'){
+    document.getElementById('gallery-main-btn').classList.add('active');
+    setGalleryOpen(true);
+    setGalleryFilter(btn.dataset.galleryIdx !== undefined ? parseInt(btn.dataset.galleryIdx, 10) : null);
+  }
+  if(btn.dataset.panel === 'packages'){
+    document.getElementById('packages-main-btn').classList.add('active');
+    setPackagesOpen(true);
+    setPackagesFilter(btn.dataset.pkgIdx !== undefined ? parseInt(btn.dataset.pkgIdx, 10) : null);
+  }
+});
+document.querySelector('#sidenav [data-panel]').classList.add('active');
+document.querySelector('.panel').classList.add('active');
+
+// ---------- Render forms from DATA ----------
+function renderForms(){
+  // Reflect the real site branding in the admin header itself
+  const brandLogoEl = document.getElementById('admin-brand-logo');
+  const brandIconEl = document.getElementById('admin-brand-icon');
+  if(DATA.site && DATA.site.logoImage){
+    brandLogoEl.src = DATA.site.logoImage;
+    brandLogoEl.onload = () => { brandLogoEl.style.display = ''; brandIconEl.style.display = 'none'; };
+    brandLogoEl.onerror = () => { brandLogoEl.style.display = 'none'; brandIconEl.style.display = ''; };
+  }
+
+  // Site & Navbar
+  document.getElementById('s-logo').value = DATA.site.logoImage;
+  wireUpload('s-logo-file', 's-logo', 's-logo-thumb', 's-logo-status');
+  document.getElementById('s-name').value = DATA.site.brandName;
+  document.getElementById('s-tagline').value = DATA.site.brandTagline;
+  document.getElementById('s-fb').value = DATA.site.facebookUrl;
+  document.getElementById('s-ig').value = DATA.site.instagramUrl;
+  document.getElementById('s-yt').value = DATA.site.youtubeUrl;
+  updateThumb('s-logo','s-logo-thumb');
+  document.getElementById('s-logo').addEventListener('input', () => updateThumb('s-logo','s-logo-thumb'));
+
+  // Hero
+  document.getElementById('h-eyebrow').value = DATA.hero.eyebrow;
+  document.getElementById('h-line1').value = DATA.hero.titleLine1;
+  document.getElementById('h-emph').value = DATA.hero.titleEmphasis;
+  document.getElementById('h-line2').value = DATA.hero.titleLine2;
+  document.getElementById('h-lead').value = DATA.hero.lead;
+
+  // Hero video
+  document.getElementById('h-video-url').value = DATA.hero.videoUrl || '';
+  updateVideoThumb('h-video-url', 'h-video-thumb');
+  document.getElementById('h-video-url').addEventListener('input', () => updateVideoThumb('h-video-url', 'h-video-thumb'));
+  wireUpload('h-video-file', 'h-video-url', null, 'h-video-status');
+  document.getElementById('h-video-file').addEventListener('change', () => {
+    // wireUpload updates the URL field; refresh the preview once the upload finishes.
+    setTimeout(() => updateVideoThumb('h-video-url', 'h-video-thumb'), 50);
+  });
+
+  const statsList = document.getElementById('stats-list');
+  statsList.innerHTML = DATA.stats.map((s,i) => `
+    <div class="card">
+      <div class="card-head"><span class="idx">Stat ${i+1}</span></div>
+      <div class="row three">
+        <div class="field"><label>Number</label><input data-arr="stats" data-i="${i}" data-k="target" value="${s.target}"></div>
+        <div class="field"><label>Suffix (e.g. +, %)</label><input data-arr="stats" data-i="${i}" data-k="suffix" value="${escAttr(s.suffix)}"></div>
+        <div class="field"><label>Label</label><input data-arr="stats" data-i="${i}" data-k="label" value="${escAttr(s.label)}"></div>
+      </div>
+    </div>`).join('');
+
+  renderHighlights();
+  renderWhy();
+  renderProcessSteps();
+  document.getElementById('pr-eyebrow').value = DATA.process.eyebrow;
+  document.getElementById('pr-heading').value = DATA.process.heading;
+  document.getElementById('pr-text').value = DATA.process.text;
+  document.getElementById('ct-eyebrow').value = DATA.cta.eyebrow;
+  document.getElementById('ct-heading').value = DATA.cta.heading;
+  document.getElementById('ct-text').value = DATA.cta.text;
+  document.getElementById('ct-bullets').value = (DATA.cta.bullets||[]).join('\n');
+  document.getElementById('ct-photo1').value = DATA.cta.photo1;
+  document.getElementById('ct-photo2').value = DATA.cta.photo2;
+  updateThumb('ct-photo1','ct-photo1-thumb');
+  updateThumb('ct-photo2','ct-photo2-thumb');
+  document.getElementById('ct-photo1').addEventListener('input', () => updateThumb('ct-photo1','ct-photo1-thumb'));
+  document.getElementById('ct-photo2').addEventListener('input', () => updateThumb('ct-photo2','ct-photo2-thumb'));
+  wireUpload('ct-photo1-file', 'ct-photo1', 'ct-photo1-thumb', 'ct-photo1-status');
+  wireUpload('ct-photo2-file', 'ct-photo2', 'ct-photo2-thumb', 'ct-photo2-status');
+
+  // About
+  document.getElementById('a-eyebrow').value = DATA.about.eyebrow;
+  document.getElementById('a-heading').value = DATA.about.heading;
+  document.getElementById('a-photo').value = DATA.about.photo;
+  document.getElementById('a-tag').value = DATA.about.photoTag;
+  document.getElementById('a-p1').value = DATA.about.paragraph1;
+  document.getElementById('a-p2').value = DATA.about.paragraph2;
+  updateThumb('a-photo','a-photo-thumb');
+  document.getElementById('a-photo').addEventListener('input', () => updateThumb('a-photo','a-photo-thumb'));
+  wireUpload('a-photo-file', 'a-photo', 'a-photo-thumb', 'a-photo-status');
+  renderAboutFeaturesAdmin();
+
+  // Chairman
+  document.getElementById('ch-photo').value = DATA.chairman.photo;
+  document.getElementById('ch-quote').value = DATA.chairman.quote;
+  document.getElementById('ch-paragraphs').value = (DATA.chairman.paragraphs||[]).join('\n');
+  document.getElementById('ch-name').value = DATA.chairman.name;
+  document.getElementById('ch-title').value = DATA.chairman.title;
+  updateThumb('ch-photo','ch-photo-thumb');
+  document.getElementById('ch-photo').addEventListener('input', () => updateThumb('ch-photo','ch-photo-thumb'));
+  wireUpload('ch-photo-file', 'ch-photo', 'ch-photo-thumb', 'ch-photo-status');
+
+  // Tours page text
+  ['overview','domestic','international','special'].forEach(key => {
+    const t = DATA.toursPages[key] || {};
+    document.getElementById(`tp-${key}-eyebrow`).value = t.eyebrow || '';
+    document.getElementById(`tp-${key}-heading`).value = t.heading || '';
+    document.getElementById(`tp-${key}-text`).value = t.text || '';
+  });
+
+  renderPackages();
+  renderServicesAdmin();
+  renderGalleryAdmin();
+  renderTeam();
+  renderTestimonials();
+
+  // Contact & footer
+  document.getElementById('c-head').value = DATA.contact.headOffice;
+  document.getElementById('c-branch').value = DATA.contact.branchOffice;
+  document.getElementById('c-phone1').value = DATA.contact.phone1;
+  document.getElementById('c-phone2').value = DATA.contact.phone2;
+  document.getElementById('c-email').value = DATA.contact.email;
+  document.getElementById('c-hours').value = DATA.contact.hours;
+  document.getElementById('f-tagline').value = DATA.footer.tagline;
+  document.getElementById('f-year').value = DATA.footer.copyrightYear;
+
+  updateCounts();
+}
+
+// ---------- Highlight badges (hero) ----------
+function renderHighlights(){
+  document.getElementById('highlight-list').innerHTML = DATA.highlightStrip.map((h,i) => `
+    <div class="card">
+      <div class="card-head"><span class="idx">Badge ${i+1}</span>
+        <button class="icon-btn btn-danger" data-act="highlight-del" data-i="${i}">Remove</button>
+      </div>
+      <div class="row three">
+        <div class="field"><label>Icon</label>${iconSelect('highlightStrip', i, h.icon)}</div>
+        <div class="field"><label>Title</label><input data-arr="highlightStrip" data-i="${i}" data-k="title" value="${escAttr(h.title)}"></div>
+        <div class="field"><label>Text</label><input data-arr="highlightStrip" data-i="${i}" data-k="text" value="${escAttr(h.text)}"></div>
+      </div>
+    </div>`).join('');
+  bindDelegated();
+}
+
+// ---------- Why Travel With Us ----------
+function renderWhy(){
+  document.getElementById('why-list').innerHTML = DATA.why.map((w,i) => `
+    <div class="card">
+      <div class="card-head"><span class="idx">Card ${i+1}</span>
+        <button class="icon-btn btn-danger" data-act="why-del" data-i="${i}">Remove</button>
+      </div>
+      <div class="row three">
+        <div class="field"><label>Icon</label>${iconSelect('why', i, w.icon)}</div>
+        <div class="field"><label>Title</label><input data-arr="why" data-i="${i}" data-k="title" value="${escAttr(w.title)}"></div>
+        <div class="field"><label>Text</label><input data-arr="why" data-i="${i}" data-k="text" value="${escAttr(w.text)}"></div>
+      </div>
+    </div>`).join('');
+  bindDelegated();
+}
+document.getElementById('add-why').addEventListener('click', () => {
+  commitFormsToData();
+  DATA.why.push({icon:'mountain', title:'New Reason', text:''});
+  renderWhy(); updateCounts();
+});
+
+// ---------- 3-step process ----------
+function renderProcessSteps(){
+  document.getElementById('process-list').innerHTML = DATA.process.steps.map((s,i) => `
+    <div class="card">
+      <div class="card-head"><span class="idx">Step ${i+1}</span>
+        <button class="icon-btn btn-danger" data-act="step-del" data-i="${i}">Remove</button>
+      </div>
+      <div class="field"><label>Title</label><input data-arr="process.steps" data-i="${i}" data-k="title" value="${escAttr(s.title)}"></div>
+      <div class="field"><label>Description</label><textarea data-arr="process.steps" data-i="${i}" data-k="text">${escAttr(s.text)}</textarea></div>
+    </div>`).join('');
+  bindDelegated();
+}
+
+// ---------- About page feature list ----------
+function renderAboutFeaturesAdmin(){
+  document.getElementById('aboutfeat-list').innerHTML = DATA.aboutFeatures.map((f,i) => `
+    <div class="card">
+      <div class="card-head"><span class="idx">Feature ${i+1}</span>
+        <button class="icon-btn btn-danger" data-act="aboutfeat-del" data-i="${i}">Remove</button>
+      </div>
+      <div class="row three">
+        <div class="field"><label>Icon</label>${iconSelect('aboutFeatures', i, f.icon)}</div>
+        <div class="field"><label>Title</label><input data-arr="aboutFeatures" data-i="${i}" data-k="title" value="${escAttr(f.title)}"></div>
+        <div class="field"><label>Text</label><input data-arr="aboutFeatures" data-i="${i}" data-k="text" value="${escAttr(f.text)}"></div>
+      </div>
+    </div>`).join('');
+  bindDelegated();
+}
+
+// ---------- Services ----------
+function renderServicesAdmin(){
+  document.getElementById('svc-list').innerHTML = DATA.services.map((s,i) => `
+    <div class="card">
+      <div class="card-head"><span class="idx">Service ${i+1}</span>
+        <button class="icon-btn btn-danger" data-act="svc-del" data-i="${i}">Remove</button>
+      </div>
+      <div class="row three">
+        <div class="field"><label>Icon</label>${iconSelect('services', i, s.icon)}</div>
+        <div class="field"><label>Title</label><input data-arr="services" data-i="${i}" data-k="title" value="${escAttr(s.title)}"></div>
+        <div class="field"><label>Text</label><input data-arr="services" data-i="${i}" data-k="text" value="${escAttr(s.text)}"></div>
+      </div>
+    </div>`).join('');
+  bindDelegated();
+}
+document.getElementById('add-svc').addEventListener('click', () => {
+  commitFormsToData();
+  DATA.services.push({icon:'map', title:'New Service', text:''});
+  renderServicesAdmin(); updateCounts();
+});
+
+// ---------- Gallery (places, each holding many photos) ----------
+function slugify(str){
+  return String(str||'').toLowerCase().trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '') || 'place';
+}
+function uniqueSlug(base, exceptIndex){
+  let slug = base, n = 2;
+  const taken = () => DATA.gallery.some((g,idx) => idx !== exceptIndex && g.slug === slug);
+  while(taken()){ slug = `${base}-${n}`; n++; }
+  return slug;
+}
+
+// Card size on the Gallery page: each card is either "short" (half-width
+// box) or "long" (full-width banner). New cards default to a repeating
+// short/short/long rhythm, but the admin can change any card here.
+// Whatever the admin picks, the site auto-promotes a lone short card
+// (no partner beside it) to long so there's never a half-empty row —
+// see resolveGalleryShapes() in js/common.js.
+function defaultCardShape(index){
+  return index % 3 === 2 ? 'long' : 'short';
+}
+const LEGACY_LONG_SHAPES = ['wide', 'landscape', 'large', 'feature', 'banner'];
+const LEGACY_SHORT_SHAPES = ['petite', 'compact', 'small', 'normal', 'medium', 'tall', 'portrait'];
+function normalizeCardShape(value, index){
+  if(value === 'short' || value === 'long') return value;
+  if(LEGACY_LONG_SHAPES.includes(value)) return 'long';
+  if(LEGACY_SHORT_SHAPES.includes(value)) return 'short';
+  return defaultCardShape(index);
+}
+function cardShapeOptions(current){
+  const val = current === 'long' ? 'long' : 'short';
+  return `<option value="short" ${val==='short'?'selected':''}>Short — half-width box</option>`
+       + `<option value="long" ${val==='long'?'selected':''}>Long — full-width banner</option>`;
+}
+
+// Tracks which places currently have their "Photos in X" list expanded in
+// the admin UI. Purely a UI-state concern (not saved to content.json) —
+// re-rendering the gallery panel (add/remove a place, etc.) preserves
+// whichever ones were open via this Set, keyed by place index.
+const GAL_PHOTOS_OPEN = new Set();
+
+// Whether the "Gallery" item's place list is expanded in the sidebar.
+// Lives outside renderGalleryAdmin() so it survives re-renders.
+let GALLERY_SUB_OPEN = false;
+function setGalleryOpen(open){
+  GALLERY_SUB_OPEN = open;
+  document.getElementById('gallery-sub').classList.toggle('open', open);
+  document.getElementById('gallery-chev').classList.toggle('open', open);
+}
+
+// Builds the "Gallery" sidebar dropdown: one entry per place, so admins can
+// jump straight to editing a single place instead of scrolling a long list.
+function renderGallerySidebar(){
+  const sub = document.getElementById('gallery-sub');
+  sub.innerHTML = DATA.gallery.length
+    ? DATA.gallery.map((g,i) => `
+      <button type="button" data-panel="gallery" data-gallery-idx="${i}" class="${GALLERY_FILTER===i ? 'active' : ''}">
+        <span class="gp-dot"></span><span class="gp-name">${escAttr(g.name) || 'Untitled place'}</span>
+      </button>`).join('')
+    : '<p class="sidenav-sub-empty">No places yet</p>';
+  sub.classList.toggle('open', GALLERY_SUB_OPEN);
+  document.getElementById('gallery-chev').classList.toggle('open', GALLERY_SUB_OPEN);
+}
+
+// When set to a place's index, the Gallery panel shows only that one card
+// instead of the full list — like drilling into its own page.
+// null means "show all places" (the normal view).
+let GALLERY_FILTER = null;
+function setGalleryFilter(idx){
+  GALLERY_FILTER = idx;
+  renderGalleryAdmin();
+}
+
+function renderGalleryAdmin(){
+  // Defensive: fill in anything missing on places carried over from older data.
+  DATA.gallery.forEach((g,i) => {
+    if(!Array.isArray(g.photos)) g.photos = [];
+    if(!g.slug) g.slug = uniqueSlug(slugify(g.name));
+    g.shape = normalizeCardShape(g.shape, i);
+  });
+
+  const indices = GALLERY_FILTER !== null && DATA.gallery[GALLERY_FILTER] !== undefined
+    ? [GALLERY_FILTER]
+    : DATA.gallery.map((_,i) => i);
+
+  const filterBar = document.getElementById('gal-filter-bar');
+  if(indices.length === 1 && DATA.gallery.length > 1){
+    filterBar.classList.remove('hidden');
+    document.getElementById('gal-filter-name').textContent = DATA.gallery[indices[0]].name || 'Untitled place';
+  } else {
+    filterBar.classList.add('hidden');
+  }
+
+  document.getElementById('gal-list').innerHTML = indices.map(i => {
+    const g = DATA.gallery[i];
+    const isOpen = GAL_PHOTOS_OPEN.has(i);
+    return `
+    <div class="card" id="gal-card-${i}">
+      <div class="card-head"><span class="idx">Place ${i+1}</span>
+        <button class="icon-btn btn-danger" data-act="gal-del" data-i="${i}">Remove place</button>
+      </div>
+      <div class="row three">
+        <div class="field"><label>Place name (shown on the Gallery page)</label><input id="gal-name-${i}" value="${escAttr(g.name)}" placeholder="e.g. Pokhara"></div>
+        <div class="field"><label>Page link</label><input id="gal-slug-view-${i}" value="gallery-place.php?slug=${escAttr(g.slug)}" readonly style="color:var(--muted-soft);"></div>
+        <div class="field"><label>Card size on the Gallery page</label>
+          <select id="gal-shape-${i}">${cardShapeOptions(g.shape)}</select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Cover photo (the thumbnail on the Gallery page)</label>
+        <input id="gal-cover-${i}" value="${escAttr(g.cover)}" placeholder="Paste an image URL, or upload one below">
+        <div class="upload-row">
+          <label class="upload-btn" for="gal-cover-file-${i}"><svg class="ic-inline"><use href="#a-ic-upload"/></svg>Upload from computer</label>
+          <input type="file" id="gal-cover-file-${i}" accept="image/png,image/jpeg,image/webp,image/gif" style="display:none">
+          <span class="upload-status" id="gal-cover-status-${i}"></span>
+        </div>
+        <img class="thumb" id="gal-cover-thumb-${i}">
+      </div>
+      <div style="margin-top:6px; border-top:1px solid var(--line); padding-top:16px;">
+        <button type="button" class="icon-btn btn-ghost" data-act="gal-toggle-photos" data-i="${i}"
+          style="width:100%; display:flex; align-items:center; justify-content:space-between; text-align:left;">
+          <span>Photos in ${escAttr(g.name)} (${g.photos.length})</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            style="transition:transform .2s; transform:rotate(${isOpen ? '180' : '0'}deg); flex-shrink:0;"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div id="gal-photos-${i}" class="${isOpen ? '' : 'hidden'}" style="margin-top:14px;">
+          ${g.photos.map((p,pi) => `
+            <div style="display:flex; gap:12px; align-items:flex-start; margin-bottom:10px; padding:12px; border:1px solid var(--line); border-radius:10px;">
+              <img class="thumb" style="width:74px; height:74px; margin-top:0; flex-shrink:0;" id="gal-photo-thumb-${i}-${pi}">
+              <div style="flex:1;">
+                <input id="gal-photo-img-${i}-${pi}" value="${escAttr(p.image)}" placeholder="Image URL" style="width:100%; padding:9px 11px; border-radius:8px; border:1px solid var(--line-strong); background:var(--bg); margin-bottom:7px;">
+                <input id="gal-photo-cap-${i}-${pi}" value="${escAttr(p.caption)}" placeholder="Caption for this photo" style="width:100%; padding:9px 11px; border-radius:8px; border:1px solid var(--line-strong); background:var(--bg); margin-bottom:7px;">
+                <div class="upload-row">
+                  <label class="upload-btn" for="gal-photo-file-${i}-${pi}"><svg class="ic-inline"><use href="#a-ic-upload"/></svg>Upload from computer</label>
+                  <input type="file" id="gal-photo-file-${i}-${pi}" accept="image/png,image/jpeg,image/webp,image/gif" style="display:none">
+                  <span class="upload-status" id="gal-photo-filestatus-${i}-${pi}"></span>
+                </div>
+              </div>
+              <button type="button" class="icon-btn btn-danger" data-act="gal-photo-del" data-i="${i}" data-pi="${pi}">Remove</button>
+            </div>`).join('') || '<p class="hint" style="margin-bottom:10px;">No photos yet — add the first one below.</p>'}
+          <button type="button" class="icon-btn btn-ghost" data-act="gal-photo-add" data-i="${i}">+ Add a photo to ${escAttr(g.name)}</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  bindDelegated();
+  renderGallerySidebar();
+
+  indices.forEach(i => {
+    const g = DATA.gallery[i];
+    const nameInput = document.getElementById(`gal-name-${i}`);
+    nameInput.addEventListener('input', () => {
+      g.name = nameInput.value;
+      g.slug = uniqueSlug(slugify(g.name), i);
+      const slugView = document.getElementById(`gal-slug-view-${i}`);
+      if(slugView) slugView.value = `gallery-place.php?slug=${g.slug}`;
+      const subName = document.querySelector(`#gallery-sub button[data-gallery-idx="${i}"] .gp-name`);
+      if(subName) subName.textContent = g.name || 'Untitled place';
+      const toggleLabel = document.querySelector(`#gal-card-${i} [data-act="gal-toggle-photos"] span`);
+      if(toggleLabel) toggleLabel.textContent = `Photos in ${g.name} (${g.photos.length})`;
+    });
+
+    const coverInput = document.getElementById(`gal-cover-${i}`);
+    coverInput.addEventListener('input', () => { g.cover = coverInput.value; updateThumb(`gal-cover-${i}`, `gal-cover-thumb-${i}`); });
+    updateThumb(`gal-cover-${i}`, `gal-cover-thumb-${i}`);
+    wireUpload(`gal-cover-file-${i}`, `gal-cover-${i}`, `gal-cover-thumb-${i}`, `gal-cover-status-${i}`);
+
+    const shapeSelect = document.getElementById(`gal-shape-${i}`);
+    shapeSelect.addEventListener('change', () => { g.shape = shapeSelect.value; });
+
+    g.photos.forEach((p,pi) => {
+      const imgInput = document.getElementById(`gal-photo-img-${i}-${pi}`);
+      const capInput = document.getElementById(`gal-photo-cap-${i}-${pi}`);
+      imgInput.addEventListener('input', () => { p.image = imgInput.value; updateThumb(`gal-photo-img-${i}-${pi}`, `gal-photo-thumb-${i}-${pi}`); });
+      capInput.addEventListener('input', () => { p.caption = capInput.value; });
+      updateThumb(`gal-photo-img-${i}-${pi}`, `gal-photo-thumb-${i}-${pi}`);
+      wireUpload(`gal-photo-file-${i}-${pi}`, `gal-photo-img-${i}-${pi}`, `gal-photo-thumb-${i}-${pi}`, `gal-photo-filestatus-${i}-${pi}`);
+    });
+  });
+}
+document.getElementById('gal-filter-clear').addEventListener('click', () => setGalleryFilter(null));
+document.getElementById('add-gal').addEventListener('click', () => {
+  commitFormsToData();
+  const name = 'New Place';
+  DATA.gallery.push({ name, slug: uniqueSlug(slugify(name)), cover:'', shape: defaultCardShape(DATA.gallery.length), photos:[] });
+  GALLERY_FILTER = null;
+  renderGalleryAdmin(); updateCounts();
+});
+
+const ICON_OPTIONS = ['mountain','compass','shield','leaf','users','van','plane','hotel','map','pin','phone','mail','clock','office','star','price','check'];
+function iconSelect(arr, i, current){
+  return `<select data-arr="${arr}" data-i="${i}" data-k="icon">` +
+    ICON_OPTIONS.map(ic => `<option value="${ic}" ${ic===current?'selected':''}>${ic}</option>`).join('') +
+    `</select>`;
+}
+
+function updateThumb(inputId, imgId){
+  const url = document.getElementById(inputId).value;
+  const img = document.getElementById(imgId);
+  img.src = url;
+  img.onerror = () => img.style.display = 'none';
+  img.onload = () => img.style.display = 'block';
+}
+
+// Same idea as updateThumb() but for the <video> preview on the hero-video field.
+function updateVideoThumb(inputId, videoId){
+  const url = document.getElementById(inputId).value;
+  const video = document.getElementById(videoId);
+  if(!url){ video.style.display = 'none'; video.removeAttribute('src'); return; }
+  video.src = url;
+  video.onerror = () => video.style.display = 'none';
+  video.onloadeddata = () => video.style.display = 'block';
+}
+
+// Wires a hidden <input type="file"> to upload.php: on choosing a file, uploads
+// it, then writes the returned URL into the paired text input (which drives the
+// existing URL-based fields, so nothing else needs to change) and refreshes its thumb.
+function wireUpload(fileInputId, targetInputId, thumbId, statusId){
+  const fileInput = document.getElementById(fileInputId);
+  const targetInput = document.getElementById(targetInputId);
+  const statusEl = statusId ? document.getElementById(statusId) : null;
+  if(!fileInput || !targetInput) return;
+  if(fileInput.dataset.wired === '1') return; // avoid stacking listeners if this runs again on the same node
+  fileInput.dataset.wired = '1';
+  fileInput.addEventListener('change', async () => {
+    const file = fileInput.files[0];
+    if(!file) return;
+    if(statusEl) statusEl.textContent = 'Uploading…';
+    try{
+      const fd = new FormData();
+      fd.append('password', PASSWORD);
+      fd.append('file', file);
+      const res = await fetch('upload.php', {method:'POST', body:fd});
+      const out = await res.json();
+      if(!out.success) throw new Error(out.error || 'Upload failed.');
+      targetInput.value = out.url;
+      targetInput.dispatchEvent(new Event('input', {bubbles:true}));
+      if(thumbId) updateThumb(targetInputId, thumbId);
+      if(statusEl){ statusEl.textContent = 'Uploaded ✓'; setTimeout(() => { if(statusEl.textContent==='Uploaded ✓') statusEl.textContent=''; }, 3000); }
+    }catch(err){
+      if(statusEl) statusEl.textContent = '';
+      toast('Upload failed: ' + err.message + ' — needs PHP hosting (e.g. XAMPP or a PHP-enabled host). You can paste an image URL instead.');
+    }finally{
+      fileInput.value = '';
+    }
+  });
+}
+function escAttr(str){ return (str==null?'':String(str)).replace(/"/g,'&quot;'); }
+function updateCounts(){
+  document.getElementById('count-packages').textContent = DATA.packages.length;
+  document.getElementById('count-services').textContent = DATA.services.length;
+  document.getElementById('count-gallery').textContent = DATA.gallery.length;
+  document.getElementById('count-team').textContent = DATA.team.length;
+  document.getElementById('count-testimonials').textContent = DATA.testimonials.length;
+}
+
+// ---------- Packages ----------
+
+// Whether the "Packages" item's list is expanded in the sidebar.
+let PACKAGES_SUB_OPEN = false;
+function setPackagesOpen(open){
+  PACKAGES_SUB_OPEN = open;
+  document.getElementById('packages-sub').classList.toggle('open', open);
+  document.getElementById('packages-chev').classList.toggle('open', open);
+}
+
+// Builds the "Packages" sidebar dropdown: one entry per package, so admins
+// can jump straight to editing a single package instead of scrolling a
+// long list of all of them.
+function renderPackagesSidebar(){
+  const sub = document.getElementById('packages-sub');
+  sub.innerHTML = DATA.packages.length
+    ? DATA.packages.map((p,i) => `
+      <button type="button" data-panel="packages" data-pkg-idx="${i}" class="${PACKAGES_FILTER===i ? 'active' : ''}">
+        <span class="gp-dot"></span><span class="gp-name">${escAttr(p.title) || 'Untitled package'}</span>
+      </button>`).join('')
+    : '<p class="sidenav-sub-empty">No packages yet</p>';
+  sub.classList.toggle('open', PACKAGES_SUB_OPEN);
+  document.getElementById('packages-chev').classList.toggle('open', PACKAGES_SUB_OPEN);
+}
+
+// When set to a package's index, the Packages panel shows only that one
+// card instead of the full list — like drilling into its own page.
+// null means "show all packages" (the normal view).
+let PACKAGES_FILTER = null;
+function setPackagesFilter(idx){
+  PACKAGES_FILTER = idx;
+  renderPackages();
+  renderPackagesSidebar();
+}
+
+function renderPackages(){
+  const indices = PACKAGES_FILTER !== null && DATA.packages[PACKAGES_FILTER] !== undefined
+    ? [PACKAGES_FILTER]
+    : DATA.packages.map((_,i) => i);
+
+  const filterBar = document.getElementById('pkg-filter-bar');
+  if(indices.length === 1 && DATA.packages.length > 1){
+    filterBar.classList.remove('hidden');
+    document.getElementById('pkg-filter-name').textContent = DATA.packages[indices[0]].title || 'Untitled package';
+  } else {
+    filterBar.classList.add('hidden');
+  }
+
+  document.getElementById('pkg-list').innerHTML = indices.map(i => { const p = DATA.packages[i]; return `
+    <div class="card" id="pkg-card-${i}">
+      <div class="card-head"><span class="idx">Package ${i+1}</span>
+        <button class="icon-btn btn-danger" data-act="pkg-del" data-i="${i}">Remove</button>
+      </div>
+      <div class="row three">
+        <div class="field"><label>Category</label>
+          <select data-arr="packages" data-i="${i}" data-k="category">
+            <option value="domestic" ${p.category==='domestic'?'selected':''}>Domestic</option>
+            <option value="international" ${p.category==='international'?'selected':''}>International</option>
+            <option value="special" ${p.category==='special'?'selected':''}>Special</option>
+          </select>
+        </div>
+        <div class="field"><label>Badge text</label><input data-arr="packages" data-i="${i}" data-k="badge" value="${escAttr(p.badge)}"></div>
+        <div class="field"><label>Title</label><input data-arr="packages" data-i="${i}" data-k="title" id="pkg-title-${i}" value="${escAttr(p.title)}"></div>
+      </div>
+      <div class="field checkbox-field" style="margin:14px 0 4px;">
+        <label><input type="checkbox" data-arr="packages" data-i="${i}" data-k="featured" ${p.featured ? 'checked' : ''}> Show on homepage "Most Explored Journeys" rotation</label>
+      </div>
+      <div class="field"><label>Photo URL (leave blank to use a plain color background)</label><input data-arr="packages" data-i="${i}" data-k="image" id="pkg-image-${i}" value="${escAttr(p.image)}">
+        <div class="upload-row">
+          <label class="upload-btn" for="pkg-image-file-${i}"><svg class="ic-inline"><use href="#a-ic-upload"/></svg>Upload from computer</label>
+          <input type="file" id="pkg-image-file-${i}" accept="image/png,image/jpeg,image/webp,image/gif" style="display:none">
+          <span class="upload-status" id="pkg-image-status-${i}"></span>
+        </div>
+        <img class="thumb" id="pkg-image-thumb-${i}"></div>
+      <div class="field"><label>Duration / details tags (comma separated, e.g. "14 Days, Expert Guide, Small Groups")</label>
+        <input data-arr="packages" data-i="${i}" data-k="__meta" value="${escAttr((p.meta||[]).join(', '))}"></div>
+      <div class="row three">
+        <div class="field"><label>Price from (local currency)</label><input data-arr="packages" data-i="${i}" data-k="priceFrom" value="${escAttr(p.priceFrom)}"></div>
+        <div class="field"><label>USD price</label><input data-arr="packages" data-i="${i}" data-k="priceUSD" value="${escAttr(p.priceUSD)}"></div>
+        <div class="field"><label>Unit label</label><input data-arr="packages" data-i="${i}" data-k="unit" value="${escAttr(p.unit)}"></div>
+      </div>
+      <div class="row three">
+        <div class="field"><label>Region (shown in the details popup)</label><input data-arr="packages" data-i="${i}" data-k="region" value="${escAttr(p.region)}"></div>
+        <div class="field"><label>Difficulty</label><input data-arr="packages" data-i="${i}" data-k="difficulty" value="${escAttr(p.difficulty)}"></div>
+        <div class="field"><label>Group size</label><input data-arr="packages" data-i="${i}" data-k="groupSize" value="${escAttr(p.groupSize)}"></div>
+      </div>
+      <div class="field"><label>Description (shown in the "View Details" popup)</label><textarea data-arr="packages" data-i="${i}" data-k="description">${escAttr(p.description)}</textarea></div>
+      <div class="field"><label>Inclusions (one per line)</label>
+        <textarea rows="4" data-arr="packages" data-i="${i}" data-k="__inclusions">${escAttr((p.inclusions||[]).join('\n'))}</textarea></div>
+      <div class="field"><label>Itinerary — one day per line, formatted as <code>Day 1 | Title | Description</code></label>
+        <textarea rows="6" data-arr="packages" data-i="${i}" data-k="__itinerary">${escAttr((p.itinerary||[]).map(d => `${d.day} | ${d.title} | ${d.text}`).join('\n'))}</textarea></div>
+    </div>`; }).join('');
+  bindDelegated();
+  renderPackagesSidebar();
+  indices.forEach(i => {
+    const p = DATA.packages[i];
+    updateThumb(`pkg-image-${i}`, `pkg-image-thumb-${i}`);
+    document.getElementById(`pkg-image-${i}`).addEventListener('input', () => updateThumb(`pkg-image-${i}`, `pkg-image-thumb-${i}`));
+    wireUpload(`pkg-image-file-${i}`, `pkg-image-${i}`, `pkg-image-thumb-${i}`, `pkg-image-status-${i}`);
+
+    const titleInput = document.getElementById(`pkg-title-${i}`);
+    titleInput.addEventListener('input', () => {
+      const subName = document.querySelector(`#packages-sub button[data-pkg-idx="${i}"] .gp-name`);
+      if(subName) subName.textContent = titleInput.value || 'Untitled package';
+    });
+  });
+}
+document.getElementById('pkg-filter-clear').addEventListener('click', () => setPackagesFilter(null));
+document.getElementById('add-pkg').addEventListener('click', () => {
+  commitFormsToData();
+  DATA.packages.push({category:'domestic', image:'', gradient:'grad-1', badge:'New', title:'New Package', meta:['3 Days'], priceFrom:'From NPR 0', priceUSD:'$0', unit:'USD / person', region:'', difficulty:'Easy', groupSize:'', description:'', inclusions:[], itinerary:[], featured:false});
+  PACKAGES_FILTER = null;
+  renderPackages(); updateCounts();
+});
+
+// ---------- Team ----------
+function renderTeam(){
+  document.getElementById('team-list').innerHTML = DATA.team.map((t,i) => `
+    <div class="card">
+      <div class="card-head"><span class="idx">Team member ${i+1}</span>
+        <button class="icon-btn btn-danger" data-act="team-del" data-i="${i}">Remove</button>
+      </div>
+      <div class="row three">
+        <div class="field"><label>Full name</label><input data-arr="team" data-i="${i}" data-k="name" value="${escAttr(t.name)}"></div>
+        <div class="field"><label>Role / title</label><input data-arr="team" data-i="${i}" data-k="role" value="${escAttr(t.role)}"></div>
+        <div class="field"><label>Initials (fallback avatar, used if no photo)</label><input data-arr="team" data-i="${i}" data-k="initials" value="${escAttr(t.initials)}" maxlength="2"></div>
+      </div>
+      <div class="field">
+        <label>Photo</label><input data-arr="team" data-i="${i}" data-k="photo" id="team-photo-${i}" value="${escAttr(t.photo)}" placeholder="Paste an image URL, or upload one below">
+        <div class="upload-row">
+          <label class="upload-btn" for="team-photo-file-${i}"><svg class="ic-inline"><use href="#a-ic-upload"/></svg>Upload from computer</label>
+          <input type="file" id="team-photo-file-${i}" accept="image/png,image/jpeg,image/webp,image/gif" style="display:none">
+          <span class="upload-status" id="team-photo-status-${i}"></span>
+        </div>
+        <img class="thumb" id="team-photo-thumb-${i}" style="width:80px;height:80px;border-radius:50%;object-fit:cover;">
+      </div>
+      <div class="field"><label>Quote (shown on the back of the card)</label><textarea data-arr="team" data-i="${i}" data-k="quote">${escAttr(t.quote)}</textarea></div>
+    </div>`).join('');
+  bindDelegated();
+  DATA.team.forEach((t,i) => {
+    updateThumb(`team-photo-${i}`, `team-photo-thumb-${i}`);
+    document.getElementById(`team-photo-${i}`).addEventListener('input', () => updateThumb(`team-photo-${i}`, `team-photo-thumb-${i}`));
+    wireUpload(`team-photo-file-${i}`, `team-photo-${i}`, `team-photo-thumb-${i}`, `team-photo-status-${i}`);
+  });
+}
+document.getElementById('add-team').addEventListener('click', () => {
+  commitFormsToData();
+  DATA.team.push({initials:'XX', name:'New Team Member', role:'Role', photo:'', quote:''});
+  renderTeam(); updateCounts();
+});
+
+// ---------- Testimonials ----------
+function renderTestimonials(){
+  document.getElementById('testi-list').innerHTML = DATA.testimonials.map((t,i) => `
+    <div class="card">
+      <div class="card-head"><span class="idx">Testimonial ${i+1}</span>
+        <button class="icon-btn btn-danger" data-act="testi-del" data-i="${i}">Remove</button>
+      </div>
+      <div class="field"><label>Rating</label>
+        <div class="stars-input" data-star-group="${i}">
+          ${[1,2,3,4,5].map(n => `<button type="button" data-act="star" data-i="${i}" data-n="${n}" class="${n <= t.stars ? 'on' : ''}">★</button>`).join('')}
+        </div>
+      </div>
+      <div class="field"><label>Quote</label><textarea data-arr="testimonials" data-i="${i}" data-k="text">${escAttr(t.text)}</textarea></div>
+      <div class="row three">
+        <div class="field"><label>Initial (avatar letter)</label><input data-arr="testimonials" data-i="${i}" data-k="initial" value="${escAttr(t.initial)}" maxlength="1"></div>
+        <div class="field"><label>Name</label><input data-arr="testimonials" data-i="${i}" data-k="name" value="${escAttr(t.name)}"></div>
+        <div class="field"><label>Trip / year</label><input data-arr="testimonials" data-i="${i}" data-k="trip" value="${escAttr(t.trip)}"></div>
+      </div>
+    </div>`).join('');
+  bindDelegated();
+}
+document.getElementById('add-testi').addEventListener('click', () => {
+  commitFormsToData();
+  DATA.testimonials.push({stars:5, text:'', initial:'N', name:'New Traveler', trip:''});
+  renderTestimonials(); updateCounts();
+});
+
+// ---------- Delegated actions (delete / wide / stars) ----------
+function bindDelegated(){
+  document.querySelectorAll('[data-act]').forEach(el => {
+    el.onclick = (e) => {
+      commitFormsToData();
+      const act = el.dataset.act, i = parseInt(el.dataset.i);
+      if(act === 'pkg-del'){ DATA.packages.splice(i,1); PACKAGES_FILTER = null; renderPackages(); }
+      if(act === 'team-del'){ DATA.team.splice(i,1); renderTeam(); }
+      if(act === 'testi-del'){ DATA.testimonials.splice(i,1); renderTestimonials(); }
+      if(act === 'star'){ DATA.testimonials[i].stars = parseInt(el.dataset.n); renderTestimonials(); }
+      if(act === 'highlight-del'){ DATA.highlightStrip.splice(i,1); renderHighlights(); }
+      if(act === 'why-del'){ DATA.why.splice(i,1); renderWhy(); }
+      if(act === 'step-del'){ DATA.process.steps.splice(i,1); renderProcessSteps(); }
+      if(act === 'aboutfeat-del'){ DATA.aboutFeatures.splice(i,1); renderAboutFeaturesAdmin(); }
+      if(act === 'svc-del'){ DATA.services.splice(i,1); renderServicesAdmin(); }
+      if(act === 'gal-del'){ DATA.gallery.splice(i,1); GAL_PHOTOS_OPEN.delete(i); GALLERY_FILTER = null; renderGalleryAdmin(); }
+      if(act === 'gal-toggle-photos'){ GAL_PHOTOS_OPEN.has(i) ? GAL_PHOTOS_OPEN.delete(i) : GAL_PHOTOS_OPEN.add(i); renderGalleryAdmin(); }
+      if(act === 'gal-photo-add'){ GAL_PHOTOS_OPEN.add(i); DATA.gallery[i].photos.push({image:'', caption:''}); renderGalleryAdmin(); }
+      if(act === 'gal-photo-del'){ DATA.gallery[i].photos.splice(parseInt(el.dataset.pi),1); renderGalleryAdmin(); }
+      updateCounts();
+    };
+  });
+}
+
+// ---------- Resolve a possibly-nested array path like "process.steps" ----------
+function resolveArr(path){
+  return path.split('.').reduce((obj,key) => (obj && obj[key] !== undefined) ? obj[key] : undefined, DATA);
+}
+
+// ---------- Pull current form values back into DATA ----------
+function commitFormsToData(){
+  if(!DATA) return;
+
+  DATA.site.logoImage = document.getElementById('s-logo').value;
+  DATA.site.brandName = document.getElementById('s-name').value;
+  DATA.site.brandTagline = document.getElementById('s-tagline').value;
+  DATA.site.facebookUrl = document.getElementById('s-fb').value;
+  DATA.site.instagramUrl = document.getElementById('s-ig').value;
+  DATA.site.youtubeUrl = document.getElementById('s-yt').value;
+
+  DATA.hero.eyebrow = document.getElementById('h-eyebrow').value;
+  DATA.hero.titleLine1 = document.getElementById('h-line1').value;
+  DATA.hero.titleEmphasis = document.getElementById('h-emph').value;
+  DATA.hero.titleLine2 = document.getElementById('h-line2').value;
+  DATA.hero.lead = document.getElementById('h-lead').value;
+  DATA.hero.videoUrl = document.getElementById('h-video-url').value;
+
+  DATA.process.eyebrow = document.getElementById('pr-eyebrow').value;
+  DATA.process.heading = document.getElementById('pr-heading').value;
+  DATA.process.text = document.getElementById('pr-text').value;
+
+  DATA.cta.eyebrow = document.getElementById('ct-eyebrow').value;
+  DATA.cta.heading = document.getElementById('ct-heading').value;
+  DATA.cta.text = document.getElementById('ct-text').value;
+  DATA.cta.bullets = document.getElementById('ct-bullets').value.split('\n').map(s => s.trim()).filter(Boolean);
+  DATA.cta.photo1 = document.getElementById('ct-photo1').value;
+  DATA.cta.photo2 = document.getElementById('ct-photo2').value;
+
+  DATA.about.eyebrow = document.getElementById('a-eyebrow').value;
+  DATA.about.heading = document.getElementById('a-heading').value;
+  DATA.about.photo = document.getElementById('a-photo').value;
+  DATA.about.photoTag = document.getElementById('a-tag').value;
+  DATA.about.paragraph1 = document.getElementById('a-p1').value;
+  DATA.about.paragraph2 = document.getElementById('a-p2').value;
+
+  DATA.chairman.photo = document.getElementById('ch-photo').value;
+  DATA.chairman.quote = document.getElementById('ch-quote').value;
+  DATA.chairman.paragraphs = document.getElementById('ch-paragraphs').value.split('\n').map(s => s.trim()).filter(Boolean);
+  DATA.chairman.name = document.getElementById('ch-name').value;
+  DATA.chairman.title = document.getElementById('ch-title').value;
+
+  ['overview','domestic','international','special'].forEach(key => {
+    if(!DATA.toursPages[key]) DATA.toursPages[key] = {};
+    DATA.toursPages[key].eyebrow = document.getElementById(`tp-${key}-eyebrow`).value;
+    DATA.toursPages[key].heading = document.getElementById(`tp-${key}-heading`).value;
+    DATA.toursPages[key].text = document.getElementById(`tp-${key}-text`).value;
+  });
+
+  DATA.contact.headOffice = document.getElementById('c-head').value;
+  DATA.contact.branchOffice = document.getElementById('c-branch').value;
+  DATA.contact.phone1 = document.getElementById('c-phone1').value;
+  DATA.contact.phone2 = document.getElementById('c-phone2').value;
+  DATA.contact.email = document.getElementById('c-email').value;
+  DATA.contact.hours = document.getElementById('c-hours').value;
+
+  DATA.footer.tagline = document.getElementById('f-tagline').value;
+  DATA.footer.copyrightYear = document.getElementById('f-year').value;
+
+  document.querySelectorAll('[data-arr]').forEach(el => {
+    const arrPath = el.dataset.arr, i = parseInt(el.dataset.i), k = el.dataset.k;
+    const arr = resolveArr(arrPath);
+    if(!arr || !arr[i]) return;
+    if(k === '__meta'){
+      arr[i].meta = el.value.split(',').map(s => s.trim()).filter(Boolean);
+    } else if(k === '__itinerary'){
+      arr[i].itinerary = el.value.split('\n').map(s => s.trim()).filter(Boolean).map(line => {
+        const parts = line.split('|').map(s => s.trim());
+        return { day: parts[0] || '', title: parts[1] || '', text: parts[2] || '' };
+      });
+    } else if(k === '__inclusions'){
+      arr[i].inclusions = el.value.split('\n').map(s => s.trim()).filter(Boolean);
+    } else if(k === 'target' || k === 'stars'){
+      arr[i][k] = parseFloat(el.value) || 0;
+    } else if(k === 'featured'){
+      arr[i][k] = !!el.checked;
+    } else {
+      arr[i][k] = el.value;
+    }
+  });
+}
+
+// Commit on every change so nothing is lost when switching tabs
+document.addEventListener('input', e => {
+  if(e.target.matches(
+    '[data-arr], ' +
+    '#s-logo, #s-name, #s-tagline, #s-fb, #s-ig, #s-yt, ' +
+    '#h-eyebrow, #h-line1, #h-emph, #h-line2, #h-lead, #h-video-toggle, #h-video-url, ' +
+    '#pr-eyebrow, #pr-heading, #pr-text, ' +
+    '#ct-eyebrow, #ct-heading, #ct-text, #ct-bullets, #ct-photo1, #ct-photo2, ' +
+    '#a-eyebrow, #a-heading, #a-photo, #a-tag, #a-p1, #a-p2, ' +
+    '#ch-photo, #ch-quote, #ch-paragraphs, #ch-name, #ch-title, ' +
+    '#tp-overview-eyebrow, #tp-overview-heading, #tp-overview-text, ' +
+    '#tp-domestic-eyebrow, #tp-domestic-heading, #tp-domestic-text, ' +
+    '#tp-international-eyebrow, #tp-international-heading, #tp-international-text, ' +
+    '#tp-special-eyebrow, #tp-special-heading, #tp-special-text, ' +
+    '#c-head, #c-branch, #c-phone1, #c-phone2, #c-email, #c-hours, #f-tagline, #f-year'
+  )) commitFormsToData();
+});
+</script>
+
+</body>
+</html>

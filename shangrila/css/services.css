@@ -1,0 +1,14 @@
+/* ============================================================
+   SERVICES PAGE STYLES
+   services.php only.
+   ============================================================ */
+
+
+  /* ---------- SERVICES ---------- */
+  .svc-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:20px;}
+  .svc{padding:30px 24px; border:1px solid var(--line); border-radius:18px; background:var(--card);}
+  .svc .ic{width:34px; height:34px; color:var(--teal-deep); margin-bottom:18px;}
+  .svc h4{font-size:16.5px; margin-bottom:8px;}
+  .svc p{color:var(--muted); font-size:13.5px;}
+  @media(max-width:860px){.svc-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:500px){.svc-grid{grid-template-columns:1fr;}}

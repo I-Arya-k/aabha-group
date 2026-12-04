@@ -207,5 +207,87 @@
             "title": "Partnership Ethos",
             "text": "Long-term institutional trust"
         }
+    ],
+    "leadershipMessages": [
+        {
+            "id": "chairman",
+            "role": "Chairman",
+            "kicker": "Message from the Chairman",
+            "name": "Kamal K.C.",
+            "designation": "Chairman, Aabha Group Pvt. Ltd.",
+            "photo": "",
+            "quote": "Sustainable corporate growth begins when institutional integrity, national outreach, and technological readiness move forward together.",
+            "paragraphs": [
+                "Welcome to Aabha Group Pvt. Ltd. Since our incorporation in Kathmandu in September 2022, our guiding philosophy — Partnership for Prosperity — has shaped every relationship we build with media institutions, commercial enterprises, and public-sector partners across Nepal.",
+                "In an era where reliable communication and modern digital infrastructure define organizational resilience, Aabha Group bridges three essential pillars: responsible media development, strategic national advertising, and certified enterprise IT hardware supply.",
+                "Our commitment remains unwavering: to uphold statutory transparency, deliver measurable value, and stand as a dependable long-term partner in Nepal's evolving media and technology landscape."
+            ]
+        },
+        {
+            "id": "director",
+            "role": "Director",
+            "kicker": "Message from the Director",
+            "name": "Pramod Khanal",
+            "designation": "Director, Aabha Group Pvt. Ltd.",
+            "photo": "",
+            "quote": "Operational excellence is built on disciplined execution, transparent governance, and genuine accountability to every client we serve.",
+            "paragraphs": [
+                "At Aabha Group Pvt. Ltd., our operational mandate focuses on translating strategic vision into dependable, on-time delivery across broadcasting, multi-channel advertising, and enterprise hardware procurement.",
+                "From coordinating high-visibility campaigns across national dailies, television, and FM networks to supplying warranty-backed computing and networking systems, our teams maintain rigorous quality assurance at every stage of engagement.",
+                "We thank our partner organizations, media houses, and institutional clients for placing their trust in us as we continue expanding our service footprint nationwide."
+            ]
+        },
+        {
+            "id": "managing-director",
+            "role": "Managing Director",
+            "kicker": "Message from the Managing Director",
+            "name": "Yet to be selected",
+            "designation": "Managing Director, Aabha Group Pvt. Ltd.",
+            "photo": "",
+            "quote": "True partnership means aligning our capabilities directly with the ambitions, timelines, and long-term prosperity of our clients.",
+            "paragraphs": [
+                "The position of Managing Director at Aabha Group Pvt. Ltd. is currently yet to be selected as the Board finalizes executive leadership to guide our expanding multi-sector operations in Kathmandu and nationwide.",
+                "During this transition, our executive board and operational divisions continue delivering integrated media management, creative documentary production, advertising outreach, and enterprise IT supply under one cohesive framework.",
+                "We look forward to welcoming leadership that further strengthens our commitment to clarity, statutory compliance, and measurable impact for all partner organizations."
+            ]
+        }
+    ],
+    "ongoingProjects": [
+        {
+            "id": "project-1",
+            "number": 1,
+            "category": "media",
+            "sector": "Media & Broadcast",
+            "title": "National Broadcast & Digital Media Network Expansion",
+            "description": "Operational and financial management support for television broadcasters, FM radio stations, and digital YouTube media networks across Nepal to strengthen programming quality and audience reach.",
+            "image": "img/division-media.jpg"
+        },
+        {
+            "id": "project-2",
+            "number": 2,
+            "category": "advertising",
+            "sector": "Advertising & Outreach",
+            "title": "Integrated Multi-Channel Advertising Campaign",
+            "description": "Coordinated nationwide advertising rollout combining leading Nepali daily newspapers, prime-time television and FM radio placements, and high-visibility outdoor hoarding boards in Kathmandu.",
+            "image": "img/division-advertising.jpg"
+        },
+        {
+            "id": "project-3",
+            "number": 3,
+            "category": "it",
+            "sector": "IT Infrastructure",
+            "title": "Enterprise IT Hardware & Networking Deployment",
+            "description": "Institutional procurement and deployment of certified desktop workstations, commercial laptops, structured networking cables, and enterprise hardware backed by full manufacturer warranties.",
+            "image": "img/division-it-supply.jpg"
+        },
+        {
+            "id": "project-4",
+            "number": 4,
+            "category": "media",
+            "sector": "Production & Media",
+            "title": "Corporate Documentary & Institutional Communication",
+            "description": "End-to-end production of IT-focused documentaries, corporate profile films, and broadcast-ready multimedia communication packages for partner institutions and media networks.",
+            "image": "img/division-documentary.jpg"
+        }
     ]
 }

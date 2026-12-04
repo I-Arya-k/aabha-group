@@ -1,0 +1,38 @@
+/* ============================================================
+   TEAM PAGE STYLES
+   team.php only.
+   ============================================================ */
+
+
+  /* ---------- TEAM ---------- */
+  .team-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:18px;}
+  .team-card{perspective:1200px; height:360px;}
+  .team-card-inner{
+    position:relative; width:100%; height:100%; text-align:center;
+    transition:transform .65s cubic-bezier(.2,.85,.35,1); transform-style:preserve-3d;
+  }
+  .team-card:hover .team-card-inner, .team-card:focus-within .team-card-inner{transform:rotateY(180deg);}
+  .team-face{
+    position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden;
+    border:1px solid var(--line); border-radius:18px; padding:22px 18px; background:var(--card);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+  }
+  .team-front{justify-content:flex-start; padding-top:26px;}
+  .avatar{
+    width:104px; height:104px; border-radius:50%; margin:0 auto 16px; display:flex; align-items:center; justify-content:center;
+    font-family:var(--display); font-size:28px; font-weight:600; color:#fff;
+    background:linear-gradient(135deg, var(--teal), var(--marigold)); flex-shrink:0;
+  }
+  .team-photo{
+    width:144px; height:144px; border-radius:50%; margin:0 auto 16px; object-fit:cover; flex-shrink:0;
+    border:3px solid var(--card-tint);
+  }
+  .team-card h4{font-size:14.5px; margin-bottom:2px;}
+  .team-card .role{font-family:var(--mono); font-size:10px; color:var(--teal-deep); text-transform:uppercase; letter-spacing:0.06em;}
+  .team-back{transform:rotateY(180deg); background:linear-gradient(160deg, var(--teal-deep), var(--navy)); border-color:transparent; color:#fff;}
+  .team-back .quote-mark{width:26px; height:26px; color:var(--marigold-tint); margin-bottom:10px; flex-shrink:0;}
+  .team-back .quote{font-size:12.5px; color:#EAF1EC; font-style:italic; line-height:1.6; margin-bottom:14px;}
+  .team-back .team-back-name{font-family:var(--display); font-size:14px; font-weight:600; color:#fff; margin-bottom:2px;}
+  .team-back .role{color:var(--marigold-tint);}
+  @media(max-width:1000px){.team-grid{grid-template-columns:repeat(3,1fr);}}
+  @media(max-width:600px){.team-grid{grid-template-columns:1fr 1fr; gap:12px;} .team-card{height:330px;} .team-photo, .avatar{width:96px; height:96px;}}

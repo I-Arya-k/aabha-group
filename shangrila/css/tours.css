@@ -1,0 +1,15 @@
+/* ============================================================
+   TOURS OVERVIEW PAGE STYLES
+   tours.php, tours-domestic.php, tours-international.php,
+   tours-special.php. The category filter chips. Load after packages.css.
+   ============================================================ */
+
+  /* ---------- TOUR CATEGORY CHIPS ---------- */
+  .chip{padding:8px 16px; border-radius:999px; border:1px solid var(--line-strong); font-size:13px; color:var(--muted); background:#fff;}
+  .chip.active{background:var(--teal); color:#fff; border-color:var(--teal); font-weight:600;}
+  .tour-tabs{display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-bottom:44px;}
+  .tour-tabs a{
+    padding:10px 22px; border-radius:999px; border:1px solid var(--line-strong); font-size:14px; font-weight:600;
+    color:var(--ink-strong); background:#fff; transition:all .2s ease;
+  }
+  .tour-tabs a:hover{background:var(--teal); color:#fff; border-color:var(--teal);}

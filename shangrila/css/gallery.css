@@ -1,0 +1,106 @@
+/* ============================================================
+   GALLERY PAGE STYLES
+   gallery.php and gallery-place.php (they share the same card grid).
+   ============================================================ */
+
+
+  /* ---------- GALLERY ---------- */
+  /* Two card sizes: a half-width "box" and a full-width "banner". Each
+     card defaults to a short/short/long rhythm, but the admin can
+     override any individual card to short or long in the Gallery admin
+     panel (see cardShapeOptions() in admin.html). Whatever the admin
+     picks, resolveGalleryShapes() in main.js does a pass to promote any
+     orphaned short card (no partner beside it) to long, so there's
+     never a half-empty row — that's computed at render time, not here. */
+  .gallery{background:var(--bg-soft);}
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    grid-auto-rows:220px;
+    grid-auto-flow:dense;
+    gap:16px;
+  }
+  .gallery-grid figure{position:relative; border-radius:16px; overflow:hidden; box-shadow:var(--shadow);}
+  .gallery-grid figure a{position:absolute; inset:0; display:block;}
+  .gallery-grid figure img{transition:transform .5s ease;}
+  .gallery-grid figure:hover img{transform:scale(1.08);}
+  .gallery-grid figure figcaption{
+    position:absolute; left:12px; bottom:10px; color:#fff; font-size:12.5px; font-weight:600;
+    text-shadow:0 2px 8px rgba(0,0,0,0.5); display:flex; align-items:center; gap:8px;
+  }
+  .gallery-grid figure figcaption .count{
+    font-family:var(--mono); font-size:10px; font-weight:500; letter-spacing:0.02em; color:rgba(255,255,255,0.85);
+    background:rgba(0,0,0,0.32); padding:2px 8px; border-radius:999px; text-shadow:none;
+  }
+  .gp-back{
+    display:inline-flex; align-items:center; gap:6px; font-family:var(--mono); font-size:12.5px; font-weight:500;
+    letter-spacing:0.02em; color:var(--teal-deep); text-transform:uppercase; margin-bottom:22px;
+  }
+  .gp-back:hover{text-decoration:underline;}
+
+  /* The only two card sizes: a half-width box, and a full-width banner. */
+  .gallery-grid figure.shape-box{grid-column:span 1; grid-row:span 1;}
+  .gallery-grid figure.shape-banner{grid-column:span 2; grid-row:span 1;}
+
+  @media(max-width:520px){
+    .gallery-grid{grid-template-columns:1fr;}
+    .gallery-grid figure{grid-column:span 1 !important; aspect-ratio:16/10; grid-row:span 1 !important;}
+  }
+
+  /* ---------- INDIVIDUAL PLACE PAGE: file-explorer style thumbnail grid ---------- */
+  /* Deliberately NOT the masonry box/banner layout above, and deliberately
+     NOT full-width/stretched columns either — every thumbnail is a small,
+     fixed size regardless of how many photos there are (so a single photo
+     doesn't stretch to fill the row), left-aligned, with the caption shown
+     as plain text underneath rather than overlaid on the image. */
+  .gallery-place-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, 150px);
+    justify-content:start;
+    gap:22px 18px;
+  }
+  .gallery-place-grid figure{margin:0; cursor:pointer; width:150px;}
+  .gallery-place-grid figure .thumb-frame{
+    aspect-ratio:1/1; border-radius:10px; overflow:hidden; box-shadow:var(--shadow); background:var(--bg-soft);
+  }
+  .gallery-place-grid figure img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .3s ease;}
+  .gallery-place-grid figure:hover img{transform:scale(1.06);}
+  .gallery-place-grid figure figcaption{
+    margin-top:8px; font-size:12.5px; color:var(--ink); text-align:center;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  @media(max-width:520px){
+    .gallery-place-grid{grid-template-columns:repeat(auto-fill, 110px); gap:18px 14px;}
+    .gallery-place-grid figure{width:110px;}
+  }
+
+  /* ---------- LIGHTBOX ---------- */
+  .lightbox{
+    position:fixed; inset:0; z-index:200; background:rgba(15,22,18,0.94);
+    display:flex; align-items:center; justify-content:center;
+    opacity:0; pointer-events:none; transition:opacity .2s ease;
+  }
+  .lightbox.is-open{opacity:1; pointer-events:auto;}
+  .lb-figure{margin:0; max-width:min(88vw, 1100px); max-height:82vh; display:flex; flex-direction:column; align-items:center;}
+  .lb-figure img{max-width:100%; max-height:78vh; border-radius:10px; object-fit:contain; box-shadow:0 30px 70px -20px rgba(0,0,0,0.6);}
+  .lb-figure figcaption{color:rgba(255,255,255,0.85); font-size:14px; margin-top:14px; text-align:center; max-width:640px;}
+  .lb-close{
+    position:absolute; top:22px; right:24px; width:44px; height:44px; border-radius:50%; border:none;
+    background:rgba(255,255,255,0.12); color:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer;
+  }
+  .lb-close:hover{background:rgba(255,255,255,0.22);}
+  .lb-nav{
+    position:absolute; top:50%; transform:translateY(-50%); width:52px; height:52px; border-radius:50%; border:none;
+    background:rgba(255,255,255,0.12); color:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer;
+  }
+  .lb-nav:hover{background:rgba(255,255,255,0.22);}
+  .lb-prev{left:18px;}
+  .lb-next{right:18px;}
+  .lb-counter{
+    position:absolute; bottom:22px; left:50%; transform:translateX(-50%);
+    font-family:var(--mono); font-size:12px; letter-spacing:0.04em; color:rgba(255,255,255,0.7);
+  }
+  @media(max-width:640px){
+    .lb-nav{width:42px; height:42px;}
+    .lb-prev{left:8px;} .lb-next{right:8px;}
+  }

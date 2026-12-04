@@ -1,0 +1,968 @@
+{
+    "hero": {
+        "eyebrow": "Founded 2017 \u00b7 Kathmandu, Nepal",
+        "titleLine1": "Discover Nepal's",
+        "titleEmphasis": "Extraordinary",
+        "titleLine2": "Soul",
+        "lead": "",
+        "videoUrl": "https://www.pexels.com/download/video/27817152/"
+    },
+    "stats": [
+        {
+            "target": 30,
+            "suffix": "+",
+            "format": "",
+            "label": "Years Expertise"
+        },
+        {
+            "target": 50,
+            "suffix": "+",
+            "format": "",
+            "label": "Destinations"
+        },
+        {
+            "target": 10000,
+            "suffix": "+",
+            "format": "comma",
+            "label": "Happy Travelers"
+        },
+        {
+            "target": 99,
+            "suffix": "%",
+            "format": "",
+            "label": "Satisfaction"
+        }
+    ],
+    "about": {
+        "eyebrow": "30+ Years of Excellence",
+        "heading": "A Journey Born From Passion",
+        "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Kathmandu_Durbar_Square,_Maju_Dega_2,_Nepal.jpg",
+        "photoTag": "Kathmandu Durbar Square",
+        "paragraph1": "Shangri-La Globe Travel Services was founded in November 2017 with a mission to redefine travel experiences. Backed by over 30 years of industry expertise from our Chairman Mr. Kumar Dahal, we blend deep local insight with a passion for exceptional customer satisfaction.",
+        "paragraph2": "Our name reflects the spirit of discovery and the serene charm of the Himalayas. We are part of the wider Shangri-La Group of Companies, including SIFL, an official DSV affiliate, delivering end-to-end travel and logistics solutions."
+    },
+    "packages": [
+        {
+            "category": "domestic",
+            "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Everest_base_camp_(EBC).jpg",
+            "gradient": "",
+            "badge": "Most Popular \u00b7 Khumbu Region",
+            "title": "Everest Base Camp Trek",
+            "meta": [
+                "14 Days",
+                "Expert Guide",
+                "Small Groups"
+            ],
+            "priceFrom": "From NPR 1,20,000",
+            "priceUSD": "$902",
+            "unit": "USD / person",
+            "region": "Khumbu Region",
+            "difficulty": "Challenging",
+            "groupSize": "Max 12",
+            "description": "The world's most iconic trek at 5,364m. Journey through Sherpa villages, ancient monasteries and glacial valleys to the foot of the world's highest peak.",
+            "itinerary": [
+                {
+                    "day": "Day 1",
+                    "title": "Arrival in Kathmandu",
+                    "text": "Welcome briefing, equipment check and a cultural orientation dinner."
+                },
+                {
+                    "day": "Day 2",
+                    "title": "Fly to Lukla \u2014 trek to Phakding",
+                    "text": "Scenic 40-minute mountain flight, then begin trekking through pine forests to Phakding."
+                },
+                {
+                    "day": "Day 3",
+                    "title": "Trek to Namche Bazaar",
+                    "text": "A steady climb through Sagarmatha National Park to the Sherpa capital."
+                },
+                {
+                    "day": "Day 4",
+                    "title": "Acclimatization in Namche",
+                    "text": "Short hike toward Everest View Hotel for panoramic views before resting."
+                },
+                {
+                    "day": "Day 5",
+                    "title": "Trek to Tengboche",
+                    "text": "Visit the famous Tengboche Monastery with views of Ama Dablam."
+                },
+                {
+                    "day": "Day 6",
+                    "title": "Trek to Dingboche",
+                    "text": "Enter the high alpine valley beneath Island Peak and Lhotse."
+                },
+                {
+                    "day": "Day 7",
+                    "title": "Acclimatization in Dingboche",
+                    "text": "Optional side hike up Nangkartshang Peak for altitude adjustment."
+                },
+                {
+                    "day": "Day 8",
+                    "title": "Trek to Lobuche",
+                    "text": "Pass the memorial cairns honoring past Everest climbers."
+                },
+                {
+                    "day": "Day 9",
+                    "title": "Gorak Shep \u2014 Everest Base Camp",
+                    "text": "Reach 5,364m and stand at the foot of Mount Everest."
+                },
+                {
+                    "day": "Day 10",
+                    "title": "Kala Patthar sunrise \u2014 descend to Pheriche",
+                    "text": "Sunrise views of Everest from 5,545m, then trek back down."
+                },
+                {
+                    "day": "Day 11",
+                    "title": "Trek to Namche Bazaar",
+                    "text": "Descend through the familiar trail with a fresh perspective."
+                },
+                {
+                    "day": "Day 12",
+                    "title": "Trek to Lukla",
+                    "text": "Final day on the trail, celebration dinner with the crew."
+                },
+                {
+                    "day": "Day 13",
+                    "title": "Fly to Kathmandu",
+                    "text": "Free time for shopping, rest or a spa treatment."
+                },
+                {
+                    "day": "Day 14",
+                    "title": "Departure",
+                    "text": "Transfer to the airport for onward travel."
+                }
+            ],
+            "inclusions": [
+                "13 nights teahouse accommodation",
+                "All breakfasts, lunches & dinners on trek",
+                "Domestic flights (Kathmandu\u2013Lukla\u2013Kathmandu)",
+                "Sagarmatha National Park permit",
+                "Local government (TIMS) permit",
+                "Licensed English-speaking trekking guide",
+                "Porter service (1 porter per 2 trekkers)",
+                "All airport & hotel transfers",
+                "First-aid kit & safety equipment"
+            ],
+            "featured": true
+        },
+        {
+            "category": "domestic",
+            "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Phewa_lake,_Pokhara.jpg",
+            "gradient": "",
+            "badge": "Western Nepal",
+            "title": "Pokhara Valley Escape",
+            "meta": [
+                "4 Days",
+                "Lakeside Stay",
+                "Paragliding"
+            ],
+            "priceFrom": "From NPR 22,000",
+            "priceUSD": "$165",
+            "unit": "USD / person",
+            "region": "Western Nepal",
+            "difficulty": "Easy",
+            "groupSize": "Max 16",
+            "description": "A relaxed lakeside getaway with paragliding, boating on Phewa Lake and sweeping views of the Annapurna range.",
+            "itinerary": [
+                {
+                    "day": "Day 1",
+                    "title": "Arrival in Pokhara",
+                    "text": "Transfer from Kathmandu, evening at leisure by Phewa Lake."
+                },
+                {
+                    "day": "Day 2",
+                    "title": "Sarangkot sunrise & paragliding",
+                    "text": "Watch sunrise over the Annapurna range, then soar above the valley."
+                },
+                {
+                    "day": "Day 3",
+                    "title": "Boating & the Old Bazaar",
+                    "text": "Canoe on Phewa Lake, visit the World Peace Pagoda and explore old Pokhara."
+                },
+                {
+                    "day": "Day 4",
+                    "title": "Departure",
+                    "text": "Return transfer to Kathmandu or onward connection."
+                }
+            ],
+            "inclusions": [
+                "3 nights lakeside hotel",
+                "Daily breakfast",
+                "Tandem paragliding session",
+                "Phewa Lake canoe ride",
+                "Sarangkot sunrise excursion",
+                "All private transfers"
+            ],
+            "featured": true
+        },
+        {
+            "category": "domestic",
+            "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Greater_one-horned_rhinoceros_at_Chitwan.jpg",
+            "gradient": "",
+            "badge": "New \u00b7 Terai Region",
+            "title": "Chitwan Wildlife Safari",
+            "meta": [
+                "3 Days",
+                "Jungle Safari",
+                "Canoe Ride"
+            ],
+            "priceFrom": "From NPR 18,000",
+            "priceUSD": "$135",
+            "unit": "USD / person",
+            "region": "Terai Region",
+            "difficulty": "Easy",
+            "groupSize": "Max 14",
+            "description": "A jungle escape into Chitwan National Park, with wildlife safaris, canoe rides and Tharu culture.",
+            "itinerary": [
+                {
+                    "day": "Day 1",
+                    "title": "Arrival & village walk",
+                    "text": "Transfer to Sauraha, afternoon walk through a Tharu village."
+                },
+                {
+                    "day": "Day 2",
+                    "title": "Jungle safari & canoe ride",
+                    "text": "Full-day jeep safari and a canoe float along the Rapti River."
+                },
+                {
+                    "day": "Day 3",
+                    "title": "Elephant breeding centre & departure",
+                    "text": "Morning visit before the transfer back."
+                }
+            ],
+            "inclusions": [
+                "2 nights jungle resort",
+                "All meals during the safari",
+                "Full-day jeep safari",
+                "Canoe ride on the Rapti River",
+                "Tharu cultural village walk",
+                "Park entry permits"
+            ],
+            "featured": true
+        },
+        {
+            "category": "international",
+            "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bangkok_skyline,_Bangkok,_Thailand.jpg",
+            "gradient": "grad-2",
+            "badge": "Popular \u00b7 Southeast Asia",
+            "title": "Thailand Discovery",
+            "meta": [
+                "7 Days",
+                "Bangkok + Phuket",
+                "Flights Incl."
+            ],
+            "priceFrom": "From NPR 80,000",
+            "priceUSD": "$601",
+            "unit": "USD / person",
+            "region": "Southeast Asia",
+            "difficulty": "Easy",
+            "groupSize": "Max 20",
+            "description": "Temples, street food and island beaches across Bangkok and Phuket.",
+            "itinerary": [
+                {
+                    "day": "Day 1",
+                    "title": "Arrival in Bangkok",
+                    "text": "Transfer to hotel, welcome dinner."
+                },
+                {
+                    "day": "Day 2",
+                    "title": "Grand Palace & temples",
+                    "text": "Explore Wat Pho and Wat Arun."
+                },
+                {
+                    "day": "Day 3",
+                    "title": "Floating market tour",
+                    "text": "Day trip to Damnoen Saduak floating market."
+                },
+                {
+                    "day": "Day 4",
+                    "title": "Fly to Phuket",
+                    "text": "Beach afternoon at Patong."
+                },
+                {
+                    "day": "Day 5",
+                    "title": "Phi Phi Islands day trip",
+                    "text": "Snorkeling and a stop at Maya Bay."
+                },
+                {
+                    "day": "Day 6",
+                    "title": "Leisure day",
+                    "text": "Free time for spa or water sports."
+                },
+                {
+                    "day": "Day 7",
+                    "title": "Departure",
+                    "text": "Transfer to the airport."
+                }
+            ],
+            "inclusions": [
+                "6 nights hotel (Bangkok + Phuket)",
+                "Daily breakfast",
+                "Return international flights",
+                "Domestic flight Bangkok\u2013Phuket",
+                "Floating market day tour",
+                "Phi Phi Islands speedboat tour",
+                "All airport transfers"
+            ],
+            "featured": true
+        },
+        {
+            "category": "international",
+            "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Burj_Khalifa_-_Dubai.jpg",
+            "gradient": "grad-1",
+            "badge": "Middle East",
+            "title": "Dubai Experience",
+            "meta": [
+                "5 Days",
+                "Burj Khalifa",
+                "Desert Safari"
+            ],
+            "priceFrom": "From NPR 95,000",
+            "priceUSD": "$714",
+            "unit": "USD / person",
+            "region": "Middle East",
+            "difficulty": "Easy",
+            "groupSize": "Max 20",
+            "description": "Skyscrapers, desert dunes and bustling souks in the UAE's most dazzling city.",
+            "itinerary": [
+                {
+                    "day": "Day 1",
+                    "title": "Arrival in Dubai",
+                    "text": "Hotel check-in, evening at Dubai Marina."
+                },
+                {
+                    "day": "Day 2",
+                    "title": "Burj Khalifa & Downtown",
+                    "text": "Visit the observation deck and Dubai Mall."
+                },
+                {
+                    "day": "Day 3",
+                    "title": "Desert safari",
+                    "text": "Dune bashing, camel ride and a Bedouin-style dinner."
+                },
+                {
+                    "day": "Day 4",
+                    "title": "Old Dubai & souks",
+                    "text": "Abra ride across the creek, Gold and Spice Souks."
+                },
+                {
+                    "day": "Day 5",
+                    "title": "Departure",
+                    "text": "Transfer to the airport."
+                }
+            ],
+            "inclusions": [
+                "4 nights hotel stay",
+                "Daily breakfast",
+                "Burj Khalifa observation deck ticket",
+                "Desert safari with BBQ dinner",
+                "Dubai city tour",
+                "All airport transfers"
+            ],
+            "featured": true
+        },
+        {
+            "category": "international",
+            "image": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Residence_MALDIVES_water_villas.jpg",
+            "gradient": "grad-3",
+            "badge": "Luxury \u00b7 Indian Ocean",
+            "title": "Maldives Luxury Retreat",
+            "meta": [
+                "6 Days",
+                "Overwater Villa",
+                "All-Inclusive"
+            ],
+            "priceFrom": "From NPR 2,20,000",
+            "priceUSD": "$1,654",
+            "unit": "USD / person",
+            "region": "Indian Ocean",
+            "difficulty": "Easy",
+            "groupSize": "Max 8",
+            "description": "Overwater villas, coral reefs and total relaxation on an all-inclusive island escape.",
+            "itinerary": [
+                {
+                    "day": "Day 1",
+                    "title": "Arrival & speedboat transfer",
+                    "text": "Check into your overwater villa."
+                },
+                {
+                    "day": "Day 2",
+                    "title": "Snorkeling excursion",
+                    "text": "Explore the resort's house reef."
+                },
+                {
+                    "day": "Day 3",
+                    "title": "Spa & leisure",
+                    "text": "A full day at leisure with optional spa treatments."
+                },
+                {
+                    "day": "Day 4",
+                    "title": "Sunset cruise",
+                    "text": "Dolphin-watching cruise at dusk."
+                },
+                {
+                    "day": "Day 5",
+                    "title": "Water sports day",
+                    "text": "Kayaking, paddleboarding and optional diving."
+                },
+                {
+                    "day": "Day 6",
+                    "title": "Departure",
+                    "text": "Transfer to the airport."
+                }
+            ],
+            "inclusions": [
+                "5 nights overwater villa",
+                "All-inclusive meal plan",
+                "Speedboat airport transfers",
+                "Snorkeling excursion",
+                "Sunset dolphin cruise",
+                "Complimentary water sports session"
+            ],
+            "featured": true
+        },
+        {
+            "category": "special",
+            "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Phewa_lake,_Pokhara.jpg",
+            "gradient": "",
+            "badge": "Most Loved \u00b7 Romantic Getaway",
+            "title": "Honeymoon in Nepal",
+            "meta": [
+                "7 Days",
+                "Pokhara + Ktm",
+                "Luxury Stays"
+            ],
+            "priceFrom": "From NPR 65,000",
+            "priceUSD": "$489",
+            "unit": "USD / couple",
+            "region": "Romantic Getaway",
+            "difficulty": "Easy",
+            "groupSize": "Private for 2",
+            "description": "A romantic journey through Pokhara and Kathmandu with luxury stays curated for couples.",
+            "itinerary": [
+                {
+                    "day": "Day 1",
+                    "title": "Arrival in Kathmandu",
+                    "text": "Private transfer and a welcome dinner."
+                },
+                {
+                    "day": "Day 2",
+                    "title": "Kathmandu sightseeing",
+                    "text": "Pashupatinath, Boudhanath and Swayambhunath."
+                },
+                {
+                    "day": "Day 3",
+                    "title": "Fly to Pokhara",
+                    "text": "Check in to a lakeside resort."
+                },
+                {
+                    "day": "Day 4",
+                    "title": "Sarangkot sunrise & paragliding",
+                    "text": "Optional tandem paragliding for two."
+                },
+                {
+                    "day": "Day 5",
+                    "title": "Boating on Phewa Lake",
+                    "text": "A sunset cruise together on the lake."
+                },
+                {
+                    "day": "Day 6",
+                    "title": "Fly back to Kathmandu",
+                    "text": "Farewell dinner in the city."
+                },
+                {
+                    "day": "Day 7",
+                    "title": "Departure",
+                    "text": "Transfer to the airport."
+                }
+            ],
+            "inclusions": [
+                "6 nights luxury accommodation (Kathmandu + Pokhara)",
+                "Daily breakfast & 2 candlelight dinners",
+                "Domestic flight Kathmandu\u2013Pokhara\u2013Kathmandu",
+                "Private sightseeing tours",
+                "Tandem paragliding for two (optional)",
+                "All private transfers"
+            ],
+            "featured": false
+        },
+        {
+            "category": "special",
+            "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mayadevi_Temple_Lumbini_front_view.jpg",
+            "gradient": "",
+            "badge": "Spiritual Journey",
+            "title": "Pilgrimage Circuit",
+            "meta": [
+                "8 Days",
+                "Lumbini + Muktinath",
+                "Guided"
+            ],
+            "priceFrom": "From NPR 45,000",
+            "priceUSD": "$338",
+            "unit": "USD / person",
+            "region": "Spiritual Journey",
+            "difficulty": "Moderate",
+            "groupSize": "Max 15",
+            "description": "A sacred circuit through Lumbini and Muktinath, with guided time for reflection at each holy site.",
+            "itinerary": [
+                {
+                    "day": "Day 1",
+                    "title": "Arrival in Kathmandu",
+                    "text": "Welcome briefing and orientation."
+                },
+                {
+                    "day": "Day 2",
+                    "title": "Kathmandu Valley temples",
+                    "text": "Pashupatinath and Boudhanath Stupa."
+                },
+                {
+                    "day": "Day 3",
+                    "title": "Travel to Lumbini",
+                    "text": "Visit the sacred Maya Devi Temple."
+                },
+                {
+                    "day": "Day 4",
+                    "title": "Lumbini monasteries",
+                    "text": "Explore the Monastic Zone's international temples."
+                },
+                {
+                    "day": "Day 5",
+                    "title": "Fly to Pokhara, drive to Jomsom",
+                    "text": "Begin the journey toward Muktinath."
+                },
+                {
+                    "day": "Day 6",
+                    "title": "Muktinath Temple",
+                    "text": "A sacred pilgrimage site for both Hindus and Buddhists."
+                },
+                {
+                    "day": "Day 7",
+                    "title": "Return to Pokhara",
+                    "text": "Free time along Phewa Lake."
+                },
+                {
+                    "day": "Day 8",
+                    "title": "Departure",
+                    "text": "Transfer to the airport."
+                }
+            ],
+            "inclusions": [
+                "7 nights hotel/guesthouse",
+                "Daily breakfast",
+                "Domestic flights included",
+                "Guided visits to all sacred sites",
+                "Licensed pilgrimage guide",
+                "All ground transfers"
+            ],
+            "featured": false
+        },
+        {
+            "category": "special",
+            "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Annapurna_Range_with_Fishtail_Mountain.JPG",
+            "gradient": "",
+            "badge": "Thrilling \u00b7 Adventure Special",
+            "title": "Nepal Adrenaline Pack",
+            "meta": [
+                "10 Days",
+                "Paragliding",
+                "Rafting + Trek"
+            ],
+            "priceFrom": "From NPR 75,000",
+            "priceUSD": "$564",
+            "unit": "USD / person",
+            "region": "Adventure Special",
+            "difficulty": "Challenging",
+            "groupSize": "Max 12",
+            "description": "Paragliding, whitewater rafting and trekking combined into one adrenaline-fuelled itinerary.",
+            "itinerary": [
+                {
+                    "day": "Day 1",
+                    "title": "Arrival in Kathmandu",
+                    "text": "Welcome briefing and gear check."
+                },
+                {
+                    "day": "Day 2",
+                    "title": "Fly to Pokhara",
+                    "text": "Prep day for the adventures ahead."
+                },
+                {
+                    "day": "Day 3",
+                    "title": "Paragliding at Sarangkot",
+                    "text": "Soar above the Pokhara valley."
+                },
+                {
+                    "day": "Day 4-5",
+                    "title": "Trisuli River rafting",
+                    "text": "A two-day whitewater rafting expedition."
+                },
+                {
+                    "day": "Day 6-9",
+                    "title": "Short Annapurna trek",
+                    "text": "Trek to Poon Hill for panoramic sunrise views."
+                },
+                {
+                    "day": "Day 10",
+                    "title": "Departure",
+                    "text": "Transfer to the airport."
+                }
+            ],
+            "inclusions": [
+                "9 nights hotels/guesthouses",
+                "All breakfasts",
+                "White-water rafting (full day)",
+                "Bungee jump (Last Resort)",
+                "Tandem paragliding",
+                "Zipline",
+                "Mountain biking",
+                "All transfers",
+                "Expert adventure guide",
+                "Safety equipment"
+            ],
+            "featured": false
+        }
+    ],
+    "team": [
+        {
+            "initials": "KD",
+            "name": "Mr. Kumar Dahal",
+            "role": "Chairman & Founder",
+            "quote": "I founded Shangri-La to bring the world closer to our clients with honesty and precision.",
+            "photo": "/uploads/img_20260801_113033_2b79fecd.png"
+        },
+        {
+            "initials": "PS",
+            "name": "Mr. Pranish Shrestha",
+            "role": "Managing Director",
+            "quote": "Great travel experiences begin with visionary leadership and commitment to excellence.",
+            "photo": "/uploads/img_20260801_113033_2b79fecd.png"
+        },
+        {
+            "initials": "SL",
+            "name": "Mrs. Somanta Limbu",
+            "role": "Executive Director",
+            "quote": "Leadership is empowering every journey from vision to destination.",
+            "photo": "/uploads/img_20260801_113033_2b79fecd.png"
+        },
+        {
+            "initials": "SS",
+            "name": "Ms. Sumila Singh",
+            "role": "Director",
+            "quote": "Travel is a promise of care, trust, and connection, made memorable.",
+            "photo": "/uploads/img_20260801_113033_2b79fecd.png"
+        },
+        {
+            "initials": "AK",
+            "name": "Mr. Aryan Karki",
+            "role": "IT Technician & Support",
+            "quote": "Technology is the backbone of modern travel our systems run seamlessly.",
+            "photo": "/uploads/img_20260801_113033_2b79fecd.png"
+        }
+    ],
+    "testimonials": [
+        {
+            "stars": 5,
+            "text": "The Everest Base Camp trek was everything I dreamed of and more. The team's preparation was impeccable, every detail taken care of.",
+            "initial": "R",
+            "name": "Rajesh Thapa",
+            "trip": "EBC Trek, 2024"
+        },
+        {
+            "stars": 5,
+            "text": "Our honeymoon to Pokhara was absolutely magical. The lakeside hotel, paragliding over the Himalayas, Shangri-La made it all happen perfectly.",
+            "initial": "P",
+            "name": "Priya & Sanjay Sharma",
+            "trip": "Honeymoon Package, 2024"
+        },
+        {
+            "stars": 5,
+            "text": "The Chitwan safari was phenomenal we saw a rhino and a tiger on the same day! Guides were knowledgeable and professional throughout.",
+            "initial": "A",
+            "name": "Anika Rai",
+            "trip": "Chitwan Safari, 2023"
+        }
+    ],
+    "contact": {
+        "headOffice": "Neel Saraswoti Marga, Lazimpat, Kathmandu, Nepal",
+        "branchOffice": "Bishalnagar-04, Chandol, Kathmandu, Nepal",
+        "phone1": "+977 01 5907697",
+        "phone2": "+977 980-1967191",
+        "email": "info@shangrilaglobetravels.com",
+        "hours": "9:00 AM \u2013 5:00 PM, Sunday \u2013 Friday"
+    },
+    "footer": {
+        "tagline": "Celebrating Nepal's extraordinary diversity through thoughtful, responsible, and deeply personal travel experiences since 2017.",
+        "copyrightYear": "2026"
+    },
+    "site": {
+        "logoImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACFCAYAAADcrvOoAABJsElEQVR42u29d3hVVdo2fj9r7b1PS+8JgUAIAqETBUQ0oKBYsR3sY2HEsfdxHMsh9u5YRgdeHWXUUckoFqygEJUqUWqkhEAoCek9p+y91vP74ySKjjPffO837+8F59zXxcWVs9vae9/7WU9bzwPEEEMMMcQQQwwxxBBDDDHEEEMMMcQQQwwxxBBDDDHEEEMMMcQQQwwxxBBDDDHEEEMMMcQQQwwxHKqg2CM4WN4DA4E5hGUQmAwUAyg7YIeevzVKShgAxx5Z7EP8718rEBDFxcWG379Agvn//trMAoGlBvx+GXvwh/6983/v2ED0+MA/2etflFb5U/2Jpjfe1+ESGXAljjFMnyDorO5QKFW6rLDh8u5xO6F2o7lxnW/313vKy8vbfhgJAW++KTFzpj4UJSP9ZxIvQECJBoDcCRM8nmAwRYR87Vu3ruj4J1KLsGyZQEYGo7RU/V9IK8KyZRLLlmkAGP7l1nTbzQNheaeQ5SkM2zpXWXG5WhpxZMgEcnvcWhog0wdt+QC3G+TxgImgQl0gcA054c1SdW+l1po3ds99cPn31/IvkCidqWIEPFjh98te8uSOmVDgJp3m2MGWsGXtqS0vD/6dBAkEBJZBoKzE+cmZrOT8oiwdlyNdfbLjZJ8BlvBYppngsuTObV220M1wJyJxbGHrpqsuaOk96cDjTpohfYlHc5hbhcusUaa5V4WoVXk9DXYwoiSTSop3nIZ99V6RkJLiTkxPJukp0N6E4RFv3FDb7R6tUrNSdFIapABk236Wjl7vbm58wfPCrPkVDejEggUSMw8dEv6nEFD0kIv7TTou32Y+SdiR/SScz/euWtX8s0QtLGSURKVkIWB1nXT6QNtxHxmRCTMjnoQRQsocGW4PGgmJgpVqMCxzJxI9Htq9aQ2Ui0Va7kBvdurOcHJGQjApd1PC1uUfe155ZvuGurqu/+5NjJw2LaOh34RR4bS+FyE5Yxqy+mbBJLhYw9XRWiX2VFxT9cB1H4FZgkjFCHiQSb0+E477FcE5LMJyQf3qzzcc8Az4e4kX1d00AGSdfmmxzTTNZRpnMcSQcHdXGIorREofS5teaYVbvlWmaHc6u8pFxB5gxRluK6dvfXdzYw1FhM7NShvuHjb6iv2Di5L02y9eZw7qf5IR79vc9d3mhbsfvGN5zxQtMWcOoQQaAaCwtNRAVu5olzcu0/Ymp1FaJtuR0IotLzyx7cDbyjl+Rl9MOPMWO6vPFSop1SVNAZ9hwNq56b5tN51zl38By9KZBz8Jf8kEJPj9AqWlKv+YqSNsYVyrbL2qZvmnf+6ZX0WvHhj1cxQbKCtzAKBg1nXnd0XMc+yOjnxua1hrAmkRIbSgrrlOu97HljneSOmTSKQ2K1/aUNOXMEy7nJcOr2xcs3nUgOMjoY4iDtku07Jah/bvh5DLSt67dNnCxEuuWdXl86CjthFe3f2Or63hvzZdc+6HAOBnlqVEvYYEFZ1yiifoyRwu0jKmk2ENJ29CEkz5SejLhfO3lZU19g67/2WBYyJjxr+s+gwYIAi2JzHONCrW3r/tmjPuPBRI+EsloACgASBz3DGXGVJOhMIz+9YsXd9zz9S7/UAJ2He6f5KOz3wQplR2fc1K3lX9jStOGm6NLc1ZuSfJcP1TDZ6RdlYynklx1E11JJ+12bjJ5fEeTvHmDdDB9fXPP3w7AOTOCqQ4HvLLJPPIJKE/6+wyG2XuoAu74lPO4Pgkt0xNJosYZnPdErFpVcm2khu+OsCi/Slp5PCr7/iVkZBxnW1YfW1Hvx4sW/jgnhVLagCgz7jpufLim95SAwaNA4twQkqii1YvubbihrOfPdhJ+AskYFSyFRcXG9scYx60aq1duexWAOpAKXegG6Zg3PSE5jjf7Yr5Ym3Lx9Be25Bgt28LZedkkPAqbo00sIVJXh2Zj3bAGJJ3ETvqi4jPGzS0c+2eN/90NQBkzbr+Spcn/kiS1v27nrp7a+9Fxt59nx91LbmNeSMnBvsOOdNxu0l73ZrcHnIlpgqjrcFx1+yc67vz9DvXV7e19uhwGoEAFQOirOQHI2jI9feeR0lZzyhPQoJq3vf7HY/c9AcATv6Z5w3S/lvXqYxsl2GZMDuag0bZa8MqHpqzJzrFHyDtYwT8H1P4JFCqCiZNTw+S85Yi/e7+Lz5//J9JvYzBRSNsN023KeHwzm0br08dVDCByBdx8nM6zWDbcY0fvRuIP+Xy90X+sIKILyHdSvRId+WmL7i2cXndB3MfyT/rsuPg8Rxb9eof7wCA4bc/NsSIi38kFFHz6oA4lwEzf+fmz0Ljpi2pTx4wtJMVs9tN8HhAhgGQVIbLklZCEsw9W6u85Usv/e6ua74AswDR935Ev3+BLF3g1yDiTMCX9PvnnnT1H3K5rq/+tLV07mV716/aV/DQ67/DpJMejIS7wq60DJfrmy8f2HTplDuKl7JRNoWcGAH/fzA2MscdPYCkuUwy3bVv1Wd/+YnU+5582UXFaax4nG2HUp2I42nb/s28zGn+W4Od4TQnKS7RkuIwKcUnbCaeH0rKHBnJKgBMCdMj4K7bMMK7r22a4TJer57/2P7RN919nmlYBV8/cue9ADDk1vvG1vcbXR4sHA5rbdnciXVVHzcdf/7Cyrr2iHJblvZ5AMsFMgxIKUGCGEIoMy7R8HY1w9i06q7ts0+/D8wEoh85y4sDAaPsnnscMGPklff8yiw8fL7T3lDV9eWiCcgtdNFJ51ZF0tKkcPnIVVe1s/9NtxR+vP2jSA+ZD0pd6Rcw6wZEL/mEEJ8w1NX7Vn32l/yRIzN6yEcHumMSR+UlRahrYtgAK5c7xTs459V+p/mvDhnuB1V84m/NYJfNYWdv0Jv5YNDwjIwosAp3a2VHFGtShBStkpIaba/3RDDTuifued20TO/hv73vRABo+uDdmk7D7HDX7OoWlvfwLXFpfbo3r14kTdOCMBgke4ZCYBC0IAKRoTpbdbfp1vZRJ9876JWlLwSIyM8sgB/CdWUlJQ6YqTiw1Njw/N1/UWs+nUa+xBx5xJRXK18o2Ssc+zNy+YQT7taOLyF/98mThoKIv7fwYwT8H9D5Skp05sgjMwThC2J1d93KskXZI8adZ4bjggdMtwSA044+IVv4ht0bsZNTWJlFJFzbUNvRL9QaPtwwjA4Xdd/Rvuzda5kjr6Gza7tytGbDYLAWLAnCCQnZsDnMHPySBY7tkVDU0dTyCGt9TvHFAbccNlxZ4ZBpbvj6QSYrpzV/yLNNf30uwMHuXeSJI2ZmIgDEIGhIpSGVVmDSKhJRne1t4fDYo2e9+vKn80qJVPFSyJ/MVlxWMsUpmj3XXPfKH5a0f7vybMGYWlRUZGrgC5AACAruOFC//skAgGHDKEbA/xFXSwXl5eW5yRKLifF0zeqv3sg5fOLdmrDqgNAaRWdpv/B01veJaFeONj0z4g1joXDpoFIqVzu83eyoe7L5k7ce4ACL9iVvf8KdXU2QUpCUTLBtl8slja6m9d7qrU11cx/eRZ64UPqVgWkAeOPzD7Woru4P6uKdi/aXvtSg27siHZ7EkTNumJGfvvLTm/jkS0/UHm+qVo4mAgQrWErDcBwtINjwxEszLsGwfCmmML2u7uZmOzzy6FkD/uujR8umkFO8dOnfJR6Uz7vCLg4EjKr5D3+g92473awrNwwVsQUBIIIWGsLnPqjdMMYhTb/iYonSUic8duISrbl8/9ovH+13VPFdylYVdRvW7PzeCd2TNbKksvY+w0hI94Yb/kvbwV3BiDNSp+ZNCqb3uVRr7TJ83prkU3+1paWEFmDI0dmJyenDugF0QUB6fKZVV7km66MXT2446+Lc7OPPusVobOuQ3rjTAHxa6A9Y6xor3h4cMX6dd9fzb7T4fExd4SM/ufH+W+yBR8x20tL7sjQAFYIh3ZCOBplSWfFJUna0QtbsWis9ZimFIqEIGRd29zvsiM7OrohvxIRb8h/6y56yKVOe/jmXSllJiYNAQGwtKXkfAIa4vEMgJRiAAEN0BEWMgP9zRoeTPXbSvYp0cn35iilZEyefZWvk1K756t7cCRNS9paWtgCIOqNHjx/UqKxrtOmOkzIy2hT21d2GJ8uA3Ce1E5SOWm7HpZ2gVPftWdP9SzuDyXbI7hKOlQSDWJh7tr2e+PJ9s7YDwVTTel9Lw5RNNZfJjL4P5c2YkVRRVduFuHrqt2XLq7vHn1Sb3rLnXrVn+8T24pnzQpYXFArZ5IZpShekijCZHvZ646S1c+PauJrtV35708VrU4DcEKCOAP684/3K75yk1D5hWzty7FFPDPrdo6tLZ9LqaKx3M//IiV5SosEs8iZPthzCsWyHIYgM0dHh6B0bagEAmzfzwTmFHcIWb7+R446NCPNjw60GxClfqJ2c11UocmG8CDIL0W/HN9+UA0DmEUcNIxg3UneoPeiNu04IfsKxEtJgymOtUOtT3Y5uDK1Z+opx5rVVZLhcCR0NM82G2t2t2fk77PS+5A63fNbx2mPTQYSe/L3vX6YgQB/wavOKi5NaOyJj275ZubQw8OjQOiNnjErNflln9TEQCipTgo34BOmRRO7KdfdtufqMuzKLisZxztB7hXAf7wS7m6Z8+tfMFW+uWxnqN+gItDfYZnyS6a7+bpPrmZsnbp12fxAlU5wfhRCjCQj6sN89ejiOv2BNSFpKej3S3LNlrz6zqKCSKPzTccd0wP/Hj6aoqMgbEsbrrPVv9q5ata9N8gMK8r26DSvrI8J1utHVta13X2LrPmX5ZoU9nusd05IRd9KtsNyXGk74K0grMzNerE6e+qt7PLn5A/ok8NMNH81fHk5JK5Aur2mahkHh8AcIsMAJ17gAIHnY4X29R5zwpPvIEz9wHz79mbjx029LmnjqhSnjpvtbVNJXMjH9twB46wvzBzTddcFST/U3U+J3b12SYrmlNynFcHc1k+ubpbO2XH3GXWnHnf4Q545aDek7nkw3ELJf9wZeMoXlGopgJ4i14bQ0O+G+BcM7z7zqLiqZ4gydPH1WlEwBAYCK09MJABuDR53mJCRDC20bpslGe+uiSiDs11riIM0VFIeg9BMoLVX7bPksM76r27Dyz7kTphZr0Mi6NZ8/mzNm0nFEsnLr1q0dUX/fMedry326Y9sRJS0CDE2O1tTVeqNq6XhX7ax/DWFAhVr+5unYe1N6VuLbACjCoTGiY+9D7rqtN8j2jndQQhrx+x0AkIo8iNiZrMVJ7E25RrkSH1Km6xXlTlggLPcwydSSfNTp91spaYt8g0YX8ltztu674bRpGZXrft9n33dL9cr3j956+2Xz06ae+Q750m7TSoQhBVSoo6Lxi9Jrl/XtV+Kk9YlDqFtpTaSUksHWdsfpU3hTxr3zBnA44h485bSXgRKNQIDKJk9WBdMvSLBTcq/WERtCkyGD7ST3V74HAPVz5tBBLU0Otak3e3jRNCWMTy0K5Q5MSqr7LkTLBeG3g128vDJMAU+S+77Kjz+O5E6YkOwgvkIJK0OzZlsICMMlKNx+ecuqJS+kHD39BoOsKtV/1DwR6viAdu/7QysLJzJ9yNbUlRXzlBN6uvXz9zf8o+EkDzxiWDA+8Vqy3BfDZbqlZlsIIun2GICE3d0eklJuFkTpbrJ/X7vsvYUAuvumpuZExhQv0q6kMaxVULp8Hop07Ap++MqYlPtfnKqGFZd2WZZSTlhogKAcIBxR5EuQnh3ffrD/hjNPGTT1rAZL8oubJ4z4PUpKdOEzC2eHxx831+nutoUnznDt3roz6fEZw1et3BP6qTM7JgH/ux9LaSn7AamF8YLW+rG969fvq2iPXKSV07p/1bKy7ZrOYhObKj/+OAyAGZ6byDAzoSIaECwsryAn8mXLqiUvZE45a5jLZdRHUrPyHMOV2S3d53YNLdzg7pN2C0pKtOlLTDBsowHFAeNnnhPB75ctO77eHFq35DfCbhhvhro+kAwTUhgqEoywHbGl5XXD8hRp093PcSe+mjnt3LqMY8/+OjR6yiZtxo0hO2ibhulBsG2j6Kg7pu/Df5ksCyaUBoWlVbBLqIgNFe7WOhJipZR02pq1k5h1cu5tz4xAS/3JOiH5trzy8vETbrzRY/cdfL9yNJMGW1IQ9lfOW7Vqb7B42bKDdvo9tAjo9wsA+qtRE64EycykUMu9RUVFJohvIArfVlxcbMDRU4QdWgyAhhQdnc0sb9GOzSApNAmWhguG5fo6av47Y7m7YxsU5etwmEHk0o7jhOOSL0w+94b5juFKbOy223qyof8+kB/NMRTw+2XXt6s3tH/96Smmaj/JcOxvDGlYIG0KDivStgbb2lFK2STilOU5nIWZrO2gwyCp2xvfqvvktTE1X366J5I64LEubzLrjhatbYeYmMj0CVsROY4DHep2bGmybXn/tL38yzUd7W2XVy9atLJlxMmP6z7903Sww4FlmNi3pcn9zcd/BjOVTZ58UPsBxSEk/XRRUZHJTI+wdp6srKxs36fErwUQbvj663WVtp4BptaeDGfuFJjF0nCxZg0SBEESymFh+n6dNf1XC8OKRyrhS4OQV7DdBWKWQhqGNExLA4crpbpQvqj7H6gpPQkCfsKCBXrUBVeePPrSawsbV3/+UfNX7xXJYPs1sMONEKaEVkSsBXRYaifMHA4r1o4DaRiIdK2rK3vn7L6P/O2ivn9c8mp4947POBIipQFDCqQ11NbHbV6zxOps7bS6uuASLova2jQy+k7M+c2dp+395G8vFNzz4tlOvyFX2p2tirUmw5JEVRVz1730UoMfEAdrDPjQImBxsQTA+2w6V8GxwN1/AABI+RtNeBYAlJaX2KTfA0C5EyZ4FNFVzA4AIiUAEkQAk8Oc4PiST1fSO9iRvtFkeTyklWIV6jS7Whd6mnb+hh3eHvb6jo4/7rjUA8J4338MhxUVpcHvl6WFhQwiHtJ/4Aa3N+0Y6+rAYel3PHFRw8pP/ii6Wo+Roe4lxJrZsZkdDdKamCNSK4cIBjTMRgQCwknOuqhtzOQL2i0Z5y7/5AnpSTQcm+1OKyGe2jt3pG5ceWHi+q9+Hb/t28ctR5PoaGmHy7178PV3DsbwcS+EpUtzKMLk9knesaUm+E7po2AWpQR9sL/aQ4OAZWUqKnbkA8T4uH7TprrsYUXHs+aM9GD7GwMnHF8gCakNK79cDYC1I6cK6c5ipTULIQgCINEjulir7k4lLKMAbt/F2g6zBISbdZO7ae9/Nb378lxhkpJOuNQ0TRt+v4TfL+BfIItmzzYBcEZG3wlPlZYaKCnRfS65c1BZp7p0R3KfhzzS/ZRISb0377YHX27+9ovvKNz0KGuHmLWGVppZg7UGK82KHWjJdSgBwu1daZGafXCGTzq/S9n7rY1f3GuabjMkTCs4fNIVrSOn/LU9Z/Btex664ta4ht1bjF3bL6x56s51qmj6wkhqn0Td3c6aJMlIkHjz2lury95tRWkpAXTQL9M8+CMhPZZv3pgjjnTIlct25FIAUC7jAgLWVVRURHLHpp7OEhsB9Og7ehZH5x4NRDOaGBz9nyCgI4DpHsqGCWgb0Fqr+MQ8FZf8VtrII0bb4dAKKxJc1/TxJ+09mSgMlKIcUCkXXJuwzxs36IHZhbNSI4Zhe1yAtjeF2mpPuumZu1a97fcPC+VOaE4umnhSxJW0gLXWRCAWUkA5TEQEDQitQHZ4L1CirY2/+7Xj8n5op6SmOiOOecT1xV/OMJS+Rx12xN1OW3sXud0+w2105fr9bq7acN6eN57eMOCPH7wcGTBiqN3a4ICZZJxP0qYvFlTdd+1fsYAlZh4ai5IOmVBcSMtbIHW7O6X2q8LCQqsFmCqJbwEAJxw+m4mf6HFQm7VaDNPKAUOQ5h7yASBmCK2hpITSDsMBA5JJQsrGfY+ju+u1xg1fb4vLGTmeu9u/ABipp90aZ3h1YcRljiHWx5Igb7s7Mck03B6zbeeF+19+6rvvI2KBgEBJycbkYZXn6rjU17TSEFIIIoKOdO8ksgb0pMZKHYmw3dV9vDV0/MT9Lz80OW7g4St0cuppobDt8JiT3vC+/cwEKwRt9h86R3vc8ITayvYuWBAC0YaCZ9/+nVM4/uJwa4sjHCXgiSe5c2N96O1nrgKzwJw5h8wC9YOdgITSUlVYWGg1E09j2Mury6pDucNHFxuMHJeBLwGQBqeQFGsAoFEbBRCyv2YNhiAGAwpgYrDkHoNWgJkJGposS1JXU1nj4r/e0ntNskxtpOSfm/qrWy/X0uqvHNUlWa+zVfg5uWXlN5mHn5osJT206c2nvsPsuWZeeIWs3gWgpCSUNnrSdbbhekorRISEBeXYHLGvkM3Vb3NyXgVZ3mwws0IESvFhksXz0Yie3Z9CIVBXN5Tpdqlpl5Zh+dxJPppRG2/0P487Gv68l4gH3jVvhpM/9sHuYEgJOyKVYSlvsNUQ61ZeVvPZZ03+0lJZWlKiYgT89+moqlN6jzGlGc+OWgSAtDCHCqBj+5o1+3JGjB2rCHau4eyrAwAyTiDDMMhxHBAbAIFZAszQrEBMEJqhWWkYFlGorQodVRegOGDA0yzx8TNhBuKJRJ7Q/EK4uWpty6LXGw8cVPOaNe0EnAcAmHeFXQ3YAJA6etKVtuV5ih2OSMOwWDuV6Kg7t33LxnIGkDwiaz6Z7ttZc1gYLrcwQrd3bVn5x8yrHinpTMoZyV3NikGG7urUyopLcEae91V43/YS8dxvzqnqQn3eXX+cosYc81pQGBrd3UITHLfLNGntkoer/vC7DxBYapTOnOLgEMLBTcDiYkJZGZTCZEECILUGABM7UwDXbgI4k8xBBqG7vPxrGwAc5uGaGZo56ithBgkNsAI7BC0IJAUghWbJhuhqf6xp1ap9KD7B6A216WCn3dlU+2x4+bvLAEQzrmtrJVpadNqW6plB6b5akNCCaZ+Qup6Im0lzgoZ5I1hCCsfSTte8tm++vKbPGb/ONIsvWMOt9beH1ix8yjJct2hDWqQkvELVdRUWWqq17j1qabhWxvmSpAoxEQnVHbJ1ct8E3Vz/AI70vzjo8InjwyOPWRj0+Hzo7tTE0KY3waRNKz7becfldxQvXWqUTZlySJXlOPgJmJER5ZA0hjoqHE7wyi0AIMgYK4hXRudoNRiMPb2HaKIk7tGANACwADSDmAGtwNwjDIXLoK62ZhlqfxsICJSVqB5nNzRrB5YYAL//S9TXE6Kr0qJjGVZUq7XtsGEWs+mCJsAQAAwGKwLpUKWwQze1blj1fvZFt13bFZ9+n0ofkKBCoUu6d+68yBzZZyMMayxHbDsUUc94HN/VjX99fErSLc9WOt7+R8C2NQmhyJtoGnXbtoV2ri6OjCgaLEcc84njTUzk7g7Nmll4E6S5d8vmzCcfO7UaUGXLlgkcgsWJDmY3DPVWNCDSEyRh/9YVKzoGDB+eKQyjPxNvAgDJXETg9qjBDMngQYo1NFhooMcToQGHAaWYnYijVUiRikCEQ1fWr/68Dv6KqKVbX08AILXeaSp4flKEiAFw0+byZcHNKye7Qi0jubv1zzrU1e2EI7Z22IZWta6W3Uc1bVj1fuZJ5+eFkzOedkxPArc2a7h8MwqmX+uCUss0M2zHga1Jw1FPTwA8sHWu6O5kaO0Il8/gmu2rmx+8Ymz6oFFZGDXps3B8aqLqatWkFNh0CbO+qsNc9fapu0fk9R1w8sypKCnRB+u6j0OXgADyR47MkFKkS03VAGAKr1eapiEMGY76okV87wH19SAFMllraGaIXsmnmJV2nKhHRBggw0Rn+5KW5e8vOLB0x/dwgiF2dN9//MwComXrxo1dFV/PsiJt0ySzo4VpasLuuqqqevj90ms4Rzotjfs4EoYTbLPJMuM70qzRuq3xTXYcQEqTXHxmaOe3C3deds+7ZHqzEQw5UpiW2LWxtOWRqybk3vxkUWTklBXh+PQ41dmqte2QEhabbXUkv112hrGibp/wxL/oOMHaHjscMQL++xyABACCjXzDtEySiBoCpsdF0oDoHToJKQ2zx+NfDA14mTVDA8wM1g4AJimEQcoG2aGXYQe/sB3F/2jKF0qtATl9/sHAdE82skDRbLNl6+YV0Pp1FpJJw+Eeye1JydqRajd/bbTsbzEBF7SGbfPU9r3bv2XH7iKtWLc2N/WfdfdhEW/itIhjM3TIFLs3P9L01G9nDrj1Ob8zbPwiOy7Zw10dmiMOaWFpK9QhXRuXX7r76cBnnUcPftU03S8n11Y3RPnHsSn432eARKdDLV0DWEpESDcBgLCVJgA6OsGCGcw9uuyysjJFjv0VNIg1Q2vWGgRW4a2kQlcJFT6+tfyzS1P2bz1Bsq0TCgtTUIpoXRhAoLSQAcB0eXZIS0Yl6+TJ+h8SsbxFAxCm1g8gEiJm1UYAFxcHjM0vPbU2ITG1O7V9/9VWU+0nph3uYHKOA2Br8G4FJtGyP9Tt9iRFpBsIdUSMmu9mNv/p7tuyAy/9tnNo0YKwERevO7s024q0NLUR6ZbmxuWXVz/225f7XTfnHbLE0p1vPvvihvXrG3q+xhgB//1gi0AwQIkAwGRHWDGYo7E1EmBByOuZs8ndXHO5Cgd3RqNu7LAkkLZfaiove7553fLFKCy0qqurw95w8GZTKRsoVT1rhzVQwgBAofAeciguc+Q03z8vaVGqAOiGzSt26HBon444QCAgtlg7XCBi1dn5N196+uCmtx6fbtVt/61sb8gsmO5Pp4i9BMpBsLm5KdQVmiFC7XusrauLWl55qjRrzvyX7P7DH46ANYU6mHUE2hBwhduksXn57N0PX/9C5qzfzdeR0LfVz9zzPAIBoyff75DEQR8J0RI9jmMjHQCC3UoIQ8HRKgcAWFMHBA3vcduIvWVlwcShOQvI8NzGdsgGAxoygqIiEygCyudFUg8rGtJJOEEbKWPiCids93jdTcoJhZrXrfoz/H7ZBHQn7Q17bLfKA1CBA4od/RTZRUXeSfn54U8r9j/FrN0oKdF1QFdecbF7b12Tgtt1XfIZs/IVqSay6bY+wfqWeu28r8PhL/x+f2Rx7Y79HR+/MiT/N7fnW8f9tULlHDZUd3crU0AykYLHJ42upojYuOLCfc8HSjNm3z6fO1rq977+pxL4F0iUzFQ4hIuWH7wE7NHHnLDdZggNUpwAANIluyLK1gAPBACtuQKspxQXwygrK3Pg98vUqpYHW4JtEyCMYmjFWiMZ5eW2J18frgeMHNm07ZSXgZKtCbkTktnnpDO0F5arIVq6twIoLVU8/tQlyoi7EMDvUVwsUFamf2Qg+f0C9YV0GJZF1tTUzWjb/OWjxYCx7fhzp9mCp7QKMUI5ka9dLt9nFvRbtW+9/C7wfeX7xQBQunU9AH6m3/WPXB7KHvwnlZAiVFuLI4QwtCBHJCQaZvO+Zrltzdn7nr93acZVd77hdHZErK7umkL/VXEVC/xdoEO7Yv5BLwHJcbqVcsCs+wwePDh+66bVdX2GF1USMBYAtHI+E1Leuq9xWB6weQfq66mqvKwtMz9/pmOlbWUykqDVGQTcrZn9zBgDlPwZCIj2vSXNAJp/KAxdhpGt03zNxx4/rK3LXsPaKEFx8d1Rm8gvUV9PmDxZo6RE91rO206Z7TV192kDZlw0cpdGEjkOIeysdMvIH+oWL6zv9+s7z7aVHg6/f1FBVpZRmZJiY9gwwsyZKnfC+BQuvvSJSHrexQ4D3NGmhRSGhnQMb6JBNZXb9TcfnbW/9OWNmVfcvYwjdpWQFOQ+fdornn+wE3PSDQBOjID/EygtjRoEbtoZ1pEwCSNDy4SBANYJxlqW4ryRI0f6GiOinA2ioLQmAtjRq9vWVVXVJwxO36IjkREwaLj7sDFbtRL9hTCDcUPHvQb1+vWd2/wtQKnqM2Jcru1NHWrISEprxDqMhLPeC97QDbHvJ4WNgLIy9J16bo7tMadJ010kBCd7KL4jzmcc17a/+eTqj19v/8GQ90upOr8RME5Aaam2AoHvy/72vfLec4LJfe7jlJwCDoeVJC0AQVoIZZgug6vWLQktfPHcji1fN6X/+o61cMLbCM46w5N03f7n5lyLaOLDIU2+g10CRl9UYuLOytbgTmHJIWGIEwCshzAWw7TOb42oITVbvi7PGjl+HyCPBfDKDy6cUoJWmw1EHtUh3V8Lqw8EnUokBipX/PkU5MVA6cupw0Yf0Wn43mNGFjkSzBS2PQl1bk/oL53L3js9/ehTjg8ROoTNfbwe7yhyyQEKRhozb7Lt4PvJ1L5q63vvdRz96+sfs5J9OZV+fxfqCwllJQqlpXojsHP4GZesHXzaZXEVJSUd+SdfMqh74IhHQyn9ZjjSArW3KyFJKghFHo80lSOxZeVjdc/efmvBuHEJ7ot/9w2HIjsinfufM/sXfmlXbzkSgEZFhRw8eHC8HRcnqqJtGw7Kdb+HthXs98uysjKHHfqOmdhhOj8amYssVUppG8YJAIgE3iEhpxVHS7GpHhcOQzmfExuejh2bnghu/+bm4Qlrh3m4c7gMtb/sEF/tHTRotCLjHg3Ksu2ukFYKDO0yujuXtzSHHko8csoxIdP3iSN9KyDNU0lxFRiP13TvOaVu0au31L//6uIt777bCf8CqSOh5ST0NJSWqmIsi0ZOoqE93rTw5bmh9/5s586+J9A55Kg1TmreDDscVOju0KQdoRUUXG4pWvfV0+Yvzqp79vZb044+I7u1YNJ3jgrv0JtWBkT2oKXh2p2/a144fxVmzzZRWqracw47r0PEeQ5lCXhwE7AnNEbMX2qliIQ1vN+IcWfv+vbbalLqPSZcBIAtrV40hOxT2dg6CQCjszN6HKktDvOJKChwIXOkr7wcdvP2zd91bllzqY/UY4aZ+K3WYjrbnWFJ0s1QXaKrbVbHqo/OT3OrscqdvkizVCRMbQr7Te5seL+r9rudebt2fT9zEBGjdKYSildJEkMQCIjOwYMJzITSUpUHuHMuvPnS0DVPfOOk9JvjGGaS6mhXQivJ7LAiQcIQUu7busj58s3D97/yyNtpJ5wxlvsO3OI4vMK3bP4N1oQT1lBH+2ttb857GP6AhXnznMxp/gHa8hQ1fF22vycEd0gaIwe3EdKTii+U/aayqURY7ngl5YMFBQXvB8l5SMJYlTl4fP9LNqxe/9KoI+olmRcDWIa4OAYg2pKsjXEtdktKC1zNzRvaM0eO9EWQOMkAT2ftJMF2HrLZuZDc7lyyw5sNR81q/m716syiyePD7qSPNRleaK0NrYUt4z9wEuIgkRXsTKWG1KHH7LGc7vk5LbteLj/lFPVlSUntOP/FFaN27Uoonz+/FfPmIefs684NJWfP0Z74wcowwN1diqQQEEJoZTrk8xiis61b1O0MNLz60GMAkDPjonOcxD5v2KH2v2YteO661svu3GqHO2ubXn1sNvwLJKqWRKumSnOmoXU0GTaaiKAPRQIe/B7MqLKtc4Yd8YEwXSeSIUmFg0/XbFxzfU7hEU8ydE5tRfk5/UcecZcmcYcn1JreUxUBAODLG3Eem1Y/QSQEY4BpeRoMiiyu27x6OQA7btCoPYLkpxRWN7dVr2/NGn3MEWF33CJlWhnMUIJMCdm7uodAwoAwBcgdB8PrgmzcXbw/MmIFJkOjpEQXA0bVzBtODLkSr2df/HGKJJS2lYAkmIYgYTja7TLIEHA1N36mq9be3PDpgvV+QH5x2q8fEinpt9hdzY/61nz8hFN87lIlaECk8quxzV99VdHbvyS7vNzNKnGpaXecsWfJezWHqv53aBCwtxBR4dhjteX5jBm2kMLkSOesvZu+/XPukNF32RE9NyHea9qGsVc5kd/sWb9mbsLAMQVK4EaGOU6TzDV1+HJvh7O0rm7D941iMvNHZkTIGduyo+JjAMgcdeTJtuV7RQkzmVlrSENASgZJDRLMJCVMk8hlAhowDP2VGao9q27x4vrs7Gyvc+SMs8iTeAV7k4/SMGA7EQ0wSEoBIsWWWwhPHFF3U71or7mn6dU//BEAciZOG60zBz2hvHFTVOv+GwZ88Jfn6s67caNyuwer6k3H13/+/uLvGxOWlqqM48+7WzKPr138xsk/m0xxCOHg77ZYUcGAX7Y1fFYVn5o9iqQ5TOtIhAzjzPiUjJp93337ZFq/LLNqfXlDQmZ2P03y2o79ex/2JqfEsWG4XezcD4Echv6wZff6GhQWWmi4ioEy7mqp6wq1NFQCQMrwwy9zDO98BRHPWkeIBEBMJASRNIQwpJDMJJRdIezQPKer6er2zxY+PCQ5mdW4GdfxgKK5SEy73DFd/ZxwSCvlaIKWxGBNksntlRQJs9G65yVz4/JfNXz0108BIHfqzF+rpD7vMqEfmmvObPzk9b8YZ17xgeGLnxDc/91FjYvfewfFAQMfPsfw+5GNnFQlxN+cUNdlwd1b92HYMBF9RocmDpUgogDA/UaMSFLs2QRpZDlgLQQb0nGez2zkW8pry7sLRk9K79JqK5gfqt246pHeg1MGjBrHUtze0ifBj7LJ+oDaegLwU8rQyoe1FXezJgMsBYQwQVKAiUAaLSBeCRIfilD7583ffvEdAGRNv+AIZcbdxIZxFHsT+jIEFGvFAEEIwUwKwiB2e4WABnV3LnY17bm7/uP5qwCg39HTBmhfxqNOQupZuqt9M9VvP6fu6+Wb+06/cJ5MSr881LTnN/sX/20uimabKJ9nozhgoKzEyTj2vPdJO6l1y0onHurS75CIhBzgE5S7N25s6VNYeBFE8mfRhT1KwXRfWZdhH5ebOvZ3leu+WlhQUJBte1PPyBw50uduS1bVpoebKz9ek1k4pjKnoXV4DUrWoTe26/cTSks181gLJEGsI9LRe0mqTVBiqVJqWev6sg29Cn7Wsf7CtKnnPsjSc2HE5cmF6YXWGtzdpSAEaWkIkNBg0sLllgwN6mxYYbXvv7/xg1c+BIDMkSN9Rkr/WbYn9V7yxSU4bftea9zw1mzUojtn+nkPc0Ly5Xbd3iv2L/3bvO/J5/dLlJY42cecdga5jFNES9N4/EI6HBxaN9HTcqHP8DFXaOH6k6NYg6HIkCYRA0p9S6AnbLv13aYDDJH/wz0zAKQNPXJMSEX2dG4r/34B0uDxJ/RvN+WRmqxTlOGaxqaRri0PmCU0NAOkIWR0xacQSpumIdw+EGtQJPSFEWp54tj3X15U2rNeue9RJ04LexIfJF9KEUJdEQ4131Zf9v4f/ID86oTzX6S45It1+/5L9i9+a36vxOtpvMP9io7OiqT23cahrq/qvnj3xF+C9MMh+RX1kDBz6MjLWJgvMAxirW1BJMkwBQkBsOoEqyWCeYmA3CjJ7pDC6XRHIk0VFRV/1x2z/9Axedo0BRMG2SzyYfrGkZCT2bIGwPRASwOKAGZAk3BYSMFCEpPULCRYGlJYHpATZGL9sWm3/7Hxw9c+6D1/xuGT8uFLCpAV9yvH7QOCHSutzsZrald9/k3uhAl9nMQBr5A7bgq31128f+l7f/mBfCAUF0uUlTlZU85YIoQ5xW7ePbjh21U7Dux5HCPg/xIJs4cMP8Mh158gjQzWtgMIQEgiKaUhJQgE0bsYiZQmRqOG2MvQPS2ImKGFJMIQGKYLhgUQwGRCw4iuJSYokICShgBJMBErQ2oIlwHLDSENsGM3C2G/4WpvfaW+bOGq763scUcPYOG6SBme38ATn62dsC1U+LGmLxYFANjJh0+ZaCakvsHSzOD2xjMaVy/+6EeNdYqKTJSX21kTT3hQJKT/TrfU3Ll/9ef3/1Kk36FLwANImDtoUJ+wEfcSGXIaM4G1VkzEAgQQgQQJEAlogiACC+qp2xstURAtvMHQ0d4GCgAzC7AQQhuSQBICpBVJZmkYMF2AcEM7EQXJy1wSf3W11n66b03ZXgAYNO6oUTaROwT3DC1dl7LLl6XA0JHuzynUdXdL+bLlRUVF5h53+tXa9D3J7Gzn9v0zmr9d/d3PkS+9aMqvZELafAp1rjxs5UfHlPn9jNJSDRzaaViHPgEP8BECoKzC0Wc7EAEhxDCwBFhBgxyAiUmBQIIgmQHWBCIiEEkWJCAAoQhggEHEDIp2khGGFIaLtBBgKQGllBZyHYHf9oa6P6pZ+9m3BzrMsz/57EjN1v0Q1lHK8BrMgFLhbSZHHmhYtXg+AGQXTRirPCnzhSd5uN3dukjXrriwpaql7efIlzrmqFPJm/SWwQi7go3jqr9d/d3ftZmNEfCguAcGgMJCWM08aiaT8WtFPE5K0xNdIacAzWAI5mi1vp7eVwQiSZIEMRFBEkAmIKIttAQzGLSfBb4lTZ8IjnxeXP5FRen3RZCAvmPG5ETgO4ZIXONIMVEZHoKQYFvtEbY9N755+x+rq6tbCyccn9Jshy6xTc9D0uU1Kdj5+7o1ix/8yYf0A/nGHn2sNjzvWoYVZ3a2zNq7Yfmff0lT7y+JgDhQWe/9IXv48CFQ7jMV6UlaOX0YNIil5WFBICFA0ZYLIIjoyiZwCCT3kkAVEX3HrDeRVltcDlXsrVj1I8MlN3eCR6VwkWJxPkvDz8JI6zVUSKlm1nquGex4pnFLeW00wnLUZDbdL2m3r78Oh2rMcPcVdRu+WtQTZuztiPmDwTHyqDNDpvdl02XFy+6WP+xft+LGn2m6GCPgweSoLioqknXBYN7eimE7exYL/eg+s4aO6ae07KNM9lkkk0CiQ2vtNiW12mEOEYf3x6uu2srKyvDPq5zFxpbW4NEaNI4h/AxZxMIACRNgB462tzDwCnHHX1vXnb6bqERnDj1imOO2ZkO6r2MhIezIywltzbdVVW2o/zGhfphWk0dOvIlN16Om6REU7Hijfv2X5/VIvl+M3vfLlIAA5QwbPQHSOI9MuU/Debq2vLz7Hx0QP3D4kR07Nq38ZyfNHTWqTySCKTbRFBbmaIPMsZAWtNBgpaEUdwjgE4IqFXbLR72+x6wJk++ORKhQO5HThNvr4XB4K2n7zuaNK/+WWjDmAWLnrcYdG8sBiJ71Jk5eXp67NTH3cTKtq6SUMCPBRYPXLT+jLBDQB0hJxAh4kOuCOcMO70sGHlKOGguILZKw2lT2UmFiZ4fjdDdUVHQCQGL+iOOk0EkpCC+ybZ8n5EaSYbqG2QqjlNQDGBgKYIgmkQqSAEmwdkBKdxPha2aUKo582vHduu0/TPtFQyLCmB2BnCUtbwLCwUap1aOivv25hoaKTiAg0vLfuV8p9V5L9abVKCqSKC+3k0dMGKGF8aIQriNIAoYTennouuWXl4FVzyv6RZLvl0ZA4IDlk30PK5oUNnGfgCwWhgHNDlhzm8OoEkSOgmqHpkLB3ERCJGtBSZJMH0BQgsHQ0JoA5QCaa0B6NZH60Cbnq85Nm7b0XrCwsNBqIGOKQ9avNcsThcvtsyPhbsHOXDeFHq7ftKkuuqPfQkVpJDV/xAOaxGstO9ZvBoC0YRNmRUzrMZJmktQOLBWes3/DqpID3s0vlny/RAJG76mnmxIA5BUekRUEThVSTGPNQzRjiJDSZJJQrCF6fYHE0I5qZK3bwVyjmXewxBap7G895Fpbs+XrpgNJ16g8gxXpk7SUl5CQQ9g04YTtdgl+QTrBeU1bN249wF+pAEgUFyN1X/Pjlgjfq+GODxnWQ2y6ZwrDDXIidQZ3X9WwYe3bveG3Xzr5fqkEPFAaAj/JFC4oKHB1CG8OmVaao0QGmzAsBgkppmkWW2o3rHjm505WUDAuodXDo5WiaRp8FhMNFYYJKA3t2Bsk4RVEgm+27Ni85wDXCkcTHgq/726ZWTDsMZhWQgTSD9OTpKEgQK+5ndDvayvKd/9Srd3/RAL+QMTiYgEAueEdJtrT+2if0VLz9Q8SrRf9xk6+gAw1giIdr3OQ22xDjGchh9lKDFNEE2FYWWxI6IiCtiP7wc5blsJ7zVZwGSoqIj3i0YLHwygvVweSP2/QsKHtwjxZQ91quOIzNDNY2Z8amp9u3FL+wd/5A2ME/OXda2Fhodkl5VhbuiaBMV5Ia4DDHDSVbmTBYQjhNj2+GSochoooQJqwGXAcBa1VN2teYYfDb3S3BtegZesW9JTmjcIvf+r+6ddvRHKnS56mDczQJE9nw0Ps2DA0L2Opn2nbvPbtA4j3i3SzxAj4D5Az5IhUwyWH2BJHGArjwHogSCRponYBabPiFu046x2mKmFwjTSwPT7OJF9y6tFuy1OsO9vfXPnJhx98b34DyD7ssLQQxRU5hDPAYhhAR8Byu6LlgfUeaPGmYF3avn3Vmh+ev1/8jN8yRsBftm4YwL8aTx0+fnhmmBJmdkb4KCnMqb6UtFSP2wM72Im2poY94XA4yEwpmkEgmaqIoDWBNSsG1hrQywD1sbe9Zk1tbW33zxlK/8mg//B7p179EBkZvVkmvVOqQHE99RoEeXnF7m50JwmvyGNDZQopc5kxQDkqTmulGAKCZYtNoU1mWO5wWcbOAy3nH6baHwySGGL4V4kq/tvHFhcbUf3wP/pjj0nAf9vz6qmk31u14WdRlsHAf6ZREUMMMcQQQwwxxBBDDDHEEEMMMRxqIAQCAv4FMpqa1PPbj8D0w7+fHPuPt/2fjv254+nnt/2cC4t/GHcgIP618fE/OefPbeP/wxj+j/cTwz+Ff4H82Wd4MCMQEAjwv6fa7L/rPIeMpDmowAQQFwAu+4J5YwCPm1v37t79we1VhYBVEc0+4cGnXRYfcg3xoX5fKD57uMvevbJ764o/dwBA/rRAhpWVpoLtlUqqpIS+HctqyqLhNALARafM9kYSBrgsu1V32YlGsGVrV3XZ/FDv9oLp16aH+oxUOfs2OGGXEEnvruss81/NKJ2pCo+fldLqHU1eUwvdsjlStWReW28BTQAomH57eihh4FDhcZm6u77DcvSu0N6PVc3Xn/WuquO84luy7H55ttleqcyUkSYzuQFAWmnB8LzTOquBEAAUFEx3hQZPSpOG3eXy5hjo2Ipti55oGnTy73MiRnqXz9JCtze5tnzyQO0/e6L5U2cnKl82Aa0ww16zT3BFS9lBlG8oDiopAuK8Gfec7lzyWhVYLmAdfAhxSR/0v/SN6q5znnkRAMO/QKKxO56E9zUMPXl7ZyT0mtZOgt+/QAJMHG4a3KXivkHGlB2KzMsbMjJE9NwBAoC21t2+JqSvrU85pjpkJi52799uRiVvT69gRw2mkHtDbZ/Je1pTi3fsmn7UbJTOVMWBpUawm9KE17MyLLzvifau+GinohJdMPFXAwdcOP9dlTZ0ixDqYYQ6ryPh/oNOyttr5p/zZwCM2XMNAGDdWWhw4recdkylHeHlOhx+Vge7nw11Na6iWW9XDjj70ZsBQErLEhB3IXNcZYTM5dTR2Z8BhG1cqFL6VnW6szbbdtf4nof39++xp6Bl0KHhTsKgHZxxXFU4PntuQ0OGOJikrDhoyFdSogfOuKMv0ob9TanQF9V/nVWw+/XZE3T12qM41D5XkzUl1/+4BwC2rnijRjEtEZ7ENKXt97ev+su+BaV+DRDv/OLZL8kwdkN6UyjS9mpFaWk0UTQQvVQ4eXKGAUrSkaBWntQCmdwnSsDSQgYzVS157isi1aw721s0KIVyxz2WN+ORS8pKpjg7v3phm2TezRzZWrnmtb0o9HPe8TcNcYae9pU2PUertp2n7X7jiiN3v3nljD1vXj2Ru/bNhA4PzJp+ezqyaxQCLHZ/+afPIWQdSV8qN+y8ZOfrV87Y+eY1M1C9+jSHdbryZt41HXBt3fpeBznB+WR6U5lo69ayeWsJ4MTuXfMInKy0gx2fP/VO9K5K/j7kV19IAEhkjMqSTtjLjhMPK6mgoqI0gjkHT4jw4CDgsug4QuyZAE+y1JFIQ2FhdNPeVS82V78++wGrsXKOq2nPUJTOVACIlNZwgixMU/Y7/7XkPhctTMm5aH5qv/NfSwaJEDvdbHe2u3svUYzJAgCEN/EGYvst0V7zmJncNz6cM3EaAELxZIE5UYWdiIDOmvtF67YzmOGhrFEv9Tvr8fsAQBA3C9YhAMQlxJwy9Dl2p2Tpmq9n7H4/sByBpUbUCGFRveDGd8ztC2emlD8YREmJRkUpAQGhQEG22xndNfuxgCUAeBqW7SGSBNte/3FPoqsjbc1OiMEI9RoQwbhURUztpJQDFJn/8JlOnqMBsDDMmynceifs5lIZnzFiyMmB4SDig6W59cFBwMnR1HVXsP473dEAmTb42o7DX9uce+7c5/JOvefMIcddlLpjyaMvJLVVbikOLDWiyiJJrRRp03cNccciSzW8b6nwe8TtizTTeFY2sSGjOm5FBZWVTFZFRbNNFvIUDnfP5/ba93QkCNudcg4ARkZDj1QgZiEccsUnVb992zuq9usTVailUeaOu6Of/8nHlLbjAEkAeMAJtx4Gb+oU1bq7Ov+TR1dGp+QpCqWbGSWkB069/rRw4YWXdJ7wlzkFx99yPlAKoEQTIECCwjVbOjGTVP6JN44ITrjrc6FDW83uqgsR6BHXsAEiIh2tF3yA5i4YTED5P5BkAYES0nknBPqT5pHt7fUvINj5CVleBL0Z5/Q89BgBv0dPu/mqxU9v4vZdF6KjdpvwJBeYGcOv5D5HvtXd9+QN/c5//vEqhMwyRPv3MlgJw4Rltz/hq/nshMR9FSeJ+h0n+Wo2nkBarSXDAqmwBoBCFEqA0JA/5HhmHd799k3L9y5+cJNqr9kOl+/E/CN/k4HSmQrL5kSfBzO0Vgr+BXLvh/d/bO9ZXqyad2+k9OE3I67viUrbbQBgG/EDyRXHzGpfGcjBAn9PBkx0SuzsaloFMq8R8Tk3s+nZ+kMCKhOzYPfQU8/vd/bTbzo5R68n5oy0l84bv+Pd+/dgUa3s5R8D+KnGFu0p+4/tx+LiHmkfn3GZYL26ZcnDbfzWDQtUR30QrvhzigEDcyarGAF/SkIAexfe9hr95YJRombD8apuw+Po3L8BZlwO0kbdFJc/Y3HuJzNdUY4wAQRNFKooK+1cV/aHtqolj7RVlD3XSUKECQKA1XPyYdH3JuMuFla8e8A5z77d75xnb0WkZaHwpbqRNehkACjMGBZ9caDokymdqfIufsm9//NnKmjDvGN0865PyJMCho72LzENB6yJhOn6SeYVg5nqVr5azzqyXoXaHJdX7DtgoybTIvIlHk869BF3NS6EL7tvw4zHZgFAYX42HeimoJ9pAfJPXhyVLZusAJAyvWdAWrl5/qffN8967DwONn2CuPRBlSfdVQQi/nmX138qAf1+OXLkSB/8C2Q1ENr5/u8W737zylvGv3rRWKpddxJaqrfLtCFHiNQRJ/c852gn4SjT6PCieQaK7zZ+cLz+gIpSv114/I0pJOQJ3FFzPmkOsO1kaHJdqB0Nx5NwDgCkF/o1AOgDyFS9a5cD/wJZvb6sdc8bl5/CrTu3S+HyAYAr1LxDB9s0SWNwwaRL00Fz6CcWKQHsJhIGgiHrgBmU2Amj8YsnL65++7cv0+Z3f83B5lpKHfDQwKPv6FtR+EMHTAYA/a/aDL1Fv4gH+p8bS4L6ivqqU5jMh9iwjiRhTWHhYsTn+AEAhekUI2DPOymur6fWxKJzUTpTFRcvNVAcMBBYapQGllL1ojs/ku3VD5PhdmzLkxMdeLQ7lRKaAHBc3GGMjGE/LObmH7s7u1KHnAtw4+6Ft35eVXrtxj1v33CrK9JwDodbO7UroTh/6kX9ykro5/1jpTMVZq81AThkBzcQ4AKAyo8fq9J25xJK6hcXSR98HlCiC6anmAAIc+ZQr+sn+rkY/NOJNCF/agr8C+TujR+0iNbtNwpfqtfJzLn3n3dp7ykVzAAKCwV6q2r5F0iAeNBxv/lVVD1wXcNalVUtuW/77gVXLt/15nWXI9R8MzkRItN7RkFBgQslxzoxAgJAcSDalDC1MCPv9Id/U1Y2xUFZiYOSKQ56dD5HmAZU2DCd7nIApEVEk4YmGAoAYfIBCjiRZmYGIr2zGIPpSlL2fICp0B+wCq790FX1zl1fUduuR424LBenHH58dN+AIIYmYv6Roz67gxEICEHRGgoACMyQbbt+j87GCJIH39N/4gWDKz++PgyAcc89GijRDLIBZlbG96E0YigwtNC2QulMBf8CufOdO0pV865NOjH7vIHH39QXYGJBAqyZBale6SYtNxOxJmLVsxaZUVbmoHSmGuh/8g7bl5fRc5WzOdTyYu/9Fs1ea+5+++YXdXv120Zcdr5z2DnjAab/7Wn44CBgRrTRimGZS0T6Yc/3PXfuPXkn3ZIFQOa9PNnKO/PxKZSU+4Ru27Vk9/uBVQCYpWnA8gqlKRkAd9ZuIxT6GSjRrDmRXD7yJuRG+4vMCEwkX9pw7upaABBXFMKp3LBagZkMbX8OCHLMlEt6DAittMoVhvfH7a8qJjNKSrRmpJJ0JwHgghOftnZ/cG8579/gBxh60Gnr+5315OVZ029Px9CzraxjrhxKpncwkyDbY6peKxuCkmB5hfClRyMoHbUGAUyR7teMxL5WJCn/OoDY8CULYXpJSSOp1woOKmkA5IErPiP/xNtGZBx7XebAsx6b2O/Cv7zmxOXcx8lZz/Q97/lfwbTi9iy8ZRFAXFFaYgPlAAiGsD4U3lTopLxzAHBx/f/uNHxwdEqqqAAApGTHdylKPkxYvnGwkmYnFJ5wLfcbfSO5Ei8QTqjUrPzbrOZ9O0Ijii/IjfjyrmVpkehuSkjxyC8rih5vQwnpvGNmT9FxGecBWqvuZmSkpm1GYsFj8KS4nIaKxo6dK9Zg8mSgexiK/zhctMrJlyt3Uq6A40lMy/4upc+ofJlScJrT3RjvS0v6pPPY9G5kZAiUzlS5R/9qnEwZdLZ2wpnJcSllO8seqisuhrFh8Zzvkt3ydST21zBcF0jLc3ZicsZFRnLfiyBNi5TdTc17a1p2fLW275SrZgpf5skkzHaKtHMfY/+KuBGTeFL5Iqo9bOI0JVyDSUUy0tL7fqWtxItguAsQCRlpaVnrWnaV700vPPVSthIOhworbXj8ZlzmadqMmwVX3OHoaniTt35YLjNGPEgMpKZmbGnZVb4dfr+szXfrQqT7Qp7065g5C5FQVnJi3lfrv7y6Nqq3lv2vOKcP2ih/1vT706VHDhSKHHPfju1V5fPaereNHHmhrzOjj9F3ycNde6be5gu2bLZryxd1A0B28ew0T2eV3VJVDvdIv5kTj+66RuV2r3qxq+PI3yTWrfxTwwGSjbKLZqfmYF4bimaj9ttggtc2RIfe2w1k+kxvuGPvqtJg7zSeP3V2ojs5O9i1bZ0XSEL1+vmtUQNqgexxkAMAUifeGi9M9hnxg9r113eTHZ8nXYmjrdryeY1Zky5Nz2jf2+1sWGxHJl2bOCZ7f3NpT53rgunXxreVv6G9hSc5pifBam9p8NjbPglljzxPdapWc/dXf20Zd0EgoXrjQhXZs8dQ2VPloElTQ+UbXuLMnTtFfHydoxP97oz83MjOrZuE25UTX/31/P294yoqmm3WxCExtGGenZzvh+nqr7eueLQDMRzoQ+Wfj1VGdRU6aD++QEAgsNQAx1KefiHoya37Pq/uZwn045y4wE9dID/N5ev5+8D9fo7Y0e30T4j7r+TiHZizR39PfPq/+Qh+fuw/HsuB1/lnY/xXxx/Dfwc5x/0uNWvStekHkFbiZ3riZRfPTsucdrPvwJdSXFxsDJ54a/yP3EPFxcbg03702w8ommtmF832FhcH3Ci41tXzq5k3I5D0zyVuQBzwB/l7MlcCgMgrvjgJxQGjd7/i6Nh/RJb8MwIZqRP/wZgOMchfBOsCAYGyMh54auAaIh4qIl3DUrPn7W7dt60r/5S7jo3PP3pWW+WXnxX6A1ZDRZkacPLtZ5NyRhtW4unJQ6amtW5buqnftJsHtMWNfkCRGpgwdNqktu1Ll/eZeuegdt+wJ0khOyH38EGtu1ZuCAQCoqxsMgHLkDfov06jpD7XdbppSqqrnZqr127rd+Kcxw1yJycddtTFCXmHb2urWtkKAHknzXk/efC0mtZtn+/OG5WUmDb23HnNlWULB069eWatncItO5Y3Vp3ywFwhfIOTKTzx+qqpy6umIqtz+NQHWs495iNkXC1QUcp9TgzMEaFgrlc39G25dMZ3KFsGoOSQfXW/gOxbJpSU6PxTAv0cI+6U6o8e+JMnKXutSB0zEwCU4bNg+ZIAporSkkjeSY9kkZV07u7P//hCiyvyGFuua3L9N3rcadkdbBjZtmpP0JGuaB3pZBlmw8zsbqkNm8HdnwNASUkJAyW6qOgKI+2LuYtkYsrXjnRtvOCL5z8AABGX1KV1eIR2HIqLBBsAYNDUK4dChS1luqcA4Or177Yqj7e136mBYyOaveE2uwoAs8vrclgL0bH1kxKUaCPNUmR5fSiZwyg9RwGAdHk1pw060UkZkl20aNEhL0B+AQSM6lIOhzsA5c457neptq+vm73JgwFAszQgjBBAnH/kGRmmtpWCyCiYfq2r452HmojQGK5PkNoJE0GE9n3+dIlMSD52yOkPpKqw1zGkqK5Z+V/PSWWHiouLjV4Lujwum8sBWwgiIYUo6SlGyZAmC1nJrkSr2dPHAwBhEX8ctP06gCnJ/rmJAGBo41XJxp0y0rJz76ongwAghbZtDv0pydmzYcIEvyccSnB0dAbm/CNPzygomO5K2vDanyzHuRqGnN6ad+YkgPj7buoxAv7viEAEArT7g4daKNL1oOkWsym47yio0B4AsIRtm1pRwTFXXKXMrGGVH9/RgEjwZTYzbh540s0XGd3tLzaUlXTa7e0+Fztth51y93lshyqFGe5QosEDHaRBU644KZTY78KMjAz+PtYbDfvBCLUqYXdHvh9NuJMdo+N9l7bX+ERwyoQJfg9JTqhe/NjLhggtTQnvHwsAptm+jgyzmWXq1l5dU6iQkyTV+MaEo26uj4OVEKy1hAqGB029/jzp63dcZeV4u3XAcedG7PqRMtzyIXFkOwD6cVWvGP5XRSEAOtBoYICK84rd+VNnJ/5IkZ/6UGLB9EDCgcczM+VPve37/fx+v/T7IUf9yDD4ifoJiMABHzIfYFT44ZcIBITf75e9UioQ+Eer/EB+QBZMvzYhvfiqOCDaHCd6/euTDkxyGHDu/ZkHQyZLDH/nK/wXp6ID9/u5zOD/37KF/599hjFXyi9AYsbGHkMMMcQQQwwxxBBDDDHEEEMMMcQQQwwxxBBDDDHEEEMMMcQQQwwxxBBDDDH8G/D/ASkychhiJjfJAAAAAElFTkSuQmCC",
+        "brandName": "Shangri-La Globe Travel",
+        "brandTagline": "Nepal's Travel Experts",
+        "facebookUrl": "#",
+        "instagramUrl": "https://www.instagram.com/shangrilaglobetravels",
+        "youtubeUrl": "#"
+    },
+    "why": [
+        {
+            "icon": "mountain",
+            "title": "30+ Years of Expertise",
+            "text": "Over three decades of expertise from Chairman Mr. Kumar Dahal, offering reliable, well-connected travel solutions."
+        },
+        {
+            "icon": "compass",
+            "title": "Part of a Bigger Picture",
+            "text": "Backed by the wider Shangri-La Group, including SIFL, an official DSV affiliate \u2014 stronger networks, trusted service."
+        },
+        {
+            "icon": "shield",
+            "title": "Reliable & Credible",
+            "text": "Known for trustworthiness, delivering exceptional travel experiences with transparent, quality service."
+        },
+        {
+            "icon": "users",
+            "title": "Dedicated Customer Support",
+            "text": "Our team provides personalized assistance, ensuring a smooth, stress-free experience for every traveler."
+        },
+        {
+            "icon": "leaf",
+            "title": "Responsible Tourism",
+            "text": "We prioritize sustainable tourism, supporting local communities while preserving Nepal's environment and heritage."
+        },
+        {
+            "icon": "van",
+            "title": "End-to-End Logistics",
+            "text": "Beyond tours and ticketing, we offer seamless in-house transport, freight, and destination management."
+        }
+    ],
+    "process": {
+        "eyebrow": "3 Steps to Your Perfect Adventure",
+        "heading": "Find Travel Perfection with Shangri-La Globe Travels",
+        "steps": [
+            {
+                "title": "Tell Us Your Dream Experience",
+                "text": "Whether it's trekking in the Himalayas, exploring Kathmandu's rich history, or a tranquil retreat \u2014 your journey starts here."
+            },
+            {
+                "title": "Share Your Travel Preferences",
+                "text": "Tell us your interests and travel style \u2014 adventurous trek, cultural immersion, or serene mountain stays. We tailor every detail."
+            },
+            {
+                "title": "Get Your Personalized Itinerary",
+                "text": "We craft personalized recommendations, from guided treks to hidden gems, every moment built around you."
+            }
+        ],
+        "text": "We believe in making your Nepal experience unforgettable, blending adventure and comfort in every step of the way."
+    },
+    "cta": {
+        "eyebrow": "Take a Tour With",
+        "heading": "Shangri-La Globe Travels",
+        "bullets": [
+            "30+ Years of Combined Industry Expertise",
+            "Tailored, Fully Customized Itineraries",
+            "Backed by the Shangri-La Group of Companies"
+        ],
+        "photo1": "https://commons.wikimedia.org/wiki/Special:FilePath/Annapurna_Range_with_Fishtail_Mountain.JPG",
+        "photo2": "https://commons.wikimedia.org/wiki/Special:FilePath/Phewa_lake,_Pokhara.jpg",
+        "text": "Discover the beauty of Nepal like never before. Whether you're trekking through the Himalayas, exploring cultural heritage, or relaxing by tranquil lakes, we craft unique experiences tailored just for you."
+    },
+    "chairman": {
+        "quote": "Travel, done well, is one of the most generous things we can offer each other \u2014 a chance to see the world, and ourselves, a little differently.",
+        "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Kathmandu_Durbar_Square,_Maju_Dega_2,_Nepal.jpg",
+        "paragraphs": [
+            "When we founded Shangri-La Globe Travel Services in November 2017, our goal was simple: to redefine what a travel experience in Nepal could feel like. With over 30 years in the travel and logistics industry, I have seen how a well-planned journey can change the way people see a place \u2014 and how a careless one can do the opposite.",
+            "We built this company as part of the wider Shangri-La Group of Companies, including SIFL, an official DSV affiliate, so that every traveler who comes to us benefits from decades of on-the-ground experience, strong local partnerships, and a support network that doesn't disappear once the booking is confirmed.",
+            "Every itinerary that leaves our office \u2014 whether it's a short cultural tour of Kathmandu or a multi-week trek through the Himalayas \u2014 carries the same standard: honest pricing, dependable guides, and genuine care for the people and places we work with.",
+            "On behalf of everyone at Shangri-La Globe Travels, thank you for considering us for your journey. We look forward to welcoming you to Nepal."
+        ],
+        "name": "Kumar Dahal",
+        "title": "Chairman, Shangri-La Group of Companies"
+    },
+    "services": [
+        {
+            "icon": "plane",
+            "title": "Air Ticketing",
+            "text": "Domestic and international flight bookings at the best fares, with expert itinerary planning."
+        },
+        {
+            "icon": "hotel",
+            "title": "Hotel Reservation",
+            "text": "Curated stays from luxury resorts to authentic eco-lodges, matched to your budget."
+        },
+        {
+            "icon": "van",
+            "title": "Transport & Logistics",
+            "text": "Private transfers, airport pickups, and cargo arrangements via our in-house network."
+        },
+        {
+            "icon": "map",
+            "title": "Tour & Travel Packages",
+            "text": "Fully guided domestic and international tours with expert local guides."
+        }
+    ],
+    "gallery": [
+        {
+            "slug": "everest-base-camp",
+            "name": "Everest Base Camp",
+            "cover": "https://commons.wikimedia.org/wiki/Special:FilePath/Everest_base_camp_(EBC).jpg",
+            "photos": [
+                {
+                    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Everest_base_camp_(EBC).jpg",
+                    "caption": "Everest Base Camp",
+                    "shape": "short"
+                }
+            ],
+            "shape": "short"
+        },
+        {
+            "slug": "pokhara",
+            "name": "Pokhara",
+            "cover": "https://commons.wikimedia.org/wiki/Special:FilePath/Phewa_lake,_Pokhara.jpg",
+            "photos": [
+                {
+                    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Phewa_lake,_Pokhara.jpg",
+                    "caption": "Phewa Lake",
+                    "shape": "short"
+                }
+            ],
+            "shape": "short"
+        },
+        {
+            "slug": "kathmandu",
+            "name": "Kathmandu",
+            "cover": "https://commons.wikimedia.org/wiki/Special:FilePath/Swayambhunath_world_peace_monument.jpg",
+            "photos": [
+                {
+                    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Swayambhunath_world_peace_monument.jpg",
+                    "caption": "Swayambhunath Stupa",
+                    "shape": "short"
+                }
+            ],
+            "shape": "long"
+        },
+        {
+            "slug": "annapurna",
+            "name": "Annapurna",
+            "cover": "https://commons.wikimedia.org/wiki/Special:FilePath/Annapurna_Range_with_Fishtail_Mountain.JPG",
+            "photos": [
+                {
+                    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Annapurna_Range_with_Fishtail_Mountain.JPG",
+                    "caption": "Annapurna Range",
+                    "shape": "short"
+                }
+            ],
+            "shape": "short"
+        },
+        {
+            "slug": "chitwan",
+            "name": "Chitwan",
+            "cover": "https://commons.wikimedia.org/wiki/Special:FilePath/Greater_one-horned_rhinoceros_at_Chitwan.jpg",
+            "photos": [
+                {
+                    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Greater_one-horned_rhinoceros_at_Chitwan.jpg",
+                    "caption": "Chitwan National Park",
+                    "shape": "short"
+                }
+            ],
+            "shape": "short"
+        },
+        {
+            "slug": "lumbini",
+            "name": "Lumbini",
+            "cover": "https://commons.wikimedia.org/wiki/Special:FilePath/Mayadevi_Temple_Lumbini_front_view.jpg",
+            "photos": [
+                {
+                    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mayadevi_Temple_Lumbini_front_view.jpg",
+                    "caption": "Lumbini",
+                    "shape": "short"
+                }
+            ],
+            "shape": "long"
+        },
+        {
+            "name": "Sukute",
+            "slug": "sukute",
+            "cover": "https://www.vivaanadventure.com/wp-content/uploads/2020/12/Sukute-Rafting.jpg",
+            "shape": "short",
+            "photos": [
+                {
+                    "image": "https://www.vivaanadventure.com/wp-content/uploads/2020/12/Sukute-Rafting.jpg",
+                    "caption": "",
+                    "shape": "short"
+                }
+            ]
+        },
+        {
+            "name": "myagdi himal",
+            "slug": "myagdi-himal",
+            "cover": "https://upload.wikimedia.org/wikipedia/commons/2/23/Dhaulagiri_from_Ghorepani.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+            "shape": "short",
+            "photos": [
+                {
+                    "image": "https://upload.wikimedia.org/wikipedia/commons/2/23/Dhaulagiri_from_Ghorepani.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+                    "caption": "",
+                    "shape": "short"
+                }
+            ]
+        }
+    ],
+    "toursPages": {
+        "overview": {
+            "eyebrow": "Create Memorable Journeys",
+            "heading": "Seamless Tour Customization & Instant Appeal",
+            "text": "We have a unique way of meeting your adventurous expectations! Pick a category to see the full itinerary line-up."
+        },
+        "domestic": {
+            "eyebrow": "Explore Nepal",
+            "heading": "Domestic Tours",
+            "text": "Handcrafted domestic itineraries across Nepal, from Everest to Chitwan."
+        },
+        "international": {
+            "eyebrow": "Beyond Nepal",
+            "heading": "International Tours",
+            "text": "Curated international getaways and honeymoon packages, arranged end-to-end."
+        },
+        "special": {
+            "eyebrow": "Something Different",
+            "heading": "Special Packages",
+            "text": "Pilgrimage, honeymoon and custom special-occasion travel packages."
+        }
+    },
+    "highlightStrip": [
+        {
+            "icon": "map",
+            "title": "50+ Destinations",
+            "text": "Across Nepal & beyond"
+        },
+        {
+            "icon": "price",
+            "title": "Best Price Guarantee",
+            "text": "No hidden costs, ever"
+        },
+        {
+            "icon": "users",
+            "title": "Top-Notch Support",
+            "text": "Real humans, 7 days a week"
+        }
+    ],
+    "aboutFeatures": [
+        {
+            "icon": "compass",
+            "title": "Expert Local Guides",
+            "text": "Passionate Nepali experts who know every trail."
+        },
+        {
+            "icon": "shield",
+            "title": "Safe & Reliable",
+            "text": "Your safety is our first priority."
+        },
+        {
+            "icon": "leaf",
+            "title": "Responsible Tourism",
+            "text": "Eco-conscious travel protecting Nepal's heritage."
+        },
+        {
+            "icon": "mountain",
+            "title": "Tailored Experiences",
+            "text": "Fully customized itineraries for your trip."
+        }
+    ]
+}

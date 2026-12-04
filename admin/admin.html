@@ -461,6 +461,7 @@
           <li><button type="button" class="nav-tab-btn" data-tab="site"><svg class="tab-icon"><use href="#ic-building"/></svg> Brand Identity</button></li>
           <li><button type="button" class="nav-tab-btn" data-tab="hero"><svg class="tab-icon"><use href="#ic-layout"/></svg> Split Hero Section</button></li>
           <li><button type="button" class="nav-tab-btn" data-tab="about"><svg class="tab-icon"><use href="#ic-book"/></svg> Heritage &amp; Vision</button></li>
+          <li><button type="button" class="nav-tab-btn" data-tab="leadership"><svg class="tab-icon"><use href="#ic-book"/></svg> Leadership Messages <span class="badge-num">3</span></button></li>
           <li><button type="button" class="nav-tab-btn" data-tab="contact"><svg class="tab-icon"><use href="#ic-phone"/></svg> Headquarters &amp; Office</button></li>
         </ul>
       </div>
@@ -469,6 +470,7 @@
         <div class="nav-group-title">Commercial Operations</div>
         <ul class="nav-group-list">
           <li><button type="button" class="nav-tab-btn" data-tab="services"><svg class="tab-icon"><use href="#ic-layers"/></svg> Divisions &amp; Scope <span class="badge-num" id="badge-svc-count">6</span></button></li>
+          <li><button type="button" class="nav-tab-btn" data-tab="projects"><svg class="tab-icon"><use href="#ic-layers"/></svg> Ongoing Projects <span class="badge-num" id="badge-proj-count">4</span></button></li>
           <li><button type="button" class="nav-tab-btn" data-tab="gallery"><svg class="tab-icon"><use href="#ic-image"/></svg> Operational Showcase <span class="badge-num" id="badge-gal-count">6</span></button></li>
           <li><button type="button" class="nav-tab-btn" data-tab="process"><svg class="tab-icon"><use href="#ic-workflow"/></svg> 4-Stage Workflow <span class="badge-num">4</span></button></li>
         </ul>
@@ -638,6 +640,17 @@
         </div>
       </section>
 
+      <!-- 3b. Leadership Messages -->
+      <section class="panel" id="tab-leadership">
+        <div class="panel-header">
+          <div>
+            <h2>Executive Leadership Messages</h2>
+            <p>Manage messages, names, portraits, and quotes from the Chairman, Director, and Managing Director.</p>
+          </div>
+        </div>
+        <div id="leadership-container"></div>
+      </section>
+
       <!-- 4. Contact & Office -->
       <section class="panel" id="tab-contact">
         <div class="panel-header">
@@ -680,6 +693,18 @@
           <button type="button" class="btn btn-save-master" id="btn-add-service">+ Add New Division</button>
         </div>
         <div id="services-container"></div>
+      </section>
+
+      <!-- 5b. Ongoing Projects -->
+      <section class="panel" id="tab-projects">
+        <div class="panel-header">
+          <div>
+            <h2>Ongoing Projects Portfolio</h2>
+            <p>Manage active initiatives, progress percentages, deliverables, and project photography.</p>
+          </div>
+          <button type="button" class="btn btn-save-master" id="btn-add-project">+ Add Ongoing Project</button>
+        </div>
+        <div id="projects-container"></div>
       </section>
 
       <!-- 6. Photo Gallery -->
@@ -927,6 +952,8 @@
     });
 
     renderServices(data.services || []);
+    renderLeadership(data.leadershipMessages || defaultLeadership());
+    renderProjects(data.ongoingProjects || defaultProjects());
     renderGallery(data.gallery || defaultGallery());
     renderStats(data.stats || []);
     renderWhyUs(data.whyUs || []);
@@ -935,10 +962,222 @@
     // Overview counters
     var svCount = (data.services || []).length;
     var galCount = (data.gallery || defaultGallery()).length;
+    var projCount = (data.ongoingProjects || defaultProjects()).length;
     document.getElementById('ov-svc-count').textContent = svCount;
     document.getElementById('ov-gal-count').textContent = galCount;
     document.getElementById('badge-svc-count').textContent = svCount;
     document.getElementById('badge-gal-count').textContent = galCount;
+    var projBadge = document.getElementById('badge-proj-count');
+    if (projBadge) projBadge.textContent = projCount;
+  }
+
+  function escHtml(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function defaultLeadership() {
+    return [
+      { id: 'chairman', role: 'Chairman', kicker: 'Message from the Chairman', name: 'Kamal K.C.', designation: 'Chairman, Aabha Group Pvt. Ltd.', photo: '', quote: '', paragraphs: [] },
+      { id: 'director', role: 'Director', kicker: 'Message from the Director', name: 'Pramod Khanal', designation: 'Director, Aabha Group Pvt. Ltd.', photo: '', quote: '', paragraphs: [] },
+      { id: 'managing-director', role: 'Managing Director', kicker: 'Message from the Managing Director', name: 'Yet to be selected', designation: 'Managing Director, Aabha Group Pvt. Ltd.', photo: '', quote: '', paragraphs: [] }
+    ];
+  }
+
+  function defaultProjects() {
+    return [];
+  }
+
+  /* Render Leadership Messages */
+  function renderLeadership(items) {
+    currentData.leadershipMessages = items;
+    var container = document.getElementById('leadership-container');
+    if (!container) return;
+    container.innerHTML = '';
+
+    items.forEach(function(item) {
+      var box = document.createElement('div');
+      box.className = 'entity-item-box';
+      box.innerHTML =
+        '<div class="entity-head">' +
+          '<div class="entity-title">' +
+            '<span>' + escHtml(item.role || 'Executive') + '</span>' +
+            '<span class="entity-tag-pill">' + escHtml(item.kicker || 'Leadership Message') + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="form-grid-2">' +
+          '<div class="form-group">' +
+            '<label>Full Name / Office Title</label>' +
+            '<input type="text" class="ld-name" value="' + escHtml(item.name || '') + '">' +
+          '</div>' +
+          '<div class="form-group">' +
+            '<label>Official Designation</label>' +
+            '<input type="text" class="ld-desig" value="' + escHtml(item.designation || '') + '">' +
+          '</div>' +
+        '</div>' +
+        '<div class="form-group">' +
+          '<label>Featured Pull Quote</label>' +
+          '<textarea class="ld-quote" rows="2">' + escHtml(item.quote || '') + '</textarea>' +
+        '</div>' +
+        '<div class="form-group">' +
+          '<label>Message Paragraphs (Separate paragraphs with a blank line)</label>' +
+          '<textarea class="ld-paras" rows="6">' + escHtml((item.paragraphs || []).join('\n\n')) + '</textarea>' +
+        '</div>' +
+        '<div class="form-group">' +
+          '<label>Portrait Photo (Optional — leave blank for initials monogram)</label>' +
+          '<div class="uploader-widget">' +
+            '<img src="' + (item.photo ? '../' + escHtml(item.photo) : '../img/logo-mark.png') + '" class="uploader-thumb" onerror="this.src=\'../img/favicon.png\'">' +
+            '<input type="text" class="ld-photo" value="' + escHtml(item.photo || '') + '" placeholder="uploads/portrait.jpg">' +
+            '<button type="button" class="btn btn-ghost btn-upload-trigger">Upload Portrait</button>' +
+          '</div>' +
+        '</div>';
+
+      var nameInput = box.querySelector('.ld-name');
+      nameInput.oninput = function() { item.name = nameInput.value; markDirty(); };
+
+      var desigInput = box.querySelector('.ld-desig');
+      desigInput.oninput = function() { item.designation = desigInput.value; markDirty(); };
+
+      var quoteInput = box.querySelector('.ld-quote');
+      quoteInput.oninput = function() { item.quote = quoteInput.value; markDirty(); };
+
+      var parasInput = box.querySelector('.ld-paras');
+      parasInput.oninput = function() {
+        item.paragraphs = parasInput.value.split(/\n\s*\n/).map(function(p) { return p.trim(); }).filter(Boolean);
+        markDirty();
+      };
+
+      var photoInput = box.querySelector('.ld-photo');
+      var photoThumb = box.querySelector('.uploader-thumb');
+      photoInput.oninput = function() {
+        item.photo = photoInput.value;
+        photoThumb.src = item.photo ? ('../' + item.photo) : '../img/logo-mark.png';
+        markDirty();
+      };
+
+      var uploadBtn = box.querySelector('.btn-upload-trigger');
+      uploadBtn.onclick = function() {
+        triggerUpload(photoInput, photoThumb, function(newUrl) {
+          item.photo = newUrl;
+          markDirty();
+        });
+      };
+
+      container.appendChild(box);
+    });
+  }
+
+  /* Render Ongoing Projects */
+  function renderProjects(projects) {
+    currentData.ongoingProjects = projects;
+    var container = document.getElementById('projects-container');
+    if (!container) return;
+    container.innerHTML = '';
+
+    var badge = document.getElementById('badge-proj-count');
+    if (badge) badge.textContent = projects.length;
+
+    projects.forEach(function(p, idx) {
+      var num = p.number != null ? p.number : (idx + 1);
+      var box = document.createElement('div');
+      box.className = 'entity-item-box';
+      box.innerHTML =
+        '<div class="entity-head">' +
+          '<div class="entity-title">' +
+            '<span>Project ' + escHtml(num) + '</span>' +
+            '<span class="entity-tag-pill">' + escHtml(p.sector || 'Ongoing') + '</span>' +
+          '</div>' +
+          '<button type="button" class="btn btn-danger-soft btn-del-proj">Delete Project</button>' +
+        '</div>' +
+        '<div class="form-grid-3">' +
+          '<div class="form-group">' +
+            '<label>Project Number</label>' +
+            '<input type="number" min="1" class="pr-num" value="' + escHtml(num) + '">' +
+          '</div>' +
+          '<div class="form-group">' +
+            '<label>Project Name</label>' +
+            '<input type="text" class="pr-title" value="' + escHtml(p.title || '') + '">' +
+          '</div>' +
+          '<div class="form-group">' +
+            '<label>Filter Category</label>' +
+            '<select class="pr-cat">' +
+              '<option value="media"' + (p.category === 'media' ? ' selected' : '') + '>Media &amp; Broadcast</option>' +
+              '<option value="advertising"' + (p.category === 'advertising' ? ' selected' : '') + '>Advertising</option>' +
+              '<option value="it"' + (p.category === 'it' ? ' selected' : '') + '>IT Infrastructure</option>' +
+              '<option value="advisory"' + (p.category === 'advisory' ? ' selected' : '') + '>Advisory &amp; Research</option>' +
+            '</select>' +
+          '</div>' +
+        '</div>' +
+        '<div class="form-group">' +
+          '<label>Sector Label</label>' +
+          '<input type="text" class="pr-sector" value="' + escHtml(p.sector || '') + '">' +
+        '</div>' +
+        '<div class="form-group">' +
+          '<label>Project Description</label>' +
+          '<textarea class="pr-desc" rows="3">' + escHtml(p.description || p.summary || '') + '</textarea>' +
+        '</div>' +
+        '<div class="form-group">' +
+          '<label>Project Photo</label>' +
+          '<div class="uploader-widget">' +
+            '<img src="../' + escHtml(p.image || 'img/division-media.jpg') + '" class="uploader-thumb" onerror="this.src=\'../img/favicon.png\'">' +
+            '<input type="text" class="pr-img" value="' + escHtml(p.image || '') + '">' +
+            '<button type="button" class="btn btn-ghost btn-upload-trigger">Upload New Photo</button>' +
+          '</div>' +
+        '</div>';
+
+      box.querySelector('.pr-num').oninput = function(e) { p.number = parseInt(e.target.value, 10) || (idx + 1); markDirty(); };
+      box.querySelector('.pr-title').oninput = function(e) { p.title = e.target.value; markDirty(); };
+      box.querySelector('.pr-cat').onchange = function(e) { p.category = e.target.value; markDirty(); };
+      box.querySelector('.pr-sector').oninput = function(e) { p.sector = e.target.value; markDirty(); };
+      box.querySelector('.pr-desc').oninput = function(e) { p.description = e.target.value; markDirty(); };
+
+      var imgInput = box.querySelector('.pr-img');
+      var imgThumb = box.querySelector('.uploader-thumb');
+      imgInput.oninput = function() {
+        p.image = imgInput.value;
+        imgThumb.src = '../' + imgInput.value;
+        markDirty();
+      };
+      box.querySelector('.btn-upload-trigger').onclick = function() {
+        triggerUpload(imgInput, imgThumb, function(newUrl) {
+          p.image = newUrl;
+          markDirty();
+        });
+      };
+
+      box.querySelector('.btn-del-proj').onclick = function() {
+        if (confirm('Remove ongoing project "' + (p.title || 'Untitled') + '"?')) {
+          currentData.ongoingProjects.splice(idx, 1);
+          renderProjects(currentData.ongoingProjects);
+          markDirty();
+        }
+      };
+
+      container.appendChild(box);
+    });
+  }
+
+  var addProjBtn = document.getElementById('btn-add-project');
+  if (addProjBtn) {
+    addProjBtn.addEventListener('click', function() {
+      if (!currentData.ongoingProjects) currentData.ongoingProjects = [];
+      var nextNum = currentData.ongoingProjects.length + 1;
+      currentData.ongoingProjects.push({
+        id: 'project-' + nextNum,
+        number: nextNum,
+        category: 'media',
+        sector: 'Media & Broadcast',
+        title: 'Project ' + nextNum,
+        description: 'Project description and scope.',
+        image: 'img/division-media.jpg'
+      });
+      renderProjects(currentData.ongoingProjects);
+      markDirty();
+      showToast('New ongoing project added. Customize details below.', true);
+    });
   }
 
   function defaultGallery() {
